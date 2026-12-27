@@ -110,7 +110,7 @@ main{margin:14px auto;padding:0 12px 34px}
 <div id="lSalePccSection"><div class="sectionlabel">Podatek PCC od sprzedaży lokalu</div><div class="field"><label class="switchline"><input id="lPccSaleEnabled" type="checkbox" checked> Dolicz PCC 2% od wartości lokalu</label><small>Odznacz, jeżeli czynność korzysta ze zwolnienia z PCC. Podatek naliczany automatycznie dla sprzedaży.</small></div><div class="field"><label for="lPccSaleDisplay">PCC od sprzedaży (zł)</label><div class="two pcc-edit-row"><input id="lPccSaleDisplay" type="number" min="0" step="1" value="0"><button type="button" class="small" id="lPccSaleDefault">Przywróć 2%</button></div><small>Możesz wpisać inną kwotę ręcznie. Przycisk przywraca wyliczenie 2% wartości lokalu.</small></div></div>
 <div id="lGiftExemptionToggle" class="field hidden"><label class="switchline"><input id="lGiftExemptAll" type="checkbox" checked onchange="(function(c){var s=document.getElementById('lGiftTaxSection');var show=!c.checked;if(typeof syncGiftTaxVisibility==='function'){syncGiftTaxVisibility()}else{s.hidden=!show;s.classList.toggle('hidden',!show);s.style.setProperty('display',show?'block':'none','important')}if(typeof recalcLocals==='function')recalcLocals()})(this)"> Darowizna korzysta ze zwolnienia z podatku od spadków i darowizn</label><small>Zwolnienie z art. 4a ustawy o podatku od spadków i darowizn obejmuje: małżonka, zstępnych (np. dzieci, wnuki), wstępnych (np. rodziców, dziadków), pasierba, rodzeństwo, ojczyma i macochę – po spełnieniu ustawowych warunków.</small><small>Po odznaczeniu rozwiną się ustawienia podatkowe dla poszczególnych relacji darczyńca–obdarowany. W tych ustawieniach można osobno zaznaczyć zwolnienie art. 4a dla każdej relacji.</small></div><div id="lGiftTaxSection" class="subpanel hidden"><h3>Podatek od spadków i darowizn</h3>
 <div class="hint">Dodaj wszystkich darczyńców i obdarowanych. Udziały darczyńców określają, jaką część wartości lokalu przekazuje każda osoba, a udziały obdarowanych – jaką część całej darowizny otrzymuje każda z nich. Kalkulator utworzy osobną relację podatkową dla każdej pary darczyńca–obdarowany.</div>
-<div class="gift-parties-grid"><div class="gift-party-panel"><div class="gift-party-heading">Darczyńcy <button type="button" class="small" id="giftAddDonor" onclick="addGiftDonor()">+ Dodaj darczyńcę</button></div><div id="giftDonors"></div><div class="gift-share-total" id="giftDonorTotal">Suma udziałów: 100%</div></div><div class="gift-party-panel"><div class="gift-party-heading">Obdarowani <button type="button" class="small" id="giftAddRecipient" onclick="addGiftRecipient()">+ Dodaj obdarowanego</button></div><div id="giftRecipients"></div><div class="gift-share-total" id="giftRecipientTotal">Suma udziałów: 100%</div></div></div>
+<div class="gift-parties-grid"><div class="gift-party-panel"><div class="gift-party-heading">Darczyńcy <button type="button" class="small" id="giftAddDonor">+ Dodaj darczyńcę</button></div><div id="giftDonors"></div><div class="gift-share-total" id="giftDonorTotal">Suma udziałów: 100%</div></div><div class="gift-party-panel"><div class="gift-party-heading">Obdarowani <button type="button" class="small" id="giftAddRecipient">+ Dodaj obdarowanego</button></div><div id="giftRecipients"></div><div class="gift-share-total" id="giftRecipientTotal">Suma udziałów: 100%</div></div></div>
 <div class="gift-refresh-row"><button type="button" class="primary" id="giftRefreshTop" onclick="refreshGiftTax();return false;">↻ Odśwież dane i przelicz podatek</button></div>
 <div class="gift-relations-heading">Relacje podatkowe</div><div class="hint">Dla każdej pary określ właściwą grupę podatkową i osobno oceń możliwość zwolnienia z art. 4a. Nie zaznaczaj zwolnienia automatycznie tylko dlatego, że osoba należy do I grupy.</div><div id="giftRelations"></div>
 <div class="note">Kwoty wolne: I grupa – 36 120 zł; II grupa – 27 090 zł; III grupa – 5 733 zł. Podatek obliczany od nadwyżki ponad kwotę wolną według skal z art. 15 ustawy i § 2 rozporządzenia Ministra Finansów z 28 czerwca 2023 r.</div>
@@ -200,8 +200,24 @@ function renderGiftParties(){
  }).join(''));
  updateGiftPairValues(val('lValue'));
 }
+function syncGiftRelationInputs(){
+ document.querySelectorAll('.gift-relation').forEach(el=>{
+  const id=el.dataset.relation;
+  const x=giftRelationData[id]||giftRelation(...id.split('_').map(Number));
+  const group=el.querySelector('[data-gift-group]');
+  const exempt=el.querySelector('[data-gift-exempt]');
+  const prior=el.querySelector('[data-gift-prior]');
+  const priorValue=el.querySelector('[data-gift-priorvalue]');
+  const priorTax=el.querySelector('[data-gift-priortax]');
+  if(group)x.group=group.value;
+  if(exempt)x.exempt=exempt.checked;
+  if(prior)x.prior=prior.checked;
+  if(priorValue)x.priorValue=Math.max(0,Number(priorValue.value)||0);
+  if(priorTax)x.priorTax=Math.max(0,Number(priorTax.value)||0);
+ });
+}
 function refreshGiftTax(){
- syncGiftPartyInputs();
+ syncGiftPartyInputs();syncGiftRelationInputs();
  const donorTotal=giftDonors.reduce((n,p)=>n+(Number(p.share)||0),0),recipientTotal=giftRecipients.reduce((n,p)=>n+(Number(p.share)||0),0);
  $('giftDonorTotal').textContent='Suma udziałów: '+donorTotal.toFixed(2)+'%';$('giftRecipientTotal').textContent='Suma udziałów: '+recipientTotal.toFixed(2)+'%';
  $('giftDonorTotal').classList.toggle('invalid',Math.abs(donorTotal-100)>.001||giftDonors.some(p=>p.shareInvalid));$('giftRecipientTotal').classList.toggle('invalid',Math.abs(recipientTotal-100)>.001||giftRecipients.some(p=>p.shareInvalid));
@@ -339,8 +355,9 @@ $('giftRecipients').addEventListener('click',handleGiftPartyInput);
 $('giftRelations').addEventListener('input',handleGiftRelationInput);
 $('giftRelations').addEventListener('change',handleGiftRelationInput);
 $('giftRefreshTop').addEventListener('click',refreshGiftTax);$('giftRefreshBottom').addEventListener('click',refreshGiftTax);
-function addGiftDonor(){syncGiftPartyInputs();giftDonors.push({id:++giftPersonId,name:'Darczyńca '+(++giftDonorSequence),share:0,shareInput:'0'});renderGiftParties();recalcLocals()}
-function addGiftRecipient(){syncGiftPartyInputs();giftRecipients.push({id:++giftPersonId,name:'Obdarowany '+(++giftRecipientSequence),share:0,shareInput:'0'});renderGiftParties();recalcLocals()}
+$('giftAddDonor').addEventListener('click',e=>{e.preventDefault();addGiftDonor()});$('giftAddRecipient').addEventListener('click',e=>{e.preventDefault();addGiftRecipient()});
+function addGiftDonor(){syncGiftPartyInputs();syncGiftRelationInputs();giftDonors.push({id:++giftPersonId,name:'Darczyńca '+(++giftDonorSequence),share:0,shareInput:'0'});renderGiftParties();recalcLocals()}
+function addGiftRecipient(){syncGiftPartyInputs();syncGiftRelationInputs();giftRecipients.push({id:++giftPersonId,name:'Obdarowany '+(++giftRecipientSequence),share:0,shareInput:'0'});renderGiftParties();recalcLocals()}
 $('lGiftExemptAll').onchange=function(){
  syncGiftTaxVisibility();
  recalcLocals();
