@@ -250,9 +250,12 @@ let localPccManual=false;
 function syncGiftTaxVisibility(){
  const isGift=$('lKind').value==='gift';
  const showTaxDetails=isGift&&!$('lGiftExemptAll').checked;
- $('lGiftExemptionToggle').classList.toggle('hidden',!isGift);
- $('lGiftTaxSection').classList.toggle('hidden',!showTaxDetails);
- $('lGiftTaxSection').style.setProperty('display',showTaxDetails?'block':'none','important');
+ const toggle=$('lGiftExemptionToggle'),section=$('lGiftTaxSection');
+ toggle.hidden=!isGift;
+ toggle.classList.toggle('hidden',!isGift);
+ section.hidden=!showTaxDetails;
+ section.classList.toggle('hidden',!showTaxDetails);
+ section.style.removeProperty('display');
 }
 function recalcLocals(){
  const vat=val('lVat')/100,value=val('lValue'),kind=$('lKind').value;
@@ -299,10 +302,14 @@ $('giftRelations').addEventListener('input',handleGiftRelationInput);
 $('giftRelations').addEventListener('change',handleGiftRelationInput);
 $('giftAddDonor').addEventListener('click',e=>{e.preventDefault();giftDonors.push({id:++giftPersonId,name:'Darczyńca '+giftPersonId,share:0});renderGiftParties();recalcLocals()});
 $('giftAddRecipient').addEventListener('click',e=>{e.preventDefault();giftRecipients.push({id:++giftPersonId,name:'Obdarowany '+giftPersonId,share:0});renderGiftParties();recalcLocals()});
-$('lGiftExemptAll').addEventListener('click',()=>{syncGiftTaxVisibility();recalcLocals()});
-$('lGiftExemptAll').addEventListener('input',()=>{syncGiftTaxVisibility();recalcLocals()});
-$('lGiftExemptAll').addEventListener('change',()=>{syncGiftTaxVisibility();recalcLocals()});
-$('lKind').addEventListener('change',()=>{syncGiftTaxVisibility();recalcLocals()});
+$('lGiftExemptAll').onchange=function(){
+ syncGiftTaxVisibility();
+ recalcLocals();
+};
+$('lKind').onchange=function(){
+ syncGiftTaxVisibility();
+ recalcLocals();
+};
 renderGiftParties();
 function formatAmountField(el){const digits=el.value.replace(/\D/g,'');const formatted=digits.replace(/\B(?=(\d{3})+(?!\d))/g,'.');if(el.value!==formatted)el.value=formatted;}
 ['lValue','lMortgageBase'].forEach(id=>$(id).addEventListener('input',()=>{formatAmountField($(id));recalcLocals()}));
