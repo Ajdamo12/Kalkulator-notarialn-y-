@@ -133,7 +133,7 @@ main{margin:14px auto;padding:0 12px 34px}
 
 <div class="note">Ustanowienie odrębnej własności lokalu jest uwzględnione jako rodzaj czynności, ale jego sposób naliczania taksy i opłat wymaga osobnego dopracowania. Na razie kalkulator nie wylicza automatycznie tej czynności.</div>
 </div>
-<div class="panel"><h2>Szczegółowe rozliczenie</h2><div class="summary"><div class="label">Łączny koszt brutto</div><div class="total" id="lTotal">—</div><div class="sub" id="lNetGross">—</div></div><div id="lBreakdown"></div><div class="actions local-summary-actions"><button class="primary" id="lReset">Przywróć ustawienia domyślne</button><button id="lPrint">Drukuj rozliczenie</button></div><div class="note">Taksa maksymalna obliczana jest według § 3 rozporządzenia w sprawie maksymalnych stawek taksy notarialnej w brzmieniu obowiązującym od 5 listopada 2026 r. Sprzedaż lokalu mieszkalnego: połowa stawki na podstawie § 6 pkt 19. Darowizna: zgodnie z przyjętą w kancelarii zasadą pełnej stawki. Opłaty sądowe są poza podstawą VAT.</div></div>
+<div class="panel"><h2>Szczegółowe rozliczenie</h2><div class="summary"><div class="label">Łączny koszt brutto</div><div class="total" id="lTotal">—</div><div class="sub" id="lNetGross">—</div></div><div id="lBreakdown"></div><div class="actions local-summary-actions"><button type="button" class="primary" id="lReset" onclick="resetLocalCalculator();return false;">Przywróć ustawienia domyślne</button><button type="button" id="lPrint" onclick="window.print();return false;">Drukuj rozliczenie</button></div><div class="note">Taksa maksymalna obliczana jest według § 3 rozporządzenia w sprawie maksymalnych stawek taksy notarialnej w brzmieniu obowiązującym od 5 listopada 2026 r. Sprzedaż lokalu mieszkalnego: połowa stawki na podstawie § 6 pkt 19. Darowizna: zgodnie z przyjętą w kancelarii zasadą pełnej stawki. Opłaty sądowe są poza podstawą VAT.</div></div>
 </section>
 </main><div class="footer">Prototyp do testowania. Przed wykorzystaniem w kancelarii należy zweryfikować konkretne czynności, stawki i zasady rozliczania.</div>
 <script>
@@ -356,8 +356,9 @@ $('giftRelations').addEventListener('input',handleGiftRelationInput);
 $('giftRelations').addEventListener('change',handleGiftRelationInput);
 $('giftRefreshTop').addEventListener('click',refreshGiftTax);$('giftRefreshBottom').addEventListener('click',refreshGiftTax);
 
-function addGiftDonor(){syncGiftPartyInputs();syncGiftRelationInputs();giftDonors.push({id:++giftPersonId,name:'Darczyńca '+(++giftDonorSequence),share:0,shareInput:'0'});renderGiftParties();recalcLocals()}
-function addGiftRecipient(){syncGiftPartyInputs();syncGiftRelationInputs();giftRecipients.push({id:++giftPersonId,name:'Obdarowany '+(++giftRecipientSequence),share:0,shareInput:'0'});renderGiftParties();recalcLocals()}
+let giftAddGuard={donor:0,recipient:0};
+function addGiftDonor(){const now=Date.now();if(now-giftAddGuard.donor<600)return;giftAddGuard.donor=now;syncGiftPartyInputs();syncGiftRelationInputs();giftDonors.push({id:++giftPersonId,name:'Darczyńca '+(++giftDonorSequence),share:0,shareInput:'0'});renderGiftParties();recalcLocals()}
+function addGiftRecipient(){const now=Date.now();if(now-giftAddGuard.recipient<600)return;giftAddGuard.recipient=now;syncGiftPartyInputs();syncGiftRelationInputs();giftRecipients.push({id:++giftPersonId,name:'Obdarowany '+(++giftRecipientSequence),share:0,shareInput:'0'});renderGiftParties();recalcLocals()}
 $('lGiftExemptAll').onchange=function(){
  syncGiftTaxVisibility();
  recalcLocals();
@@ -367,13 +368,14 @@ $('lKind').onchange=function(){
  recalcLocals();
 };
 renderGiftParties();
-function formatAmountField(el){const digits=el.value.replace(/\D/g,'');const formatted=digits.replace(/\B(?=(\d{3})+(?!\d))/g,'.');if(el.value!==formatted)el.value=formatted;}
+function formatAmountField(el){const start=el.selectionStart??el.value.length;const before=el.value.slice(0,start).replace(/\D/g,'').length;const digits=el.value.replace(/\D/g,'');const formatted=digits.replace(/\B(?=(\d{3})+(?!\d))/g,'.');if(el.value!==formatted){el.value=formatted;let pos=0,count=0;while(pos<formatted.length&&count<before){if(/\d/.test(formatted[pos]))count++;pos++;}el.setSelectionRange(pos,pos);}}
 ['lValue','lMortgageBase'].forEach(id=>{const el=$(id);el.addEventListener('input',()=>{formatAmountField(el);recalcLocals()});el.addEventListener('change',()=>{formatAmountField(el);recalcLocals()});el.addEventListener('blur',()=>{formatAmountField(el);recalcLocals()});});
 document.querySelectorAll('.court-check,.court-amount,.copy-check,.copy-qty,.copy-rate').forEach(x=>{x.addEventListener('input',recalcLocals);x.addEventListener('change',recalcLocals)});
 $('lCopy_mswia').addEventListener('change',()=>{$('lForeign').checked=$('lCopy_mswia').checked;recalcLocals()});
 $('lForeign').addEventListener('change',()=>{if(!$('lForeign').checked)$('lCopy_mswia').checked=false;recalcLocals()});
 
-$('lReset').onclick=()=>{localPccManual=false; $('lPccSaleDisplay').value=0; Object.entries({lKind:'sale',lValue:'',lVat:23,lKwFee:300,lMortgageFee:400,lPcc:19,lMortgageBase:'',lCopyFee:100,c421Fee:200,c423Fee:150,c43Fee:150,c44Fee:100,c46aFee:100,c46bFee:75,c46cFee:50,c43a1Fee:40,c43a2Fee:30,c42shareFee:100,c250Fee:250,}).forEach(([k,v])=>$(k).value=v);['lKw','lMortgage','lForeign','lKasCrewan','c421','c423','c43','c44','c46a','c46b','c46c','c43a1','c43a2','c42share','c250'].forEach(id=>$(id).checked=id==='lKw'||id==='lKasCrewan');$('lGiftExemptAll').checked=true;giftPersonId=0;giftDonorSequence=1;giftRecipientSequence=1;giftDonors=[{id:++giftPersonId,name:'Darczyńca 1',share:100,shareInput:'100'}];giftRecipients=[{id:++giftPersonId,name:'Obdarowany 1',share:100,shareInput:'100'}];giftRelationData={};renderGiftParties();$('lCourtManual').value='';document.querySelectorAll('.copy-check').forEach(x=>x.checked=false);document.querySelectorAll('.copy-rate').forEach(x=>x.value='');document.querySelectorAll('.copy-qty').forEach(x=>x.value=1);$('lQty_parties').value=2;recalcLocals()};
+function resetLocalCalculator(){localPccManual=false;$('lPccSaleDisplay').value=0;Object.entries({lKind:'sale',lValue:'',lVat:23,lKwFee:300,lMortgageFee:400,lPcc:19,lMortgageBase:'',lCopyFee:100,c421Fee:200,c423Fee:150,c43Fee:150,c44Fee:100,c46aFee:100,c46bFee:75,c46cFee:50,c43a1Fee:40,c43a2Fee:30,c42shareFee:100,c250Fee:250}).forEach(([k,v])=>$(k).value=v);['lKw','lMortgage','lForeign','lKasCrewan','c421','c423','c43','c44','c46a','c46b','c46c','c43a1','c43a2','c42share','c250'].forEach(id=>$(id).checked=id==='lKw'||id==='lKasCrewan');$('lGiftExemptAll').checked=true;giftPersonId=0;giftDonorSequence=1;giftRecipientSequence=1;giftDonors=[{id:++giftPersonId,name:'Darczyńca 1',share:100,shareInput:'100'}];giftRecipients=[{id:++giftPersonId,name:'Obdarowany 1',share:100,shareInput:'100'}];giftRelationData={};renderGiftParties();$('lCourtManual').value='';document.querySelectorAll('.copy-check').forEach(x=>x.checked=false);document.querySelectorAll('.copy-rate').forEach(x=>x.value='');document.querySelectorAll('.copy-qty').forEach(x=>x.value=1);$('lQty_parties').value=2;syncGiftTaxVisibility();recalcLocals()}
+$('lReset').onclick=resetLocalCalculator;
 $('lPrint').onclick=()=>window.print();
 
 // Default example is empty: the user enters the actual participants.
