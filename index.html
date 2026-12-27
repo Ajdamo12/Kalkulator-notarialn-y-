@@ -250,6 +250,8 @@ $('lPccSaleDefault').onclick=()=>{localPccManual=false;recalcLocals()};
 ['lKind','lVat','lPccSaleEnabled','lKw','lKwFee','lMortgage','lMortgageFee','lPcc','lMortgageBase','lCopyFee','lForeign','lKasCrewan','lCourtManual','c42shareFee','lGiftGroup','lPriorValue','lPriorTax'].forEach(id=>$(id).addEventListener('input',recalcLocals));
 $('giftDonors').addEventListener('input',handleGiftPartyInput);
 $('giftRecipients').addEventListener('input',handleGiftPartyInput);
+$('giftDonors').addEventListener('click',handleGiftPartyInput);
+$('giftRecipients').addEventListener('click',handleGiftPartyInput);
 $('giftRelations').addEventListener('input',handleGiftRelationInput);
 $('giftRelations').addEventListener('change',handleGiftRelationInput);
 $('giftAddDonor').onclick=()=>{giftDonors.push({id:++giftPersonId,name:'Darczyńca '+giftPersonId,share:0});renderGiftParties();recalcLocals()};
