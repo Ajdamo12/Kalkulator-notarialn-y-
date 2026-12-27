@@ -1,4 +1,4 @@
-const CACHE='kalkulator-notarialny-v44';
+const CACHE='kalkulator-notarialny-v45';
 const FILES=['./','./index.html','./manifest.webmanifest'];
 self.addEventListener('install',event=>{
   self.skipWaiting();
