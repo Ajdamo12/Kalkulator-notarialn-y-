@@ -108,7 +108,7 @@ main{margin:14px auto;padding:0 12px 34px}
 <div class="field"><label for="lValue">Wartość lokalu (zł)</label><input id="lValue" type="text" inputmode="numeric" autocomplete="off" placeholder="np. 500.000"></div>
 <div class="field"><label for="lVat">VAT (%)</label><input id="lVat" type="number" min="0" step="0.01" value="23"></div>
 <div id="lSalePccSection"><div class="sectionlabel">Podatek PCC od sprzedaży lokalu</div><div class="field"><label class="switchline"><input id="lPccSaleEnabled" type="checkbox" checked> Dolicz PCC 2% od wartości lokalu</label><small>Odznacz, jeżeli czynność korzysta ze zwolnienia z PCC. Podatek naliczany automatycznie dla sprzedaży.</small></div><div class="field"><label for="lPccSaleDisplay">PCC od sprzedaży (zł)</label><div class="two pcc-edit-row"><input id="lPccSaleDisplay" type="number" min="0" step="1" value="0"><button type="button" class="small" id="lPccSaleDefault">Przywróć 2%</button></div><small>Możesz wpisać inną kwotę ręcznie. Przycisk przywraca wyliczenie 2% wartości lokalu.</small></div></div>
-<div id="lGiftTaxSection" class="subpanel hidden"><h3>Podatek od spadków i darowizn</h3>
+<div id="lGiftExemptionToggle" class="field hidden"><label class="switchline"><input id="lGiftExemptAll" type="checkbox" checked> Darowizna korzysta ze zwolnienia z podatku od spadków i darowizn</label><small>Po odznaczeniu rozwiną się ustawienia podatkowe dla poszczególnych relacji darczyńca–obdarowany.</small></div><div id="lGiftTaxSection" class="subpanel hidden"><h3>Podatek od spadków i darowizn</h3>
 <div class="hint">Dodaj wszystkich darczyńców i obdarowanych. Udziały darczyńców określają, jaką część wartości lokalu przekazuje każda osoba, a udziały obdarowanych – jaką część całej darowizny otrzymuje każda z nich. Kalkulator utworzy osobną relację podatkową dla każdej pary darczyńca–obdarowany.</div>
 <div class="gift-parties-grid"><div class="gift-party-panel"><div class="gift-party-heading">Darczyńcy <button type="button" class="small" id="giftAddDonor">+ Dodaj darczyńcę</button></div><div id="giftDonors"></div><div class="gift-share-total" id="giftDonorTotal">Suma udziałów: 100%</div></div><div class="gift-party-panel"><div class="gift-party-heading">Obdarowani <button type="button" class="small" id="giftAddRecipient">+ Dodaj obdarowanego</button></div><div id="giftRecipients"></div><div class="gift-share-total" id="giftRecipientTotal">Suma udziałów: 100%</div></div></div>
 <div class="gift-relations-heading">Relacje podatkowe</div><div class="hint">Dla każdej pary określ właściwą grupę podatkową i osobno oceń możliwość zwolnienia z art. 4a. Nie zaznaczaj zwolnienia automatycznie tylko dlatego, że osoba należy do I grupy.</div><div id="giftRelations"></div>
@@ -252,13 +252,13 @@ function recalcLocals(){
  const maxFee=value<=3000?100:value<=10000?100+0.03*(value-3000):value<=30000?310+0.02*(value-10000):value<=60000?710+0.01*(value-30000):value<=1000000?1010+0.004*(value-60000):value<=2000000?4770+0.002*(value-1000000):value<=5000000?6770+0.0025*(value-2000000):Math.min(25000,14270+0.0015*(value-5000000));
  const rows=[];let taxable=0,nonTax=0;const add=(n,d,a)=>line(n,d,a);
  $('lSalePccSection').classList.toggle('hidden',kind!=='sale');
- $('lGiftTaxSection').classList.toggle('hidden',kind!=='gift');
+ $('lGiftExemptionToggle').classList.toggle('hidden',kind!=='gift');$('lGiftTaxSection').classList.toggle('hidden',kind!=='gift'||$('lGiftExemptAll').checked);
  updateGiftPairValues(value);
  if(kind==='establish'){$('lBreakdown').innerHTML='<div class="note">Ta czynność zostanie dopracowana osobno. Na razie kalkulacja nie jest wykonywana.</div>';$('lTotal').textContent='Do ustalenia';$('lNetGross').textContent='Wymaga dopracowania';return;}
  const fee=kind==='sale'?maxFee/2:maxFee;taxable+=fee;rows.push(add('Taksa notarialna',`${kind==='sale'?'1/2':'pełna'} maksymalnej stawki · maksymalna: ${money(maxFee)} netto`,fee));
  if($('lKw').checked){const k=val('lKwFee');taxable+=k;rows.push(add('Wynagrodzenie notariusza za wniosek KW',`${money(k)} netto`,k));}
  if(kind==='sale'&&$('lPccSaleEnabled').checked){const calculated=Math.round(Math.round(value)*0.02),pcc=localPccManual?Math.max(0,Number($('lPccSaleDisplay').value)||0):calculated;nonTax+=pcc;if(!localPccManual)$('lPccSaleDisplay').value=calculated;rows.push(add('PCC od sprzedaży lokalu',localPccManual?'Kwota wpisana ręcznie':'2% wartości lokalu · art. 7 ust. 1 pkt 1 lit. a ustawy o PCC',pcc));}else{if(!localPccManual)$('lPccSaleDisplay').value=0;}
- if(kind==='gift'){
+ if(kind==='gift'&&!$('lGiftExemptAll').checked){
   const giftTax=calculateGiftTax(value);
   $('lGiftTaxAmount').textContent=money(giftTax.total);
   $('lGiftTaxDetail').textContent=giftTax.summary;
@@ -290,16 +290,17 @@ $('giftDonors').addEventListener('click',handleGiftPartyInput);
 $('giftRecipients').addEventListener('click',handleGiftPartyInput);
 $('giftRelations').addEventListener('input',handleGiftRelationInput);
 $('giftRelations').addEventListener('change',handleGiftRelationInput);
-$('giftAddDonor').onclick=()=>{giftDonors.push({id:++giftPersonId,name:'Darczyńca '+giftPersonId,share:0});renderGiftParties();recalcLocals()};
-$('giftAddRecipient').onclick=()=>{giftRecipients.push({id:++giftPersonId,name:'Obdarowany '+giftPersonId,share:0});renderGiftParties();recalcLocals()};
+$('giftAddDonor').addEventListener('click',e=>{e.preventDefault();giftDonors.push({id:++giftPersonId,name:'Darczyńca '+giftPersonId,share:0});renderGiftParties();recalcLocals()});
+$('giftAddRecipient').addEventListener('click',e=>{e.preventDefault();giftRecipients.push({id:++giftPersonId,name:'Obdarowany '+giftPersonId,share:0});renderGiftParties();recalcLocals()});
+$('lGiftExemptAll').addEventListener('change',()=>recalcLocals());
 renderGiftParties();
-function formatLocalValue(){const el=$('lValue'),digits=el.value.replace(/\D/g,'');const formatted=digits.replace(/\B(?=(\d{3})+(?!\d))/g,'.');if(el.value!==formatted)el.value=formatted;}
-$('lValue').addEventListener('input',()=>{formatLocalValue();recalcLocals()});
+function formatAmountField(el){const digits=el.value.replace(/\D/g,'');const formatted=digits.replace(/\B(?=(\d{3})+(?!\d))/g,'.');if(el.value!==formatted)el.value=formatted;}
+['lValue','lMortgageBase'].forEach(id=>$(id).addEventListener('input',()=>{formatAmountField($(id));recalcLocals()}));
 document.querySelectorAll('.court-check,.court-amount,.copy-check,.copy-qty,.copy-rate').forEach(x=>{x.addEventListener('input',recalcLocals);x.addEventListener('change',recalcLocals)});
 $('lCopy_mswia').addEventListener('change',()=>{$('lForeign').checked=$('lCopy_mswia').checked;recalcLocals()});
 $('lForeign').addEventListener('change',()=>{if(!$('lForeign').checked)$('lCopy_mswia').checked=false;recalcLocals()});
 
-$('lReset').onclick=()=>{localPccManual=false; $('lPccSaleDisplay').value=0; Object.entries({lKind:'sale',lValue:'',lVat:23,lKwFee:300,lMortgageFee:400,lPcc:19,lMortgageBase:'',lCopyFee:100,c421Fee:200,c423Fee:150,c43Fee:150,c44Fee:100,c46aFee:100,c46bFee:75,c46cFee:50,c43a1Fee:40,c43a2Fee:30,c42shareFee:100,c250Fee:250,}).forEach(([k,v])=>$(k).value=v);['lKw','lMortgage','lForeign','lKasCrewan','c421','c423','c43','c44','c46a','c46b','c46c','c43a1','c43a2','c42share','c250','lGiftExempt','lPriorAcquisitions'].forEach(id=>$(id).checked=id==='lKw'||id==='lKasCrewan'||id==='lGiftExempt');giftDonors=[{id:++giftPersonId,name:'Darczyńca 1',share:100}];giftRecipients=[{id:++giftPersonId,name:'Obdarowany 1',share:100}];giftRelationData={};renderGiftParties();$('lCourtManual').value='';document.querySelectorAll('.copy-check').forEach(x=>x.checked=false);document.querySelectorAll('.copy-rate').forEach(x=>x.value='');document.querySelectorAll('.copy-qty').forEach(x=>x.value=1);$('lQty_parties').value=2;recalcLocals()};
+$('lReset').onclick=()=>{localPccManual=false; $('lPccSaleDisplay').value=0; Object.entries({lKind:'sale',lValue:'',lVat:23,lKwFee:300,lMortgageFee:400,lPcc:19,lMortgageBase:'',lCopyFee:100,c421Fee:200,c423Fee:150,c43Fee:150,c44Fee:100,c46aFee:100,c46bFee:75,c46cFee:50,c43a1Fee:40,c43a2Fee:30,c42shareFee:100,c250Fee:250,}).forEach(([k,v])=>$(k).value=v);['lKw','lMortgage','lForeign','lKasCrewan','c421','c423','c43','c44','c46a','c46b','c46c','c43a1','c43a2','c42share','c250'].forEach(id=>$(id).checked=id==='lKw'||id==='lKasCrewan');$('lGiftExemptAll').checked=true;giftDonors=[{id:++giftPersonId,name:'Darczyńca 1',share:100}];giftRecipients=[{id:++giftPersonId,name:'Obdarowany 1',share:100}];giftRelationData={};renderGiftParties();$('lCourtManual').value='';document.querySelectorAll('.copy-check').forEach(x=>x.checked=false);document.querySelectorAll('.copy-rate').forEach(x=>x.value='');document.querySelectorAll('.copy-qty').forEach(x=>x.value=1);$('lQty_parties').value=2;recalcLocals()};
 $('lPrint').onclick=()=>window.print();
 
 // Default example is empty: the user enters the actual participants.
