@@ -141,7 +141,7 @@ function recalcLocals(){
  $('lTotal').textContent=money(total);$('lNetGross').textContent=`${money(taxable)} netto + ${money(tax)} VAT + ${money(nonTax)} opłat poza VAT`;
  $('lBreakdown').innerHTML=rows.join('')+add('Razem netto','Pozycje podlegające VAT',taxable)+add(`VAT ${val('lVat')}%`,'',tax)+add('Opłaty poza VAT','Opłaty sądowe, PCC i opłaty dodatkowe',nonTax)+add('Razem brutto','',total);
 }
-['lKind','lValue','lVat','lKw','lKwFee','lMortgage','lMortgageFee','lPcc','lCopyFee','lForeign','lKasCrewan','lCourtManual'].forEach(id=>$(id).addEventListener('input',recalcLocals));
+['lKind','lValue','lVat','lKw','lKwFee','lMortgage','lMortgageFee','lPcc','lCopyFee','lForeign','lKasCrewan','lCourtManual','c42shareFee'].forEach(id=>$(id).addEventListener('input',recalcLocals));
 document.querySelectorAll('.court-check,.court-amount,.copy-check,.copy-qty,.copy-rate').forEach(x=>{x.addEventListener('input',recalcLocals);x.addEventListener('change',recalcLocals)});
 $('lReset').onclick=()=>{Object.entries({lKind:'sale',lValue:500000,lVat:23,lKwFee:300,lMortgageFee:400,lPcc:19,lCopyFee:100,c421Fee:200,c423Fee:150,c43Fee:150,c44Fee:100,c46aFee:100,c46bFee:75,c46cFee:50,c43a1Fee:40,c43a2Fee:30,c42shareFee:200}).forEach(([k,v])=>$(k).value=v);['lKw','lMortgage','lForeign','lKasCrewan','c421','c423','c43','c44','c46a','c46b','c46c','c43a1','c43a2','c42share'].forEach(id=>$(id).checked=id==='lKw');$('lCourtManual').value='';document.querySelectorAll('.copy-check').forEach(x=>x.checked=false);document.querySelectorAll('.copy-rate').forEach(x=>x.value='');document.querySelectorAll('.copy-qty').forEach(x=>x.value=1);$('lQty_parties').value=2;recalcLocals()};
 $('lPrint').onclick=()=>window.print();
