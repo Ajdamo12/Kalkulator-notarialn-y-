@@ -17,7 +17,7 @@
 #locals.layout>.panel:last-child{grid-column:2;grid-row:1;align-self:start;position:sticky;top:14px}
 #locals .court-option{display:grid;grid-template-columns:minmax(0,1fr) 90px 145px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #edf0f4}
 #locals .court-option .field{margin:0}
-#locals .court-option .switchline{align-items:flex-start;line-height:1.4}
+#locals .court-option .switchline{align-items:flex-start;line-height:1.4;flex-wrap:wrap}#locals .court-option .switchline input{flex:0 0 16px}#locals .court-option .switchline small{flex:0 0 calc(100% - 25px);margin-left:25px}
 #locals .court-option small{display:block;color:#697589;font-size:11px;font-weight:400;margin-top:3px}
 #locals .court-option-share{grid-template-columns:minmax(0,1fr) 90px 145px}
 #locals .court-qty-controls{grid-column:2;grid-row:1;justify-content:center;margin:0}
@@ -397,7 +397,7 @@ $('locals').addEventListener('input',e=>{
 $('locals').addEventListener('change',e=>{
  const t=e.target;
  // Wypis do MSWiA wyłącza osobny checkbox doliczający 5 zł.
- if(t.id==='lCopy_mswia')$('lForeign').checked=false;
+ if(t.id==='lCopy_mswia')$('lForeign').checked=t.checked;
  if(t.matches('.court-check,.court-amount,.copy-check,.copy-qty,.copy-rate')||t.id==='lForeign'||t.id==='lCopy_mswia')recalcLocals();
 });
 // Ilość opłat o tej samej podstawie – każda pozycja może wystąpić wielokrotnie.
