@@ -178,18 +178,19 @@ $('addPerson').onclick=()=>addPerson();$('scenarioDisinherited').onclick=()=>{pe
 function recalcReject(){const v=val('rVat')/100,rows=[];let net=0;const second=$('rTwoProtocols').checked;const firstCopies=val('rCopies');$('rParentCopyHint').textContent=second?'Liczba obejmuje dodatkowy wypis dla rodzica do drugiego protokołu.':'Po zaznaczeniu drugiego protokołu liczba wypisów zwiększy się automatycznie o 1.';function add(label,f,cp,c,pg,detail=''){const copy=cp*val('rCopyRate'),w=tier(pg)*c;net+=f+copy+w;rows.push(`<div class="act-block"><div class="act-title">${label}</div>`+line('Taksa',`${money(f)} netto`,f*(1+v))+line('Kopia wierzytelna aktu zgonu',`${cp} str.`,copy*(1+v))+line('Wypisy',`${c} × ${pg} str.${detail?' · '+detail:''}`,w*(1+v))+'</div>')}add('Protokół 1 – rodzic',val('rFee'),val('rCopyPages'),firstCopies,val('rPages'),second?'w tym 1 dodatkowy wypis dla rodzica do drugiego protokołu':'');if(second)add('Protokół 2 – małoletni',val('rFee2'),val('rCopyPages2'),val('rCopies2'),val('rPages2'));const tax=net*v,g=net+tax;$('rTotal').textContent=money(g);$('rNetGross').textContent=`${money(net)} netto + ${money(tax)} VAT`;$('rBreakdown').innerHTML=rows.join('')+line('Razem netto','',net)+line(`VAT ${val('rVat')}%`,'',tax)+line('Razem brutto','',g)}
 ['rFee','rCopyPages','rCopyRate','rCopies','rPages','rFee2','rCopyPages2','rCopies2','rPages2','rVat'].forEach(id=>$(id).addEventListener('input',recalcReject));$('rVariant').onchange=()=>{$('rPages').value=$('rVariant').value==='minor'?5:4;recalcReject()};$('rTwoProtocols').onchange=()=>{const copies=$('rCopies');copies.value=Math.max(0,Number(copies.value||0)+($('rTwoProtocols').checked?1:-1));$('rSecond').classList.toggle('hidden',!$('rTwoProtocols').checked);recalcReject()};$('rReset').onclick=()=>{Object.entries({rVariant:'adult',rFee:200,rCopyPages:2,rCopyRate:12,rCopies:2,rPages:4,rFee2:200,rCopyPages2:2,rCopies2:2,rPages2:5,rVat:23}).forEach(([k,v])=>$(k).value=v);$('rTwoProtocols').checked=false;$('rSecond').classList.add('hidden');recalcReject()};$('rPrint').onclick=()=>window.print();
 let giftPersonId=0;
-let giftDonors=[{id:++giftPersonId,name:'Darczyńca 1',share:100}];
-let giftRecipients=[{id:++giftPersonId,name:'Obdarowany 1',share:100}];
+let giftDonorSequence=1,giftRecipientSequence=1;
+let giftDonors=[{id:++giftPersonId,name:'Darczyńca 1',share:100,shareInput:'100'}];
+let giftRecipients=[{id:++giftPersonId,name:'Obdarowany 1',share:100,shareInput:'100'}];
 let giftRelationData={};
 const giftKey=(d,r)=>d+'_'+r;
 function giftRelation(d,r){const k=giftKey(d,r);if(!giftRelationData[k])giftRelationData[k]={group:'3',exempt:false,prior:false,priorValue:0,priorTax:0};return giftRelationData[k]}
 function renderGiftParties(){
- const render=(arr,root,type)=>{$(root).innerHTML=arr.map(p=>'<div class="gift-party-row"><input data-gift-party-name="'+type+'" data-id="'+p.id+'" aria-label="Imię i nazwisko" value="'+escapeHtml(p.name)+'"><input data-gift-party-share="'+type+'" data-id="'+p.id+'" type="number" min="0" max="100" step="0.01" aria-label="Udział procentowy" value="'+p.share+'"><button type="button" data-gift-remove="'+type+'" data-id="'+p.id+'" aria-label="Usuń">×</button></div>').join('')};
+ const render=(arr,root,type)=>{$(root).innerHTML=arr.map(p=>'<div class="gift-party-row"><input data-gift-party-name="'+type+'" data-id="'+p.id+'" aria-label="Imię i nazwisko" value="'+escapeHtml(p.name)+'"><input data-gift-party-share="'+type+'" data-id="'+p.id+'" type="text" inputmode="decimal" placeholder="np. 1/2 lub 50" aria-label="Udział procentowy – wpisz procent albo ułamek" value="'+escapeHtml(p.shareInput??String(p.share))+'"><button type="button" data-gift-remove="'+type+'" data-id="'+p.id+'" aria-label="Usuń" onclick="removeGiftParty(\''+type+'\','+p.id+')">×</button></div>').join('')};
  render(giftDonors,'giftDonors','donor');render(giftRecipients,'giftRecipients','recipient');
  const total=a=>a.reduce((n,p)=>n+(Number(p.share)||0),0);
  const dt=total(giftDonors),rt=total(giftRecipients);
  $('giftDonorTotal').textContent='Suma udziałów: '+dt.toFixed(2)+'%';$('giftRecipientTotal').textContent='Suma udziałów: '+rt.toFixed(2)+'%';
- $('giftDonorTotal').classList.toggle('invalid',Math.abs(dt-100)>0.001);$('giftRecipientTotal').classList.toggle('invalid',Math.abs(rt-100)>0.001);
+ $('giftDonorTotal').classList.toggle('invalid',Math.abs(dt-100)>0.001||giftDonors.some(p=>p.shareInvalid));$('giftRecipientTotal').classList.toggle('invalid',Math.abs(rt-100)>0.001||giftRecipients.some(p=>p.shareInvalid));
  $('giftRelations').innerHTML=giftDonors.flatMap(d=>giftRecipients.map(r=>{
   const x=giftRelation(d.id,r.id),id=giftKey(d.id,r.id);
   const groups=[['1','I grupa'],['2','II grupa'],['3','III grupa']];
@@ -199,11 +200,30 @@ function renderGiftParties(){
  updateGiftPairValues(val('lValue'));
 }
 function updateGiftPairValues(value){giftDonors.forEach(d=>giftRecipients.forEach(r=>{const el=document.querySelector('[data-gift-value="'+giftKey(d.id,r.id)+'"]');if(el)el.textContent=money(value*(Number(d.share)||0)/100*(Number(r.share)||0)/100)}))}
+function parseGiftShare(raw){
+ const text=String(raw??'').trim().replace(/\s/g,'').replace(',','.');
+ if(!text)return 0;
+ if(text.includes('/')){const parts=text.split('/');if(parts.length!==2)return null;const n=Number(parts[0]),d=Number(parts[1]);if(!Number.isFinite(n)||!Number.isFinite(d)||d<=0||n<0)return null;return Math.max(0,Math.min(100,n/d*100));}
+ const n=Number(text);return Number.isFinite(n)&&n>=0?Math.max(0,Math.min(100,n)):null;
+}
+function syncGiftPartyInputs(){
+ [['giftDonors','donor',giftDonors],['giftRecipients','recipient',giftRecipients]].forEach(([root,type,arr])=>{
+  $(root).querySelectorAll('[data-gift-party-name]').forEach(el=>{const p=arr.find(x=>x.id===Number(el.dataset.id));if(p)p.name=el.value;});
+  $(root).querySelectorAll('[data-gift-party-share]').forEach(el=>{const p=arr.find(x=>x.id===Number(el.dataset.id));if(p){p.shareInput=el.value;const parsed=parseGiftShare(el.value);p.shareInvalid=parsed===null;p.share=parsed===null?0:parsed;}});
+ });
+}
+function removeGiftParty(type,id){
+ const arr=type==='donor'?giftDonors:giftRecipients;if(arr.length<=1)return;
+ const index=arr.findIndex(p=>p.id===Number(id));if(index<0)return;
+ const removed=arr.splice(index,1)[0];
+ Object.keys(giftRelationData).forEach(key=>{if(key.startsWith(removed.id+'_')||key.endsWith('_'+removed.id))delete giftRelationData[key];});
+ renderGiftParties();recalcLocals();
+}
 function handleGiftPartyInput(e){
  const t=e.target,id=Number(t.dataset.id);
  if(t.dataset.giftPartyName){const arr=t.dataset.giftPartyName==='donor'?giftDonors:giftRecipients;const p=arr.find(x=>x.id===id);if(p)p.name=t.value;renderGiftRelationsOnly();recalcLocals();return}
- if(t.dataset.giftPartyShare){const arr=t.dataset.giftPartyShare==='donor'?giftDonors:giftRecipients;const p=arr.find(x=>x.id===id);if(p)p.share=Math.max(0,Math.min(100,Number(t.value)||0));const total=arr.reduce((n,x)=>n+(Number(x.share)||0),0),el=$(t.dataset.giftPartyShare==='donor'?'giftDonorTotal':'giftRecipientTotal');el.textContent='Suma udziałów: '+total.toFixed(2)+'%';el.classList.toggle('invalid',Math.abs(total-100)>.001);updateGiftPairValues(val('lValue'));recalcLocals();return}
- if(t.dataset.giftRemove){const arr=t.dataset.giftRemove==='donor'?giftDonors:giftRecipients;if(arr.length<=1)return;const removed=arr.find(x=>x.id===id);arr.splice(arr.indexOf(removed),1);renderGiftParties();recalcLocals()}
+ if(t.dataset.giftPartyShare){const arr=t.dataset.giftPartyShare==='donor'?giftDonors:giftRecipients;const p=arr.find(x=>x.id===id);if(p){p.shareInput=t.value;const parsed=parseGiftShare(t.value);p.shareInvalid=parsed===null;p.share=parsed===null?0:parsed;}const total=arr.reduce((n,x)=>n+(Number(x.share)||0),0),el=$(t.dataset.giftPartyShare==='donor'?'giftDonorTotal':'giftRecipientTotal');el.textContent='Suma udziałów: '+total.toFixed(2)+'%'+(arr.some(x=>x.shareInvalid)?' · sprawdź zapis ułamka':'');el.classList.toggle('invalid',Math.abs(total-100)>.001||arr.some(x=>x.shareInvalid));updateGiftPairValues(val('lValue'));recalcLocals();return}
+ if(t.dataset.giftRemove)removeGiftParty(t.dataset.giftRemove,id);
 }
 function renderGiftRelationsOnly(){
  document.querySelectorAll('.gift-relation').forEach(el=>{
@@ -300,8 +320,8 @@ $('giftDonors').addEventListener('click',handleGiftPartyInput);
 $('giftRecipients').addEventListener('click',handleGiftPartyInput);
 $('giftRelations').addEventListener('input',handleGiftRelationInput);
 $('giftRelations').addEventListener('change',handleGiftRelationInput);
-function addGiftDonor(){giftDonors.push({id:++giftPersonId,name:'Darczyńca '+giftPersonId,share:0});renderGiftParties();recalcLocals()}
-function addGiftRecipient(){giftRecipients.push({id:++giftPersonId,name:'Obdarowany '+giftPersonId,share:0});renderGiftParties();recalcLocals()}
+function addGiftDonor(){syncGiftPartyInputs();giftDonors.push({id:++giftPersonId,name:'Darczyńca '+(++giftDonorSequence),share:0,shareInput:'0'});renderGiftParties();recalcLocals()}
+function addGiftRecipient(){syncGiftPartyInputs();giftRecipients.push({id:++giftPersonId,name:'Obdarowany '+(++giftRecipientSequence),share:0,shareInput:'0'});renderGiftParties();recalcLocals()}
 $('lGiftExemptAll').onchange=function(){
  syncGiftTaxVisibility();
  recalcLocals();
@@ -317,7 +337,7 @@ document.querySelectorAll('.court-check,.court-amount,.copy-check,.copy-qty,.cop
 $('lCopy_mswia').addEventListener('change',()=>{$('lForeign').checked=$('lCopy_mswia').checked;recalcLocals()});
 $('lForeign').addEventListener('change',()=>{if(!$('lForeign').checked)$('lCopy_mswia').checked=false;recalcLocals()});
 
-$('lReset').onclick=()=>{localPccManual=false; $('lPccSaleDisplay').value=0; Object.entries({lKind:'sale',lValue:'',lVat:23,lKwFee:300,lMortgageFee:400,lPcc:19,lMortgageBase:'',lCopyFee:100,c421Fee:200,c423Fee:150,c43Fee:150,c44Fee:100,c46aFee:100,c46bFee:75,c46cFee:50,c43a1Fee:40,c43a2Fee:30,c42shareFee:100,c250Fee:250,}).forEach(([k,v])=>$(k).value=v);['lKw','lMortgage','lForeign','lKasCrewan','c421','c423','c43','c44','c46a','c46b','c46c','c43a1','c43a2','c42share','c250'].forEach(id=>$(id).checked=id==='lKw'||id==='lKasCrewan');$('lGiftExemptAll').checked=true;giftDonors=[{id:++giftPersonId,name:'Darczyńca 1',share:100}];giftRecipients=[{id:++giftPersonId,name:'Obdarowany 1',share:100}];giftRelationData={};renderGiftParties();$('lCourtManual').value='';document.querySelectorAll('.copy-check').forEach(x=>x.checked=false);document.querySelectorAll('.copy-rate').forEach(x=>x.value='');document.querySelectorAll('.copy-qty').forEach(x=>x.value=1);$('lQty_parties').value=2;recalcLocals()};
+$('lReset').onclick=()=>{localPccManual=false; $('lPccSaleDisplay').value=0; Object.entries({lKind:'sale',lValue:'',lVat:23,lKwFee:300,lMortgageFee:400,lPcc:19,lMortgageBase:'',lCopyFee:100,c421Fee:200,c423Fee:150,c43Fee:150,c44Fee:100,c46aFee:100,c46bFee:75,c46cFee:50,c43a1Fee:40,c43a2Fee:30,c42shareFee:100,c250Fee:250,}).forEach(([k,v])=>$(k).value=v);['lKw','lMortgage','lForeign','lKasCrewan','c421','c423','c43','c44','c46a','c46b','c46c','c43a1','c43a2','c42share','c250'].forEach(id=>$(id).checked=id==='lKw'||id==='lKasCrewan');$('lGiftExemptAll').checked=true;giftPersonId=0;giftDonorSequence=1;giftRecipientSequence=1;giftDonors=[{id:++giftPersonId,name:'Darczyńca 1',share:100,shareInput:'100'}];giftRecipients=[{id:++giftPersonId,name:'Obdarowany 1',share:100,shareInput:'100'}];giftRelationData={};renderGiftParties();$('lCourtManual').value='';document.querySelectorAll('.copy-check').forEach(x=>x.checked=false);document.querySelectorAll('.copy-rate').forEach(x=>x.value='');document.querySelectorAll('.copy-qty').forEach(x=>x.value=1);$('lQty_parties').value=2;recalcLocals()};
 $('lPrint').onclick=()=>window.print();
 
 // Default example is empty: the user enters the actual participants.
