@@ -176,7 +176,7 @@ function updateGiftPairValues(value){giftDonors.forEach(d=>giftRecipients.forEac
 function handleGiftPartyInput(e){
  const t=e.target,id=Number(t.dataset.id);
  if(t.dataset.giftPartyName){const arr=t.dataset.giftPartyName==='donor'?giftDonors:giftRecipients;const p=arr.find(x=>x.id===id);if(p)p.name=t.value;renderGiftRelationsOnly();recalcLocals();return}
- if(t.dataset.giftPartyShare){const arr=t.dataset.giftPartyShare==='donor'?giftDonors:giftRecipients;const p=arr.find(x=>x.id===id);if(p)p.share=Math.max(0,Math.min(100,Number(t.value)||0));renderGiftParties();recalcLocals();return}
+ if(t.dataset.giftPartyShare){const arr=t.dataset.giftPartyShare==='donor'?giftDonors:giftRecipients;const p=arr.find(x=>x.id===id);if(p)p.share=Math.max(0,Math.min(100,Number(t.value)||0));const total=arr.reduce((n,x)=>n+(Number(x.share)||0),0),el=$(t.dataset.giftPartyShare==='donor'?'giftDonorTotal':'giftRecipientTotal');el.textContent='Suma udziałów: '+total.toFixed(2)+'%';el.classList.toggle('invalid',Math.abs(total-100)>.001);updateGiftPairValues(val('lValue'));recalcLocals();return}
  if(t.dataset.giftRemove){const arr=t.dataset.giftRemove==='donor'?giftDonors:giftRecipients;if(arr.length<=1)return;const removed=arr.find(x=>x.id===id);arr.splice(arr.indexOf(removed),1);renderGiftParties();recalcLocals()}
 }
 function renderGiftRelationsOnly(){
