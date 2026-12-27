@@ -20,9 +20,25 @@ main{margin:14px auto;padding:0 12px 34px}
 .actions{gap:8px}.actions button,button{min-height:44px;padding:10px 13px;font-size:14px}.actions button{flex:1 1 auto}.scenario-picker{flex:1 1 100%}.scenario-picker summary{min-height:44px;display:flex;align-items:center;font-size:14px}.scenario-list{position:relative;top:auto;left:auto;min-width:0;max-width:none;margin-top:6px;box-shadow:0 5px 16px #17243a14}.scenario-list button{min-height:44px;text-align:left}
 .footer{padding:0 12px;margin-top:-18px}
 }
-@media print{body{background:white}header{padding:10px 0;background:white;color:#172033}header p,.eyebrow,.tabs,.actions,.person button{display:none!important}main{margin:0;max-width:none;padding:0}.layout{grid-template-columns:1fr 1fr}.panel{box-shadow:none;break-inside:avoid}}
+@media print{
+  @page{size:auto;margin:14mm 12mm}
+  html,body{background:#fff!important;color:#172033!important}
+  body{margin:0!important}
+  header{padding:0 0 8mm!important;background:#fff!important;color:#172033!important;break-after:avoid}
+  header p,.eyebrow,.tabs,.actions,.person button,.footer{display:none!important}
+  main{margin:0!important;max-width:none!important;padding:0!important}
+  .layout{display:block!important}
+  .layout>.panel:first-child{display:none!important}
+  .layout>.panel:last-child{display:block!important;width:100%!important;max-width:none!important;border:0!important;border-radius:0!important;padding:0!important;margin:0!important;box-shadow:none!important;break-inside:auto!important}
+  .panel h2{margin:0 0 8mm!important;font-size:17pt!important}
+  .summary{break-inside:avoid;background:#17243a!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .act-block{break-inside:avoid;page-break-inside:avoid;border:1px solid #dfe5ed!important;background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .act-title{background:#edf2f8!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .line{break-inside:avoid;page-break-inside:avoid}
+  .note{break-inside:avoid}
+}
 </style></head>
-<body><header><div class="eyebrow">Narzędzie wewnętrzne · wersja testowa 0.10</div><h1>Kalkulator notarialny</h1><p>Sprawy spadkowe · Odrzucenie spadku</p></header>
+<body><header><div class="eyebrow">Narzędzie wewnętrzne · wersja testowa 0.13</div><h1>Kalkulator notarialny</h1><p>Sprawy spadkowe · Odrzucenie spadku</p></header>
 <main>
 <div class="tabs"><button class="tab active" data-tab="estate">Sprawa spadkowa</button><button class="tab" data-tab="reject">Odrzucenie spadku</button></div>
 <section id="estate" class="layout">
