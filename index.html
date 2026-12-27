@@ -195,11 +195,20 @@ function renderGiftParties(){
   const x=giftRelation(d.id,r.id),id=giftKey(d.id,r.id);
   const groups=[['1','I grupa'],['2','II grupa'],['3','III grupa']];
   const groupText={'1':'Małżonek, zstępni, wstępni, pasierb, zięć, synowa, rodzeństwo, ojczym, macocha i teściowie.','2':'Zstępni rodzeństwa, rodzeństwo rodziców, zstępni i małżonkowie pasierbów, małżonkowie rodzeństwa i rodzeństwo małżonków, małżonkowie rodzeństwa małżonków oraz małżonkowie innych zstępnych.','3':'Inni nabywcy.'};
-  return '<div class="gift-relation" data-relation="'+id+'" data-donor="'+d.id+'" data-recipient="'+r.id+'"><div class="gift-relation-title">'+escapeHtml(d.name)+' → '+escapeHtml(r.name)+'</div><div class="hint">Wartość nabycia w tej relacji: <strong data-gift-value="'+id+'">—</strong></div><div class="two"><div class="field"><label>Grupa podatkowa</label><select data-gift-group="'+id+'">'+groups.map(([v,l])=>'<option value="'+v+'" '+(x.group===v?'selected':'')+'>'+l+'</option>').join('')+'</select></div><div class="field"><label class="switchline"><input type="checkbox" data-gift-exempt="'+id+'" '+(x.exempt?'checked':'')+'> Zwolnienie art. 4a</label></div></div><div class="relationship-info"><strong>Grupa '+x.group+' – art. 14 ust. 3 pkt '+x.group+'</strong><br>'+groupText[x.group]+'</div><div class="gift-prior '+(x.prior?'':'hidden')+'" data-gift-priorbox="'+id+'"><div class="field"><label>Wcześniejsze nabycia od tego darczyńcy (zł)</label><input type="number" min="0" step="0.01" data-gift-priorvalue="'+id+'" value="'+x.priorValue+'"></div><div class="field"><label>Podatek od poprzednich nabyć (zł)</label><input type="number" min="0" step="0.01" data-gift-priortax="'+id+'" value="'+x.priorTax+'"></div></div><label class="switchline" style="margin-top:7px;font-size:11px"><input type="checkbox" data-gift-prior="'+id+'" '+(x.prior?'checked':'')+'> Występowały wcześniejsze nabycia od tego darczyńcy</label></div>';
+  return '<div class="gift-relation" data-relation="'+id+'" data-donor="'+d.id+'" data-recipient="'+r.id+'"><div class="gift-relation-title">'+escapeHtml(d.name)+' → '+escapeHtml(r.name)+'</div><div class="hint">Wartość nabycia w tej relacji: <strong data-gift-value="'+id+'">—</strong></div><div class="hint">Podatek należny w tej relacji: <strong data-gift-tax="'+id+'">—</strong></div><div class="two"><div class="field"><label>Grupa podatkowa</label><select data-gift-group="'+id+'">'+groups.map(([v,l])=>'<option value="'+v+'" '+(x.group===v?'selected':'')+'>'+l+'</option>').join('')+'</select></div><div class="field"><label class="switchline"><input type="checkbox" data-gift-exempt="'+id+'" '+(x.exempt?'checked':'')+'> Zwolnienie art. 4a</label></div></div><div class="relationship-info"><strong>Grupa '+x.group+' – art. 14 ust. 3 pkt '+x.group+'</strong><br>'+groupText[x.group]+'</div><div class="gift-prior '+(x.prior?'':'hidden')+'" data-gift-priorbox="'+id+'"><div class="field"><label>Wcześniejsze nabycia od tego darczyńcy (zł)</label><input type="number" min="0" step="0.01" data-gift-priorvalue="'+id+'" value="'+x.priorValue+'"></div><div class="field"><label>Podatek od poprzednich nabyć (zł)</label><input type="number" min="0" step="0.01" data-gift-priortax="'+id+'" value="'+x.priorTax+'"></div></div><label class="switchline" style="margin-top:7px;font-size:11px"><input type="checkbox" data-gift-prior="'+id+'" '+(x.prior?'checked':'')+'> Występowały wcześniejsze nabycia od tego darczyńcy</label></div>';
  }).join(''));
  updateGiftPairValues(val('lValue'));
 }
-function updateGiftPairValues(value){giftDonors.forEach(d=>giftRecipients.forEach(r=>{const el=document.querySelector('[data-gift-value="'+giftKey(d.id,r.id)+'"]');if(el)el.textContent=money(value*(Number(d.share)||0)/100*(Number(r.share)||0)/100)}))}
+function updateGiftPairValues(value){
+ const donorTotal=giftDonors.reduce((n,p)=>n+(Number(p.share)||0),0),recipientTotal=giftRecipients.reduce((n,p)=>n+(Number(p.share)||0),0);
+ const validShares=Math.abs(donorTotal-100)<.001&&Math.abs(recipientTotal-100)<.001&&!giftDonors.some(p=>p.shareInvalid)&&!giftRecipients.some(p=>p.shareInvalid);
+ giftDonors.forEach(d=>giftRecipients.forEach(r=>{
+  const id=giftKey(d.id,r.id),amount=value*(Number(d.share)||0)/100*(Number(r.share)||0)/100;
+  const amountEl=document.querySelector('[data-gift-value="'+id+'"]');if(amountEl)amountEl.textContent=money(amount);
+  const taxEl=document.querySelector('[data-gift-tax="'+id+'"]');
+  if(taxEl){if(!validShares){taxEl.textContent='— (udziały wymagają korekty)';}else{const x=giftRelation(d.id,r.id),tax=x.exempt?0:giftTaxFor(x.group,amount,x.prior?x.priorValue:0,x.prior?x.priorTax:0);taxEl.textContent=money(tax)+(x.exempt?' · zwolnienie art. 4a':tax===0?' · kwota wolna':'');}}
+ }));
+}
 function parseGiftShare(raw){
  const text=String(raw??'').trim().replace(/\s/g,'').replace(',','.');
  if(!text)return 0;
@@ -213,6 +222,7 @@ function syncGiftPartyInputs(){
  });
 }
 function removeGiftParty(type,id){
+ syncGiftPartyInputs();
  const arr=type==='donor'?giftDonors:giftRecipients;if(arr.length<=1)return;
  const index=arr.findIndex(p=>p.id===Number(id));if(index<0)return;
  const removed=arr.splice(index,1)[0];
@@ -223,7 +233,7 @@ function handleGiftPartyInput(e){
  const t=e.target,id=Number(t.dataset.id);
  if(t.dataset.giftPartyName){const arr=t.dataset.giftPartyName==='donor'?giftDonors:giftRecipients;const p=arr.find(x=>x.id===id);if(p)p.name=t.value;renderGiftRelationsOnly();recalcLocals();return}
  if(t.dataset.giftPartyShare){const arr=t.dataset.giftPartyShare==='donor'?giftDonors:giftRecipients;const p=arr.find(x=>x.id===id);if(p){p.shareInput=t.value;const parsed=parseGiftShare(t.value);p.shareInvalid=parsed===null;p.share=parsed===null?0:parsed;}const total=arr.reduce((n,x)=>n+(Number(x.share)||0),0),el=$(t.dataset.giftPartyShare==='donor'?'giftDonorTotal':'giftRecipientTotal');el.textContent='Suma udziałów: '+total.toFixed(2)+'%'+(arr.some(x=>x.shareInvalid)?' · sprawdź zapis ułamka':'');el.classList.toggle('invalid',Math.abs(total-100)>.001||arr.some(x=>x.shareInvalid));updateGiftPairValues(val('lValue'));recalcLocals();return}
- if(t.dataset.giftRemove)removeGiftParty(t.dataset.giftRemove,id);
+ if(t.dataset.giftRemove){e.preventDefault();e.stopPropagation();removeGiftParty(t.dataset.giftRemove,id);}
 }
 function renderGiftRelationsOnly(){
  document.querySelectorAll('.gift-relation').forEach(el=>{
