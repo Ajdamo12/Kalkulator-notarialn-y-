@@ -227,7 +227,7 @@ function recalcLocals(){
  const rows=[];let taxable=0,nonTax=0;const add=(n,d,a)=>line(n,d,a);
  $('lSalePccSection').classList.toggle('hidden',kind!=='sale');
  $('lGiftTaxSection').classList.toggle('hidden',kind!=='gift');
- renderGiftRelations(value);
+ updateGiftPairValues(value);
  if(kind==='establish'){$('lBreakdown').innerHTML='<div class="note">Ta czynność zostanie dopracowana osobno. Na razie kalkulacja nie jest wykonywana.</div>';$('lTotal').textContent='Do ustalenia';$('lNetGross').textContent='Wymaga dopracowania';return;}
  const fee=kind==='sale'?maxFee/2:maxFee;taxable+=fee;rows.push(add('Taksa notarialna',`${kind==='sale'?'1/2':'pełna'} maksymalnej stawki · maksymalna: ${money(maxFee)} netto`,fee));
  if($('lKw').checked){const k=val('lKwFee');taxable+=k;rows.push(add('Wynagrodzenie notariusza za wniosek KW',`${money(k)} netto`,k));}
