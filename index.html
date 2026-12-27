@@ -108,7 +108,7 @@ main{margin:14px auto;padding:0 12px 34px}
 <div class="field"><label for="lValue">Wartość lokalu (zł)</label><input id="lValue" type="text" inputmode="numeric" autocomplete="off" placeholder="np. 500.000"></div>
 <div class="field"><label for="lVat">VAT (%)</label><input id="lVat" type="number" min="0" step="0.01" value="23"></div>
 <div id="lSalePccSection"><div class="sectionlabel">Podatek PCC od sprzedaży lokalu</div><div class="field"><label class="switchline"><input id="lPccSaleEnabled" type="checkbox" checked> Dolicz PCC 2% od wartości lokalu</label><small>Odznacz, jeżeli czynność korzysta ze zwolnienia z PCC. Podatek naliczany automatycznie dla sprzedaży.</small></div><div class="field"><label for="lPccSaleDisplay">PCC od sprzedaży (zł)</label><div class="two pcc-edit-row"><input id="lPccSaleDisplay" type="number" min="0" step="1" value="0"><button type="button" class="small" id="lPccSaleDefault">Przywróć 2%</button></div><small>Możesz wpisać inną kwotę ręcznie. Przycisk przywraca wyliczenie 2% wartości lokalu.</small></div></div>
-<div id="lGiftExemptionToggle" class="field hidden"><label class="switchline"><input id="lGiftExemptAll" type="checkbox" checked> Darowizna korzysta ze zwolnienia z podatku od spadków i darowizn</label><small>Po odznaczeniu rozwiną się ustawienia podatkowe dla poszczególnych relacji darczyńca–obdarowany.</small></div><div id="lGiftTaxSection" class="subpanel hidden"><h3>Podatek od spadków i darowizn</h3>
+<div id="lGiftExemptionToggle" class="field hidden"><label class="switchline"><input id="lGiftExemptAll" type="checkbox" checked> Darowizna korzysta ze zwolnienia z podatku od spadków i darowizn</label><small>Zwolnienie z art. 4a ustawy o podatku od spadków i darowizn obejmuje: małżonka, zstępnych (np. dzieci, wnuki), wstępnych (np. rodziców, dziadków), pasierba, rodzeństwo, ojczyma i macochę – po spełnieniu ustawowych warunków.</small><small>Po odznaczeniu rozwiną się ustawienia podatkowe dla poszczególnych relacji darczyńca–obdarowany. W tych ustawieniach można osobno zaznaczyć zwolnienie art. 4a dla każdej relacji.</small></div><div id="lGiftTaxSection" class="subpanel hidden"><h3>Podatek od spadków i darowizn</h3>
 <div class="hint">Dodaj wszystkich darczyńców i obdarowanych. Udziały darczyńców określają, jaką część wartości lokalu przekazuje każda osoba, a udziały obdarowanych – jaką część całej darowizny otrzymuje każda z nich. Kalkulator utworzy osobną relację podatkową dla każdej pary darczyńca–obdarowany.</div>
 <div class="gift-parties-grid"><div class="gift-party-panel"><div class="gift-party-heading">Darczyńcy <button type="button" class="small" id="giftAddDonor">+ Dodaj darczyńcę</button></div><div id="giftDonors"></div><div class="gift-share-total" id="giftDonorTotal">Suma udziałów: 100%</div></div><div class="gift-party-panel"><div class="gift-party-heading">Obdarowani <button type="button" class="small" id="giftAddRecipient">+ Dodaj obdarowanego</button></div><div id="giftRecipients"></div><div class="gift-share-total" id="giftRecipientTotal">Suma udziałów: 100%</div></div></div>
 <div class="gift-relations-heading">Relacje podatkowe</div><div class="hint">Dla każdej pary określ właściwą grupę podatkową i osobno oceń możliwość zwolnienia z art. 4a. Nie zaznaczaj zwolnienia automatycznie tylko dlatego, że osoba należy do I grupy.</div><div id="giftRelations"></div>
@@ -247,12 +247,19 @@ function calculateGiftTax(value){
  return {total,items,summary:'Suma podatków dla '+items.length+' opodatkowanych relacji.'};
 }
 let localPccManual=false;
+function syncGiftTaxVisibility(){
+ const isGift=$('lKind').value==='gift';
+ const showTaxDetails=isGift&&!$('lGiftExemptAll').checked;
+ $('lGiftExemptionToggle').classList.toggle('hidden',!isGift);
+ $('lGiftTaxSection').classList.toggle('hidden',!showTaxDetails);
+ $('lGiftTaxSection').style.setProperty('display',showTaxDetails?'block':'none','important');
+}
 function recalcLocals(){
  const vat=val('lVat')/100,value=val('lValue'),kind=$('lKind').value;
  const maxFee=value<=3000?100:value<=10000?100+0.03*(value-3000):value<=30000?310+0.02*(value-10000):value<=60000?710+0.01*(value-30000):value<=1000000?1010+0.004*(value-60000):value<=2000000?4770+0.002*(value-1000000):value<=5000000?6770+0.0025*(value-2000000):Math.min(25000,14270+0.0015*(value-5000000));
  const rows=[];let taxable=0,nonTax=0;const add=(n,d,a)=>line(n,d,a);
  $('lSalePccSection').classList.toggle('hidden',kind!=='sale');
- $('lGiftExemptionToggle').classList.toggle('hidden',kind!=='gift');$('lGiftTaxSection').classList.toggle('hidden',kind!=='gift'||$('lGiftExemptAll').checked);
+ syncGiftTaxVisibility();
  updateGiftPairValues(value);
  if(kind==='establish'){$('lBreakdown').innerHTML='<div class="note">Ta czynność zostanie dopracowana osobno. Na razie kalkulacja nie jest wykonywana.</div>';$('lTotal').textContent='Do ustalenia';$('lNetGross').textContent='Wymaga dopracowania';return;}
  const fee=kind==='sale'?maxFee/2:maxFee;taxable+=fee;rows.push(add('Taksa notarialna',`${kind==='sale'?'1/2':'pełna'} maksymalnej stawki · maksymalna: ${money(maxFee)} netto`,fee));
@@ -292,7 +299,10 @@ $('giftRelations').addEventListener('input',handleGiftRelationInput);
 $('giftRelations').addEventListener('change',handleGiftRelationInput);
 $('giftAddDonor').addEventListener('click',e=>{e.preventDefault();giftDonors.push({id:++giftPersonId,name:'Darczyńca '+giftPersonId,share:0});renderGiftParties();recalcLocals()});
 $('giftAddRecipient').addEventListener('click',e=>{e.preventDefault();giftRecipients.push({id:++giftPersonId,name:'Obdarowany '+giftPersonId,share:0});renderGiftParties();recalcLocals()});
-$('lGiftExemptAll').addEventListener('change',()=>recalcLocals());
+$('lGiftExemptAll').addEventListener('click',()=>{syncGiftTaxVisibility();recalcLocals()});
+$('lGiftExemptAll').addEventListener('input',()=>{syncGiftTaxVisibility();recalcLocals()});
+$('lGiftExemptAll').addEventListener('change',()=>{syncGiftTaxVisibility();recalcLocals()});
+$('lKind').addEventListener('change',()=>{syncGiftTaxVisibility();recalcLocals()});
 renderGiftParties();
 function formatAmountField(el){const digits=el.value.replace(/\D/g,'');const formatted=digits.replace(/\B(?=(\d{3})+(?!\d))/g,'.');if(el.value!==formatted)el.value=formatted;}
 ['lValue','lMortgageBase'].forEach(id=>$(id).addEventListener('input',()=>{formatAmountField($(id));recalcLocals()}));
