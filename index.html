@@ -375,8 +375,7 @@ $('lCopy_mswia').addEventListener('change',()=>{$('lForeign').checked=$('lCopy_m
 $('lForeign').addEventListener('change',()=>{if(!$('lForeign').checked)$('lCopy_mswia').checked=false;recalcLocals()});
 
 function resetLocalCalculator(){localPccManual=false;$('lPccSaleDisplay').value=0;Object.entries({lKind:'sale',lValue:'',lVat:23,lKwFee:300,lMortgageFee:400,lPcc:19,lMortgageBase:'',lCopyFee:100,c421Fee:200,c423Fee:150,c43Fee:150,c44Fee:100,c46aFee:100,c46bFee:75,c46cFee:50,c43a1Fee:40,c43a2Fee:30,c42shareFee:100,c250Fee:250}).forEach(([k,v])=>$(k).value=v);['lKw','lMortgage','lForeign','lKasCrewan','c421','c423','c43','c44','c46a','c46b','c46c','c43a1','c43a2','c42share','c250'].forEach(id=>$(id).checked=id==='lKw'||id==='lKasCrewan');$('lGiftExemptAll').checked=true;giftPersonId=0;giftDonorSequence=1;giftRecipientSequence=1;giftDonors=[{id:++giftPersonId,name:'Darczyńca 1',share:100,shareInput:'100'}];giftRecipients=[{id:++giftPersonId,name:'Obdarowany 1',share:100,shareInput:'100'}];giftRelationData={};renderGiftParties();$('lCourtManual').value='';document.querySelectorAll('.copy-check').forEach(x=>x.checked=false);document.querySelectorAll('.copy-rate').forEach(x=>x.value='');document.querySelectorAll('.copy-qty').forEach(x=>x.value=1);$('lQty_parties').value=2;syncGiftTaxVisibility();recalcLocals()}
-$('lReset').onclick=resetLocalCalculator;
-$('lPrint').onclick=()=>window.print();
+
 
 // Default example is empty: the user enters the actual participants.
 recalcEstate();recalcReject();recalcLocals();updatePrintCaseTitle();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
