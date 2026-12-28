@@ -4,33 +4,33 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#17243a"><meta name="description" content="Prywatny kalkulator kosztów czynności notarialnych"><link rel="manifest" href="manifest.webmanifest"><title>Kalkulator notarialny</title>
 <style>
 :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#172033;background:#f3f5f8;font-synthesis:none}*{box-sizing:border-box}body{margin:0}header{background:#17243a;color:white;padding:25px max(20px,calc((100% - 1120px)/2)) 27px}.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#b9c5d7;font-weight:700}h1{font-size:27px;margin:8px 0 5px}header p{margin:0;color:#d4dce8;font-size:14px}main{max-width:1120px;margin:22px auto;padding:0 18px 48px}.tabs{display:flex;gap:8px;margin-bottom:16px}.tab{border:1px solid #d5dce6;background:#fff;border-radius:10px;padding:11px 16px;font-weight:700}.tab.active{background:#243a5a;color:#fff;border-color:#243a5a}.layout{display:grid;grid-template-columns:1.12fr .88fr;gap:18px}.panel{background:white;border:1px solid #e3e8ef;border-radius:16px;padding:20px;box-shadow:0 5px 18px #17243a08;min-width:0}.panel h2{font-size:17px;margin:0 0 17px}.field{margin:0 0 14px}.field label{display:block;font-size:13px;font-weight:650;margin-bottom:6px}.field small,.hint{display:block;color:#697589;font-size:12px;margin-top:5px;line-height:1.45}select,input{width:100%;border:1px solid #d5dce6;border-radius:9px;padding:10px 11px;font:inherit;font-size:14px;background:white;color:#172033;outline:none}input[type=checkbox]{width:16px;height:16px;accent-color:#243a5a}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.switchline{display:flex!important;align-items:center;gap:9px}.switchline input{flex:0 0 auto}.sectionlabel{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:#7a8698;font-weight:750;margin:18px 0 8px}.act-block{border:1px solid #dfe5ed;border-radius:11px;padding:0 12px 5px;margin:12px 0;background:#fbfcfe}.act-title{font-size:13px;font-weight:800;letter-spacing:.01em;color:#172b47;padding:11px 10px;margin:0 -12px 2px;background:#edf2f8;border-left:4px solid #365477;border-radius:10px 10px 0 0}.act-block .line{padding:9px 2px}.act-block .line:last-child{border-bottom:0}.summary{background:#17243a;color:white;border-radius:13px;padding:18px;margin-bottom:15px}.summary .label{font-size:12px;color:#c1cada}.total{font-size:34px;font-weight:750;letter-spacing:-.04em;margin-top:5px}.summary .sub{font-size:12px;color:#c1cada;margin-top:4px}.line{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid #edf0f4;font-size:13px}.line strong{white-space:nowrap;font-variant-numeric:tabular-nums}.line .detail{display:block;color:#748094;font-size:11px;margin-top:3px}.note{background:#f5f7fa;border-radius:10px;padding:12px;color:#5e6b7e;font-size:12px;line-height:1.5;margin-top:14px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.scenario-picker{position:relative}.scenario-picker summary{list-style:none;border:1px solid #d5dce6;background:#fff;border-radius:9px;padding:9px 12px;font-weight:650;font-size:13px;color:#24334a;cursor:pointer}.scenario-picker summary::-webkit-details-marker{display:none}.scenario-list{position:absolute;z-index:10;top:calc(100% + 6px);left:0;min-width:290px;max-width:min(360px,calc(100vw - 48px));padding:7px;background:#fff;border:1px solid #dfe5ed;border-radius:12px;box-shadow:0 12px 30px #17243a20}.scenario-list button{display:block;width:100%;text-align:left;border:0;border-radius:8px;padding:10px;white-space:normal;line-height:1.35}.scenario-list button:hover{background:#f3f6fa}.scenario-caption{padding:7px 10px 5px;color:#788496;font-size:11px;line-height:1.4}button{border:1px solid #d5dce6;background:white;border-radius:9px;padding:9px 12px;font-weight:650;font-size:13px;color:#24334a;cursor:pointer}button.primary{background:#243a5a;color:white;border-color:#243a5a}button.danger{color:#a52a2a}.person{border:1px solid #e3e8ef;border-radius:12px;padding:13px;margin:10px 0}.personhead{display:grid;grid-template-columns:1fr 170px auto;gap:9px;align-items:center}.personhead input,.personhead select{min-width:0}.flags{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-top:11px}.flag{font-size:11px;color:#536075;display:flex;align-items:center;gap:5px;min-width:0}.flag input{width:14px;height:14px;flex:0 0 auto}.person .mini{font-size:11px;color:#748094;margin-top:8px}.hidden{display:none!important}.subpanel{background:#fafbfd;border:1px solid #e8edf3;border-radius:12px;padding:13px;margin:12px 0}.subpanel h3{font-size:13px;margin:0 0 12px}.empty{font-size:13px;color:#788496;padding:12px 0}.footer{max-width:1120px;margin:-28px auto 28px;padding:0 18px;color:#8993a2;font-size:11px}@media(max-width:850px){.layout{grid-template-columns:1fr}}
-#locals.layout{align-items:start;grid-template-columns:minmax(0,1.12fr) minmax(330px,.88fr)}
-#locals.layout>.panel:first-child{grid-column:1;grid-row:1;min-width:0}
-#locals.layout>.panel:last-child{grid-column:2;grid-row:1;min-width:0;position:sticky;top:14px;align-self:start}
-#locals #lCopyRecipients,#locals .subpanel{min-width:0}
-#locals .copy-option{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
-#locals .copy-option>.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-#locals .copy-option>*{min-width:0}
+:is(#locals,#swpl).layout{align-items:start;grid-template-columns:minmax(0,1.12fr) minmax(330px,.88fr)}
+:is(#locals,#swpl).layout>.panel:first-child{grid-column:1;grid-row:1;min-width:0}
+:is(#locals,#swpl).layout>.panel:last-child{grid-column:2;grid-row:1;min-width:0;position:sticky;top:14px;align-self:start}
+:is(#locals,#swpl) :is(#lCopyRecipients,#sw-lCopyRecipients),:is(#locals,#swpl) .subpanel{min-width:0}
+:is(#locals,#swpl) .copy-option{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+:is(#locals,#swpl) .copy-option>.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+:is(#locals,#swpl) .copy-option>*{min-width:0}
 
-#locals.layout>.panel{min-width:0}
-#locals.layout>.panel:first-child{grid-column:1;grid-row:1}
-#locals.layout>.panel:last-child{grid-column:2;grid-row:1;align-self:start;position:sticky;top:14px}
-#locals .court-option{display:grid;grid-template-columns:minmax(0,1fr) 90px 145px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #edf0f4}
-#locals .court-option .field{margin:0}
-#locals .court-option .switchline{display:grid!important;grid-template-columns:18px minmax(0,1fr);align-items:start;column-gap:8px;line-height:1.4}#locals .court-option .switchline input{grid-column:1;grid-row:1;width:16px;margin:2px 0 0}#locals .court-option .switchline small{grid-column:2;grid-row:2;margin:5px 0 0}
-#locals .court-option small{display:block;color:#697589;font-size:11px;font-weight:400;margin-top:3px}
-#locals .court-option-share{grid-template-columns:minmax(0,1fr) 90px 145px}
-#locals .court-qty-controls{grid-column:2;grid-row:1;justify-content:center;margin:0}
-#locals .court-option>.field{grid-column:3;grid-row:1}
-#locals .actions{gap:8px}
-#locals .local-summary-actions{margin-top:18px;padding-top:14px;border-top:1px solid #e8ebf0;display:flex;gap:8px;flex-wrap:wrap}
-#locals .local-summary-actions button{flex:0 0 auto;min-height:36px;padding:7px 11px;font-size:12px}
-#locals .pcc-edit-row{align-items:center;gap:8px}
-#locals .pcc-edit-row input{min-width:0;flex:1}
-#locals .pcc-edit-row button{white-space:nowrap;flex:0 0 auto}
+:is(#locals,#swpl).layout>.panel{min-width:0}
+:is(#locals,#swpl).layout>.panel:first-child{grid-column:1;grid-row:1}
+:is(#locals,#swpl).layout>.panel:last-child{grid-column:2;grid-row:1;align-self:start;position:sticky;top:14px}
+:is(#locals,#swpl) .court-option{display:grid;grid-template-columns:minmax(0,1fr) 90px 145px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #edf0f4}
+:is(#locals,#swpl) .court-option .field{margin:0}
+:is(#locals,#swpl) .court-option .switchline{display:grid!important;grid-template-columns:18px minmax(0,1fr);align-items:start;column-gap:8px;line-height:1.4}:is(#locals,#swpl) .court-option .switchline input{grid-column:1;grid-row:1;width:16px;margin:2px 0 0}:is(#locals,#swpl) .court-option .switchline small{grid-column:2;grid-row:2;margin:5px 0 0}
+:is(#locals,#swpl) .court-option small{display:block;color:#697589;font-size:11px;font-weight:400;margin-top:3px}
+:is(#locals,#swpl) .court-option-share{grid-template-columns:minmax(0,1fr) 90px 145px}
+:is(#locals,#swpl) .court-qty-controls{grid-column:2;grid-row:1;justify-content:center;margin:0}
+:is(#locals,#swpl) .court-option>.field{grid-column:3;grid-row:1}
+:is(#locals,#swpl) .actions{gap:8px}
+:is(#locals,#swpl) .local-summary-actions{margin-top:18px;padding-top:14px;border-top:1px solid #e8ebf0;display:flex;gap:8px;flex-wrap:wrap}
+:is(#locals,#swpl) .local-summary-actions button{flex:0 0 auto;min-height:36px;padding:7px 11px;font-size:12px}
+:is(#locals,#swpl) .pcc-edit-row{align-items:center;gap:8px}
+:is(#locals,#swpl) .pcc-edit-row input{min-width:0;flex:1}
+:is(#locals,#swpl) .pcc-edit-row button{white-space:nowrap;flex:0 0 auto}
 
-#locals .actions button{flex:0 0 auto;min-height:36px;padding:7px 11px;font-size:12px}
-@media(max-width:850px){#locals.layout{grid-template-columns:minmax(0,1fr)}#locals.layout>.panel:first-child,#locals.layout>.panel:last-child{grid-column:1;grid-row:auto}#locals.layout>.panel:last-child{position:static}}
+:is(#locals,#swpl) .actions button{flex:0 0 auto;min-height:36px;padding:7px 11px;font-size:12px}
+@media(max-width:850px){:is(#locals,#swpl).layout{grid-template-columns:minmax(0,1fr)}:is(#locals,#swpl).layout>.panel:first-child,:is(#locals,#swpl).layout>.panel:last-child{grid-column:1;grid-row:auto}:is(#locals,#swpl).layout>.panel:last-child{position:static}}
 @media(max-width:600px){
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{font-size:15px;padding-bottom:env(safe-area-inset-bottom)}
@@ -84,18 +84,18 @@ main{margin:14px auto;padding:0 12px 34px}
 @media print{
   .print-case-title{display:block!important;font-size:18pt!important;font-weight:750!important;margin:0 0 7mm!important;color:#172033!important}
 }
-.tax-table-wrap{margin-top:8px;padding:9px 10px;border:1px solid #e1e6ee;border-radius:9px;background:#fff}.tax-table-title{font-size:11px;font-weight:750;color:#35445a;margin-bottom:6px}.tax-table-scroll{overflow-x:auto}.tax-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:10px;line-height:1.3;color:#465367}.tax-table th,.tax-table td{border:1px solid #e2e7ee;padding:5px 4px;vertical-align:middle;text-align:center}.tax-table th{background:#f3f6fa;font-weight:750;color:#344258}.tax-table th:first-child,.tax-table td:first-child{width:22%;text-align:left;font-weight:650}.tax-table-foot{font-size:9px;line-height:1.35;color:#788496;margin-top:5px}@media(max-width:600px){.tax-table{min-width:500px}.tax-table-wrap{padding:7px}.tax-table th,.tax-table td{padding:4px 3px}}@media print{.tax-table-wrap{break-inside:avoid;page-break-inside:avoid}.tax-table{font-size:8pt}}.relationship-info{margin-top:7px;padding:8px 10px;border-radius:8px;background:#f5f7fa;border:1px solid #e5e9f0;color:#526176;font-size:11px;line-height:1.45}.relationship-info strong{display:block;color:#344258;font-size:11px;margin-bottom:3px}.relationship-info span{display:block;margin-top:5px;color:#7a5a32}.group-relationship{margin-top:7px}.gift-parties-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.gift-party-panel{border:1px solid #e1e7ef;border-radius:10px;padding:10px;background:#fff;min-width:0}.gift-party-heading,.gift-relations-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:750;color:#35445a;margin-bottom:8px}.detail-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.detail-heading h2{margin:0}.detail-heading button{flex:0 0 auto}.court-qty-controls{display:flex;align-items:center;gap:5px;margin-left:auto;white-space:nowrap}.court-qty-controls button{padding:4px 9px;min-width:30px;min-height:30px;font-size:15px}.court-qty-count{min-width:18px;text-align:center;font-size:12px;font-weight:750}.court-option{grid-template-columns:minmax(0,1fr) 145px 90px;gap:10px}@media(max-width:600px){#locals .court-option{grid-template-columns:minmax(0,1fr) 78px 105px}#locals .court-option-share{grid-template-columns:minmax(0,1fr) 78px 105px}#locals .court-qty-controls{grid-column:2}#locals .court-option>.field{grid-column:3}.detail-heading{align-items:flex-start}.detail-heading h2{font-size:16px}.detail-heading button{font-size:12px;padding:8px 9px;min-height:38px}.court-qty-controls button{min-height:36px}}
+.tax-table-wrap{margin-top:8px;padding:9px 10px;border:1px solid #e1e6ee;border-radius:9px;background:#fff}.tax-table-title{font-size:11px;font-weight:750;color:#35445a;margin-bottom:6px}.tax-table-scroll{overflow-x:auto}.tax-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:10px;line-height:1.3;color:#465367}.tax-table th,.tax-table td{border:1px solid #e2e7ee;padding:5px 4px;vertical-align:middle;text-align:center}.tax-table th{background:#f3f6fa;font-weight:750;color:#344258}.tax-table th:first-child,.tax-table td:first-child{width:22%;text-align:left;font-weight:650}.tax-table-foot{font-size:9px;line-height:1.35;color:#788496;margin-top:5px}@media(max-width:600px){.tax-table{min-width:500px}.tax-table-wrap{padding:7px}.tax-table th,.tax-table td{padding:4px 3px}}@media print{.tax-table-wrap{break-inside:avoid;page-break-inside:avoid}.tax-table{font-size:8pt}}.relationship-info{margin-top:7px;padding:8px 10px;border-radius:8px;background:#f5f7fa;border:1px solid #e5e9f0;color:#526176;font-size:11px;line-height:1.45}.relationship-info strong{display:block;color:#344258;font-size:11px;margin-bottom:3px}.relationship-info span{display:block;margin-top:5px;color:#7a5a32}.group-relationship{margin-top:7px}.gift-parties-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.gift-party-panel{border:1px solid #e1e7ef;border-radius:10px;padding:10px;background:#fff;min-width:0}.gift-party-heading,.gift-relations-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:750;color:#35445a;margin-bottom:8px}.detail-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.detail-heading h2{margin:0}.detail-heading button{flex:0 0 auto}.court-qty-controls{display:flex;align-items:center;gap:5px;margin-left:auto;white-space:nowrap}.court-qty-controls button{padding:4px 9px;min-width:30px;min-height:30px;font-size:15px}.court-qty-count{min-width:18px;text-align:center;font-size:12px;font-weight:750}.court-option{grid-template-columns:minmax(0,1fr) 145px 90px;gap:10px}@media(max-width:600px){:is(#locals,#swpl) .court-option{grid-template-columns:minmax(0,1fr) 78px 105px}:is(#locals,#swpl) .court-option-share{grid-template-columns:minmax(0,1fr) 78px 105px}:is(#locals,#swpl) .court-qty-controls{grid-column:2}:is(#locals,#swpl) .court-option>.field{grid-column:3}.detail-heading{align-items:flex-start}.detail-heading h2{font-size:16px}.detail-heading button{font-size:12px;padding:8px 9px;min-height:38px}.court-qty-controls button{min-height:36px}}
 .gift-party-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.gift-party-actions button{font-size:11px;padding:6px 8px;white-space:nowrap}.gift-party-row{display:grid;grid-template-columns:minmax(0,1fr) 62px 28px;gap:6px;align-items:center;margin:6px 0}.gift-party-row input{min-width:0;padding:7px;font-size:12px}.gift-party-row button{padding:5px;font-size:11px}.gift-share-total{font-size:10px;color:#718096;margin-top:8px}.gift-share-total.invalid{color:#b45309;font-weight:700}.gift-relation{border:1px solid #e1e7ef;border-radius:10px;padding:11px;margin:9px 0;background:#fff}.gift-relation-title{font-size:12px;font-weight:750;color:#344258;margin-bottom:8px}.gift-relation .two{grid-template-columns:minmax(0,1.55fr) minmax(190px,.8fr);gap:8px}.gift-relation [data-gift-group]{min-width:0;width:100%}.gift-refresh-row{display:flex;justify-content:flex-end;margin:10px 0}.gift-refresh-row button{min-width:190px}.gift-refresh-row.bottom{justify-content:stretch;margin-top:14px}.gift-refresh-row.bottom button{width:100%}.gift-relation label{font-size:11px}.gift-relation select,.gift-relation input{font-size:12px;padding:7px}.gift-relation .relationship-info{margin-top:7px;padding:7px;font-size:10px}.gift-relation .gift-prior{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.gift-prior.hidden{display:none}@media(min-width:851px) and (max-width:1080px),(max-width:600px){.gift-parties-grid{grid-template-columns:1fr}.gift-party-row{grid-template-columns:minmax(0,1fr) 75px 26px}}
-#lBreakdown .cost-heading{margin:11px 2px 0;color:#526176;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
-#lBreakdown .line>div{min-width:0;overflow-wrap:anywhere}
-#lBreakdown .detail:empty{display:none}
-#lBreakdown .local-subtotal{font-weight:750;color:#172b47;border-top:1px solid #d5dce6}
-#lBreakdown>.local-subtotal{font-size:16px;border-top:2px solid #243a5a;border-bottom:0;padding:14px 0 4px}
-#lBreakdown>.local-subtotal strong{font-size:inherit}
+:is(#lBreakdown,#sw-lBreakdown) .cost-heading{margin:11px 2px 0;color:#526176;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+:is(#lBreakdown,#sw-lBreakdown) .line>div{min-width:0;overflow-wrap:anywhere}
+:is(#lBreakdown,#sw-lBreakdown) .detail:empty{display:none}
+:is(#lBreakdown,#sw-lBreakdown) .local-subtotal{font-weight:750;color:#172b47;border-top:1px solid #d5dce6}
+:is(#lBreakdown,#sw-lBreakdown)>.local-subtotal{font-size:16px;border-top:2px solid #243a5a;border-bottom:0;padding:14px 0 4px}
+:is(#lBreakdown,#sw-lBreakdown)>.local-subtotal strong{font-size:inherit}
 @media print{
- #lBreakdown .line{break-inside:avoid!important}
- #lBreakdown .cost-heading{break-after:avoid}
- #lBreakdown .local-subtotal{break-before:avoid}
+ :is(#lBreakdown,#sw-lBreakdown) .line{break-inside:avoid!important}
+ :is(#lBreakdown,#sw-lBreakdown) .cost-heading{break-after:avoid}
+ :is(#lBreakdown,#sw-lBreakdown) .local-subtotal{break-before:avoid}
 }
 #reject .r-extracts{border-top:1px solid #dfe5ed;padding-top:12px;margin:2px 0 16px}
 #reject .r-caption{display:flex;justify-content:space-between;align-items:baseline;color:#243a5a;font-size:14px;margin-bottom:12px}
@@ -106,7 +106,7 @@ main{margin:14px auto;padding:0 12px 34px}
 #reject .r-extracts .hint{margin:0}
 #reject #rSecond .r-extracts{margin-bottom:0}
 #reject .r-subtotal{border-top:1px solid #c9d5e4;color:#172b47;font-weight:750}
-#reject .print-case-title{overflow-wrap:anywhere}
+:is(#reject,#locals,#swpl) .print-case-title{overflow-wrap:anywhere;break-after:avoid}
 @media print{
  #reject .act-block,#reject .line,#reject .summary{break-inside:avoid!important;page-break-inside:avoid!important}
  #reject .detail-heading button{display:none}
@@ -153,10 +153,41 @@ main{margin:14px auto;padding:0 12px 34px}
  #estate .act-block,#estate .line,#estate .summary,#estateWarnings{break-inside:avoid!important;page-break-inside:avoid!important}
  #estate .sectionlabel,#printCaseTitle{break-after:avoid}
 }
+
+#swpl .book-choice{background:#edf3fa;border-left:4px solid #365477}
+#swpl .book-choice .field{margin-bottom:0}
+#swpl #sw-swBookHint{margin-top:8px;color:#425875}
+#swpl #sw-description{font-weight:650;font-size:13px;line-height:1.55;color:#425875;margin:0 0 12px}
+#swpl .summary .total{font-size:clamp(23px,3vw,32px);overflow-wrap:anywhere}
+#swpl .gift-relation [hidden]{display:none!important}
+#swpl [id="sw-swFraction"]{margin:8px 0;padding:10px;background:white;border-radius:8px}
+#swpl .court-option{grid-template-columns:minmax(0,1fr) 92px 100px}
+#swpl .court-option .switchline{font-size:13px}
+#swpl input:focus-visible,#swpl select:focus-visible{outline:2px solid #42648b}
+#swpl .gift-party-heading{flex-wrap:wrap}
+#swpl .gift-relation-title{overflow-wrap:anywhere}
+#swpl .gift-relation .two{grid-template-columns:minmax(0,1fr)}
+#swpl .gift-relation .two .field{margin-bottom:0}
+#swpl .line>div{min-width:0;overflow-wrap:anywhere}
+.tabs{flex-wrap:wrap} #swpl .court-option small{grid-column:2} #swpl .hidden{display:none!important}
+@media(max-width:600px){
+ #swpl .court-option{grid-template-columns:1fr minmax(100px,40%)}
+ #swpl .court-option .switchline{grid-column:1/-1}
+ #swpl .court-option>.field{grid-column:2;grid-row:2}
+ #swpl .court-option .court-qty-controls{grid-column:1;grid-row:2;justify-content:start}
+ #swpl .copy-option{grid-template-columns:minmax(0,1fr);margin:14px 0;gap:6px}
+ #swpl .copy-option .field{margin-bottom:0}
+ #swpl .detail-heading{flex-wrap:wrap}
+}
+@media print{
+ #swpl.layout>.panel:last-child{position:static!important}
+ #swpl .detail-heading button{display:none!important}
+ #swpl .act-block,#swpl .line,#swpl .summary{break-inside:avoid!important}
+}
 </style></head>
-<body><header><div class="eyebrow">Narzędzie wewnętrzne · wersja testowa 0.13</div><h1>Kalkulator notarialny</h1><p>Sprawy spadkowe · Odrzucenie spadku</p></header>
+<body><header><div class="eyebrow">Narzędzie wewnętrzne · wersja 57</div><h1>Kalkulator notarialny</h1><p>Sprawy spadkowe · Odrzucenie spadku · Lokale mieszkalne · SWPL</p></header>
 <main>
-<div class="tabs"><button class="tab active" data-tab="estate">Sprawa spadkowa</button><button class="tab" data-tab="reject">Odrzucenie spadku</button><button class="tab" data-tab="locals">Lokale mieszkalne</button></div>
+<div class="tabs"><button class="tab active" data-tab="estate">Sprawa spadkowa</button><button class="tab" data-tab="reject">Odrzucenie spadku</button><button class="tab" data-tab="locals">Lokale mieszkalne</button><button class="tab" data-tab="swpl" title="Spółdzielcze własnościowe prawo do lokalu">SWPL</button></div>
 <section id="estate" class="layout">
 <form class="panel" id="estateForm" autocomplete="off">
 <h2>Parametry sprawy spadkowej</h2>
@@ -290,27 +321,33 @@ main{margin:14px auto;padding:0 12px 34px}
 <div id="rBreakdown"></div><div class="note">Wypisy liczone według progów § 12 rozporządzenia o maksymalnych stawkach taksy notarialnej. Wartości można zmieniać.</div></div></section>
 <section id="locals" class="layout hidden">
 <div class="panel"><h2>Parametry czynności – lokal mieszkalny</h2>
+<div class="field"><label for="lCaseName">Nazwisko / oznaczenie sprawy</label><input type="text" id="lCaseName" autocomplete="off" placeholder="np. Kowalski"></div>
 <div class="field"><label for="lKind">Rodzaj czynności</label><select id="lKind"><option value="sale">Sprzedaż lokalu mieszkalnego – 1/2 maksymalnej taksy</option><option value="gift">Darowizna lokalu mieszkalnego – pełna maksymalna taksa</option><option value="establish">Ustanowienie odrębnej własności lokalu – do dopracowania</option></select></div>
 <div class="field"><label for="lValue">Wartość lokalu (zł)</label><input id="lValue" type="text" inputmode="numeric" autocomplete="off" placeholder="np. 500.000"></div>
 <div class="field"><label for="lVat">VAT (%)</label><input id="lVat" type="number" min="0" step="0.01" value="23"></div>
 <div id="lSalePccSection"><div class="sectionlabel">Podatek PCC od sprzedaży lokalu</div><div class="field"><label class="switchline"><input id="lPccSaleEnabled" type="checkbox" checked> Dolicz PCC 2% od wartości lokalu</label><small>Odznacz, jeżeli czynność korzysta ze zwolnienia z PCC. Podatek naliczany automatycznie dla sprzedaży.</small></div><div class="field"><label for="lPccSaleDisplay">PCC od sprzedaży (zł)</label><div class="two pcc-edit-row"><input id="lPccSaleDisplay" type="number" min="0" step="1" value="0"><button type="button" class="small" id="lPccSaleDefault">Przywróć 2%</button></div><small>Możesz wpisać inną kwotę ręcznie. Przycisk przywraca wyliczenie 2% wartości lokalu.</small></div></div>
 <div id="lGiftExemptionToggle" class="field hidden"><label class="switchline"><input id="lGiftExemptAll" type="checkbox" checked> Darowizna korzysta ze zwolnienia z podatku od spadków i darowizn</label><small>Zwolnienie z art. 4a ustawy o podatku od spadków i darowizn obejmuje: małżonka, zstępnych (np. dzieci, wnuki), wstępnych (np. rodziców, dziadków), pasierba, rodzeństwo, ojczyma i macochę – po spełnieniu ustawowych warunków.</small><small>Po odznaczeniu rozwiną się ustawienia podatkowe dla poszczególnych relacji darczyńca–obdarowany. W tych ustawieniach można osobno zaznaczyć zwolnienie art. 4a dla każdej relacji.</small></div><div id="lGiftTaxSection" class="subpanel hidden"><h3>Podatek od spadków i darowizn</h3>
 <div class="hint">Pierwszy darczyńca i pierwszy obdarowany mają po 100% udziałów. W razie potrzeby dodaj kolejne osoby i dostosuj udziały. Udziały darczyńców określają, jaką część wartości lokalu przekazuje każda osoba, a udziały obdarowanych – jaką część całej darowizny otrzymuje każda z nich. Kalkulator utworzy osobną relację podatkową dla każdej pary darczyńca–obdarowany.</div>
-<div class="gift-parties-grid"><div class="gift-party-panel"><div class="gift-party-heading">Darczyńcy <div class="gift-party-actions"><button type="button" class="small" id="giftAddDonor" onclick="addGiftDonor();return false;">+ Dodaj darczyńcę</button><button type="button" class="small" id="giftEqualDonors" onclick="equalizeGiftShares('donor');return false;">Wyrównaj udziały</button></div></div><div id="giftDonors"></div><div class="gift-share-total" id="giftDonorTotal">Suma udziałów: 100%</div></div><div class="gift-party-panel"><div class="gift-party-heading">Obdarowani <div class="gift-party-actions"><button type="button" class="small" id="giftAddRecipient" onclick="addGiftRecipient();return false;">+ Dodaj obdarowanego</button><button type="button" class="small" id="giftEqualRecipients" onclick="equalizeGiftShares('recipient');return false;">Wyrównaj udziały</button></div></div><div id="giftRecipients"></div><div class="gift-share-total" id="giftRecipientTotal">Suma udziałów: 100%</div></div></div>
-<div class="gift-refresh-row"><button type="button" class="primary" id="giftRefreshTop" onclick="refreshGiftTax();return false;">↻ Odśwież dane i przelicz podatek</button></div>
+<div class="gift-parties-grid"><div class="gift-party-panel"><div class="gift-party-heading">Darczyńcy <div class="gift-party-actions"><button type="button" class="small" id="giftAddDonor">+ Dodaj darczyńcę</button><button type="button" class="small" id="giftEqualDonors">Wyrównaj udziały</button></div></div><div id="giftDonors"></div><div class="gift-share-total" id="giftDonorTotal">Suma udziałów: 100%</div></div><div class="gift-party-panel"><div class="gift-party-heading">Obdarowani <div class="gift-party-actions"><button type="button" class="small" id="giftAddRecipient">+ Dodaj obdarowanego</button><button type="button" class="small" id="giftEqualRecipients">Wyrównaj udziały</button></div></div><div id="giftRecipients"></div><div class="gift-share-total" id="giftRecipientTotal">Suma udziałów: 100%</div></div></div>
+<div class="gift-refresh-row"><button type="button" class="primary" id="giftRefreshTop">↻ Odśwież dane i przelicz podatek</button></div>
 <div class="gift-relations-heading">Relacje podatkowe</div><div class="hint">Dla każdej pary określ właściwą grupę podatkową i osobno oceń możliwość zwolnienia z art. 4a. Nie zaznaczaj zwolnienia automatycznie tylko dlatego, że osoba należy do I grupy.</div><div id="giftRelations"></div>
 <div class="note">Kwoty wolne: I grupa – 36 120 zł; II grupa – 27 090 zł; III grupa – 5 733 zł. Podatek obliczany od nadwyżki ponad kwotę wolną według skal z art. 15 ustawy i § 2 rozporządzenia Ministra Finansów z 28 czerwca 2023 r.</div>
 <div class="tax-table-wrap"><div class="tax-table-title">Tabela stawek podatku – do ręcznego obliczenia</div><div class="tax-table-scroll"><table class="tax-table"><thead><tr><th>Kwota nadwyżki</th><th>I grupa</th><th>II grupa</th><th>III grupa</th></tr></thead><tbody><tr><td>do 11 833 zł</td><td>3%</td><td>7%</td><td>12%</td></tr><tr><td>11 833–23 665 zł</td><td>355 zł + 5% nadwyżki ponad 11 833 zł</td><td>828,40 zł + 9% nadwyżki ponad 11 833 zł</td><td>1 420 zł + 16% nadwyżki ponad 11 833 zł</td></tr><tr><td>ponad 23 665 zł</td><td>946,60 zł + 7% nadwyżki ponad 23 665 zł</td><td>1 893,30 zł + 12% nadwyżki ponad 23 665 zł</td><td>3 313,20 zł + 20% nadwyżki ponad 23 665 zł</td></tr></tbody></table></div><div class="tax-table-foot">Podane progi dotyczą nadwyżki podstawy opodatkowania ponad kwotę wolną. Podstawa: art. 15 ustawy o podatku od spadków i darowizn.</div></div>
-<div class="line"><div>Łączny podatek od spadków i darowizn<span class="detail" id="lGiftTaxDetail">Suma podatków dla poszczególnych relacji</span></div><strong id="lGiftTaxAmount">0,00 zł</strong></div><div class="gift-refresh-row bottom"><button type="button" class="primary" id="giftRefreshBottom" onclick="refreshGiftTax();return false;">↻ Odśwież dane i przelicz podatek</button></div></div><div class="sectionlabel">Wniosek wieczystoksięgowy</div>
+<div class="line"><div>Łączny podatek od spadków i darowizn<span class="detail" id="lGiftTaxDetail">Suma podatków dla poszczególnych relacji</span></div><strong id="lGiftTaxAmount">0,00 zł</strong></div><div class="gift-refresh-row bottom"><button type="button" class="primary" id="giftRefreshBottom">↻ Odśwież dane i przelicz podatek</button></div></div>
+<div data-kw>
+<div class="sectionlabel">Wniosek wieczystoksięgowy</div>
 <div class="field"><label class="switchline"><input id="lKw" type="checkbox" checked> Uwzględnij wynagrodzenie notariusza za wniosek KW</label></div>
 <div class="two"><div class="field"><label for="lKwFee">Wynagrodzenie netto (zł)</label><input id="lKwFee" type="number" min="0" step="0.01" value="300"></div></div><div class="subpanel"><h3>Opłaty sądowe – wybierz właściwe pozycje</h3><div class="field"><label for="lCourtManual">Ręcznie wpisana łączna opłata sądowa (zł)</label><input id="lCourtManual" type="number" min="0" step="1" placeholder="Wpisz łączną kwotę lub pozostaw puste, aby wybrać pozycje poniżej"><small>Wpisana kwota zastępuje sumę zaznaczonych pozycji. Nie musisz wtedy niczego zaznaczać.</small></div><div class="hint">Zaznacz odpowiednie pozycje. Kwoty możesz edytować. Jeśli wpiszesz łączną kwotę ręcznie, zastąpi ona zaznaczone pozycje.</div><div id="lCourtOptions">
 <div class="court-option" data-quantity="1"><label class="switchline"><input type="checkbox" id="c421" class="court-check"> Wpis własności, użytkowania wieczystego lub ograniczonego prawa rzeczowego<small>art. 42 ust. 1</small></label><div class="court-qty-controls"><button type="button" class="court-qty-minus" aria-label="Zmniejsz liczbę opłat">−</button><span class="court-qty-count">1</span><button type="button" class="court-qty-plus" aria-label="Zwiększ liczbę opłat">+</button></div><div class="field"><label for="c421Fee">Kwota (zł)</label><input id="c421Fee" class="court-amount" type="number" min="0" step="1" value="200"></div></div><div class="court-option" data-quantity="1"><label class="switchline"><input type="checkbox" id="c423" class="court-check"> Wpis na podstawie dziedziczenia, zapisu, działu spadku albo zniesienia współwłasności<small>art. 42 ust. 3</small></label><div class="court-qty-controls"><button type="button" class="court-qty-minus" aria-label="Zmniejsz liczbę opłat">−</button><span class="court-qty-count">1</span><button type="button" class="court-qty-plus" aria-label="Zwiększ liczbę opłat">+</button></div><div class="field"><label for="c423Fee">Kwota (zł)</label><input id="c423Fee" class="court-amount" type="number" min="0" step="1" value="150"></div></div><div class="court-option" data-quantity="1"><label class="switchline"><input type="checkbox" id="c43" class="court-check"> Wpis z art. 43 – prawa osobiste i roszczenia<small>art. 43</small></label><div class="court-qty-controls"><button type="button" class="court-qty-minus" aria-label="Zmniejsz liczbę opłat">−</button><span class="court-qty-count">1</span><button type="button" class="court-qty-plus" aria-label="Zwiększ liczbę opłat">+</button></div><div class="field"><label for="c43Fee">Kwota (zł)</label><input id="c43Fee" class="court-amount" type="number" min="0" step="1" value="150"></div></div><div class="court-option" data-quantity="1"><label class="switchline"><input type="checkbox" id="c44" class="court-check"> Założenie KW, połączenie lub odłączenie nieruchomości, ostrzeżenie, inne wpisy<small>art. 44 ust. 1</small></label><div class="court-qty-controls"><button type="button" class="court-qty-minus" aria-label="Zmniejsz liczbę opłat">−</button><span class="court-qty-count">1</span><button type="button" class="court-qty-plus" aria-label="Zwiększ liczbę opłat">+</button></div><div class="field"><label for="c44Fee">Kwota (zł)</label><input id="c44Fee" class="court-amount" type="number" min="0" step="1" value="100"></div></div><div class="court-option" data-quantity="1"><label class="switchline"><input type="checkbox" id="c46a" class="court-check"> Wykreślenie wpisu z art. 42 ust. 1, np. hipoteki<small>art. 46 w zw. z art. 42 ust. 1</small></label><div class="court-qty-controls"><button type="button" class="court-qty-minus" aria-label="Zmniejsz liczbę opłat">−</button><span class="court-qty-count">1</span><button type="button" class="court-qty-plus" aria-label="Zwiększ liczbę opłat">+</button></div><div class="field"><label for="c46aFee">Kwota (zł)</label><input id="c46aFee" class="court-amount" type="number" min="0" step="1" value="100"></div></div><div class="court-option" data-quantity="1"><label class="switchline"><input type="checkbox" id="c46b" class="court-check"> Wykreślenie wpisu z art. 42 ust. 3 albo art. 43<small>art. 46 w zw. z art. 43</small></label><div class="court-qty-controls"><button type="button" class="court-qty-minus" aria-label="Zmniejsz liczbę opłat">−</button><span class="court-qty-count">1</span><button type="button" class="court-qty-plus" aria-label="Zwiększ liczbę opłat">+</button></div><div class="field"><label for="c46bFee">Kwota (zł)</label><input id="c46bFee" class="court-amount" type="number" min="0" step="1" value="75"></div></div><div class="court-option" data-quantity="1"><label class="switchline"><input type="checkbox" id="c46c" class="court-check"> Wykreślenie wpisu z art. 44, np. ostrzeżenia<small>art. 46 w zw. z art. 44 ust. 1</small></label><div class="court-qty-controls"><button type="button" class="court-qty-minus" aria-label="Zmniejsz liczbę opłat">−</button><span class="court-qty-count">1</span><button type="button" class="court-qty-plus" aria-label="Zwiększ liczbę opłat">+</button></div><div class="field"><label for="c46cFee">Kwota (zł)</label><input id="c46cFee" class="court-amount" type="number" min="0" step="1" value="50"></div></div><div class="court-option" data-quantity="1"><label class="switchline"><input type="checkbox" id="c43a1" class="court-check"> Wpis służebności przesyłu na rzecz przedsiębiorcy telekomunikacyjnego<small>art. 43a ust. 1</small></label><div class="court-qty-controls"><button type="button" class="court-qty-minus" aria-label="Zmniejsz liczbę opłat">−</button><span class="court-qty-count">1</span><button type="button" class="court-qty-plus" aria-label="Zwiększ liczbę opłat">+</button></div><div class="field"><label for="c43a1Fee">Kwota (zł)</label><input id="c43a1Fee" class="court-amount" type="number" min="0" step="1" value="40"></div></div><div class="court-option" data-quantity="1"><label class="switchline"><input type="checkbox" id="c43a2" class="court-check"> Wpis z art. 30 ust. 5a albo art. 33 ust. 3a ustawy telekomunikacyjnej<small>art. 43a ust. 2</small></label><div class="court-qty-controls"><button type="button" class="court-qty-minus" aria-label="Zmniejsz liczbę opłat">−</button><span class="court-qty-count">1</span><button type="button" class="court-qty-plus" aria-label="Zwiększ liczbę opłat">+</button></div><div class="field"><label for="c43a2Fee">Kwota (zł)</label><input id="c43a2Fee" class="court-amount" type="number" min="0" step="1" value="30"></div></div>
 <div class="court-option court-option-share" data-quantity="1"><label class="switchline"><input type="checkbox" id="c42share" class="court-check"> Wpis udziału – opłata proporcjonalna do udziału, nie mniej niż 100 zł <small>art. 42 ust. 2</small></label><div class="court-qty-controls"><button type="button" class="court-qty-minus" aria-label="Zmniejsz liczbę opłat">−</button><span class="court-qty-count">1</span><button type="button" class="court-qty-plus" aria-label="Zwiększ liczbę opłat">+</button></div><div class="field"><label for="c42shareFee">Opłata sądowa (zł)</label><input id="c42shareFee" type="number" min="0" step="1" value="100"></div></div>
 <div class="court-option court-option-share" data-quantity="1"><label class="switchline"><input type="checkbox" id="c250" class="court-check"> Wykreślenie roszczenia o opłatę przekształceniową po wniesieniu opłaty jednorazowej <small>250 zł · art. 7 ust. 10 pkt 1 ustawy z 20 lipca 2018 r.</small></label><div class="court-qty-controls"><button type="button" class="court-qty-minus" aria-label="Zmniejsz liczbę opłat">−</button><span class="court-qty-count">1</span><button type="button" class="court-qty-plus" aria-label="Zwiększ liczbę opłat">+</button></div><div class="field"><label for="c250Fee">Opłata sądowa (zł)</label><input id="c250Fee" class="court-amount" type="number" min="0" step="1" value="250"></div></div></div></div>
 
+</div>
+<div data-mortgage>
 <div class="sectionlabel">Hipoteka</div>
 <div class="field"><label class="switchline"><input id="lMortgage" type="checkbox"> W akcie ustanawiana jest hipoteka</label></div>
 <div class="two"><div class="field"><label for="lMortgageFee">Dodatkowa taksa netto (zł)</label><input id="lMortgageFee" type="number" min="0" step="0.01" value="400"></div><div class="field"><label for="lPcc">PCC przy wierzytelności o wysokości nieustalonej (zł)</label><input id="lPcc" type="number" min="0" step="1" value="19"></div></div><div class="field"><label for="lMortgageBase">Kwota istniejącej wierzytelności zabezpieczonej hipoteką (zł)</label><input id="lMortgageBase" type="text" inputmode="numeric" autocomplete="off" placeholder="Pozostaw puste dla PCC 19 zł"><small>Po wpisaniu kwoty kalkulator zastosuje stawkę 0,1% i pominie ryczałt 19 zł.</small></div>
+</div>
 <div class="sectionlabel">Wypisy</div>
 <div class="field"><label for="lCopyFee">Domyślna taksa za jeden wypis netto (zł)</label><input id="lCopyFee" type="number" min="0" step="0.01" value="100"><small>Stawka stosowana do każdego zaznaczonego wypisu, chyba że podasz indywidualną kwotę.</small></div>
 <div class="subpanel"><h3>Wypisy – zaznacz konkretne egzemplarze</h3><div class="hint">Zaznacz, które wypisy będą wysyłane lub wydawane. Możesz określić liczbę egzemplarzy oraz indywidualną taksę netto. Puste pole stawki indywidualnej oznacza użycie stawki domyślnej.</div><div id="lCopyRecipients">
@@ -326,7 +363,7 @@ main{margin:14px auto;padding:0 12px 34px}
 
 <div class="note">Ustanowienie odrębnej własności lokalu jest uwzględnione jako rodzaj czynności, ale jego sposób naliczania taksy i opłat wymaga osobnego dopracowania. Na razie kalkulator nie wylicza automatycznie tej czynności.</div>
 </div>
-<div class="panel"><div class="detail-heading"><h2>Szczegółowe rozliczenie</h2><button type="button" class="primary" onclick="recalculateAll();return false;">Podlicz wszystko</button></div><div class="summary"><div class="label">Łączny koszt brutto</div><div class="total" id="lTotal">—</div></div><div id="lBreakdown"></div><div class="actions local-summary-actions"><button type="button" class="primary" id="lReset" onclick="resetLocalCalculator();return false;">Przywróć ustawienia domyślne</button><button type="button" id="lPrint" onclick="window.print();return false;">Drukuj rozliczenie</button></div><div class="note">Taksa maksymalna obliczana jest według § 3 rozporządzenia w sprawie maksymalnych stawek taksy notarialnej w brzmieniu obowiązującym od 5 listopada 2026 r. Sprzedaż lokalu mieszkalnego: połowa stawki na podstawie § 6 pkt 19. Darowizna: zgodnie z przyjętą w kancelarii zasadą pełnej stawki. Opłaty sądowe są poza podstawą VAT.</div></div>
+<div class="panel"><div class="print-case-title" id="lPrintTitle"></div><div class="detail-heading"><h2>Szczegółowe rozliczenie</h2><button type="button" class="primary">Podlicz wszystko</button></div><div class="summary"><div class="label">Łączny koszt brutto</div><div class="total" id="lTotal">—</div></div><div id="lBreakdown"></div><div class="actions local-summary-actions"><button type="button" class="primary" id="lReset">Przywróć ustawienia domyślne</button><button type="button" id="lPrint">Drukuj rozliczenie</button></div><div class="note">Taksa maksymalna obliczana jest według § 3 rozporządzenia w sprawie maksymalnych stawek taksy notarialnej w brzmieniu obowiązującym od 5 listopada 2026 r. Sprzedaż lokalu mieszkalnego: połowa stawki na podstawie § 6 pkt 19. Darowizna: zgodnie z przyjętą w kancelarii zasadą pełnej stawki. Opłaty sądowe są poza podstawą VAT.</div></div>
 </section>
 </main><div class="footer">Prototyp do testowania. Przed wykorzystaniem w kancelarii należy zweryfikować konkretne czynności, stawki i zasady rozliczania.</div>
 <script>
@@ -345,7 +382,7 @@ main{margin:14px auto;padding:0 12px 34px}
       tab.classList.toggle('active',active);
       tab.setAttribute('aria-selected',active?'true':'false');
     });
-    ['estate','reject','locals'].forEach(function(id){
+    ['estate','reject','locals','swpl'].forEach(function(id){
       const panel=document.getElementById(id);
       if(panel) panel.classList.toggle('hidden',id!==target);
     });
@@ -361,7 +398,7 @@ function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':
 
 function updatePrintCaseTitle(){const name=$('caseName').value.trim();$('printCaseTitle').textContent=name?'Sprawa spadkowa – '+name:'Sprawa spadkowa'}
 
-function recalculateAll(){recalcEstate();recalcReject();recalcLocals();}
+function recalculateAll(){recalcEstate();recalcReject();recalcLocals();recalcSwpl();}
 
 const estateRoles={
  heir:['Spadkobierca ustawowy','nodp','accept'],
@@ -778,6 +815,136 @@ $('rReset').onclick=()=>{
  recalcReject();
 };
 $('rPrint').onclick=()=>window.print();
+function createCooperativeSection(){
+ const root=document.getElementById('locals').cloneNode(true);
+ root.id='swpl';
+ const field=id=>root.querySelector('#'+id);
+ root.querySelector('h2').textContent='Spółdzielcze własnościowe prawo do lokalu';
+ field('lKind').innerHTML='<option value="sale">Sprzedaż – ½ maksymalnej taksy</option><option value="gift">Darowizna – ½ maksymalnej taksy</option>';
+ root.querySelector('label[for="lValue"]').textContent='Wartość prawa (zł)';
+ field('lValue').inputMode='decimal';
+ field('lMortgageBase').inputMode='decimal';
+ field('lSalePccSection').querySelector('.sectionlabel').textContent='PCC od sprzedaży prawa';
+ field('lPccSaleEnabled').nextSibling.textContent=' Dolicz PCC 2% od wartości prawa';
+ field('lPccSaleDisplay').closest('.field').querySelector('small').textContent='Po zmianie wartości prawa kalkulator wraca do automatycznego wyliczenia 2%. Przy sprzedaży udziału sprawdź prawo pierwokupu i liczbę wypisów dla współuprawnionych.';
+ field('lGiftTaxSection').querySelector('.hint').textContent='Udziały podaj procentowo lub jako ułamki, np. 1/2. Każdy darczyńca przekazuje swoją część proporcjonalnie do udziałów obdarowanych.';
+ field('lValue').closest('.field').insertAdjacentHTML('afterend',`
+ <div class="field hidden" id="swLimit">
+  <label for="swGroup">Limit taksy dla stron czynności</label>
+  <select id="swGroup"><option value="">Wybierz limit</option><option value="15000">I grupa podatkowa – 15 000 zł</option><option value="25000">Pozostałe przypadki – 25 000 zł</option></select>
+  <small>Połowa taksy jest obliczana po zastosowaniu limitu.</small>
+ </div>`);
+ field('lKind').closest('.field').after(Object.assign(document.createElement('div'),{
+  className:'subpanel book-choice',
+  innerHTML:`<div class="field"><label for="swBook">Księga wieczysta</label>
+   <select id="swBook">
+    <option value="none">Brak KW – bez zakładania</option>
+    <option value="existing">Istniejąca KW – wpis nabywcy</option>
+    <option value="new">Założenie KW i wpis nabywcy</option>
+   </select><small id="swBookHint"></small></div>`
+ }));
+ const court=field('lCourtOptions');
+ const courtRow=(key,title,basis,amount,checked=false)=>`
+  <div class="court-option" data-quantity="1"><label class="switchline"><input type="checkbox" class="court-check" id="${key}" ${checked?'checked':''}> ${title}<small>${basis}</small></label>
+  <div class="court-qty-controls"><button type="button" class="court-qty-minus" aria-label="Zmniejsz liczbę opłat">−</button><span class="court-qty-count">1</span><button type="button" class="court-qty-plus" aria-label="Zwiększ liczbę opłat">+</button></div>
+  <div class="field"><label for="${key}Fee">Kwota (zł)</label><input id="${key}Fee" class="court-amount" type="number" min="0" step="1" value="${amount}"></div></div>`;
+ court.innerHTML=courtRow('swOpen','Założenie księgi wieczystej','art. 44 ust. 1 pkt 1',100,true)+
+ courtRow('swRight','Wpis prawa na rzecz nabywcy','art. 42 ust. 1',200,true)+
+ `<div id="swFraction" class="field"><label for="swShare">Udział w nabywanym prawie</label><input id="swShare" type="text" value="1/1" placeholder="np. 3/4"><small>Wpisz ułamek lub procent. Wartość prawa powyżej powinna odpowiadać nabywanemu udziałowi.</small></div>`+
+ courtRow('swLien','Wpis hipoteki','art. 42 ust. 1',200)+
+ courtRow('swRemove','Wykreślenie hipoteki','art. 46 w zw. z art. 42 ust. 1',100)+
+ courtRow('swClaim','Wpis prawa osobistego lub roszczenia','art. 43',150)+
+ courtRow('swClear','Wykreślenie roszczenia','art. 46 w zw. z art. 43',75)+
+ courtRow('swOther','Inny wpis','art. 44 ust. 1',100);
+ root.querySelector('label[for="swRightFee"]').textContent='Pełny wpis (zł)';
+ field('lCopy_starostwo').nextSibling.textContent=' Wypis do spółdzielni mieszkaniowej';
+ const coopRow=field('lCopy_starostwo').closest('.copy-option');
+ for(const el of coopRow.querySelectorAll('[id]'))el.id=el.id.replace('starostwo','coop');
+ for(const el of coopRow.querySelectorAll('[for]'))el.htmlFor=el.htmlFor.replace('starostwo','coop');
+ root.querySelector('.panel:first-child > .note')?.remove();
+ const summary=root.querySelector('.panel:last-child');
+ summary.querySelector('.note').textContent='Sprzedaż i darowizna SWPL – połowa maksymalnej stawki (§ 6 pkt 5). Wniosek KW, opłaty sądowe i wypisy są rozliczane oddzielnie.';
+ summary.querySelector('.detail-heading').insertAdjacentHTML('afterend','<div id="description"></div>');
+ field('lTotal').setAttribute('aria-live','polite');
+ for(const el of root.querySelectorAll('[id]'))el.id='sw-'+el.id;
+ for(const el of root.querySelectorAll('label[for]'))el.htmlFor='sw-'+el.htmlFor;
+ document.getElementById('locals').after(root);
+ return root;
+}
+function bindPropertyCalculator(root,coop){
+ const prefix=coop?'sw-':'';
+ const $=key=>document.getElementById(prefix+key);
+ const fieldKey=el=>el.id.slice(prefix.length);
+ const isBook=()=>!coop||$('swBook').value!=='none';
+ const signedMoney=raw=>Number(String(raw).replace(/\s|\./g,'').replace(',','.'));
+ const val=id=>{
+  const raw=$(id).value;
+  const amount=id==='lValue'||id==='lMortgageBase'?signedMoney(raw):Number(raw);
+  return Number.isFinite(amount)?Math.max(0,amount):0;
+ };
+ function updateBook(){
+  const mode=$('swBook').value;
+  const on=isBook(),opening=mode==='new';
+  root.querySelector('[data-kw]').classList.toggle('hidden',!on);
+  root.querySelector('[data-mortgage]').classList.toggle('hidden',!on);
+  $('lCopy_court').closest('.copy-option').classList.toggle('hidden',!on);
+  $('lCopy_bank').closest('.copy-option').classList.toggle('hidden',!on);
+  $('swOpen').closest('.court-option').classList.toggle('hidden',!opening);
+  $('swOpen').checked=opening;
+  $('swRight').checked=on;
+  $('lKw').checked=on;
+  $('lCopy_court').checked=on;
+  $('lCourtManual').value='';
+  if(!on){
+   $('lMortgage').checked=false;
+   $('lCopy_bank').checked=false;
+   $('lCourtOptions').querySelectorAll('.court-check').forEach(el=>el.checked=false);
+  }
+  $('swBookHint').textContent=on?
+   'Wniosek i wypis do sądu są domyślnie zaznaczone. Poniżej możesz zmienić opłaty.':
+   'Bez wniosku, opłat sądowych, wypisu do sądu i hipoteki.';
+ }
+ function setSwDescription(){
+  const kind=$('lKind').value==='gift'?'Darowizna':'Sprzedaż';
+  const taxNote=kind==='Darowizna'
+   ? ($('lGiftExemptAll').checked?'Zaznaczono zwolnienie z podatku od darowizny':'')
+   : ($('lPccSaleEnabled').checked?'':'Wyłączono PCC od sprzedaży');
+  $('description').textContent=[kind+' SWPL',swAmount($('lValue'))===null||!val('lValue')?'Brak poprawnej wartości':money(val('lValue')),$('swBook').selectedOptions[0].textContent,taxNote].filter(Boolean).join(' · ');
+ }
+ function incomplete(message){
+  $('lTotal').textContent='Do uzupełnienia';
+  $('lBreakdown').innerHTML='<div class="note" role="status">'+escapeHtml(message)+'</div>';
+ }
+ function swRightShare(){
+  const raw=$('swShare').value.trim().replace(/\s/g,'').replace(',','.');
+  if(/^\d+\/\d+$/.test(raw)){
+   const [a,b]=raw.split('/').map(Number);
+   return a>0&&a<=b&&Number.isSafeInteger(b)?a/b:0;
+  }
+  if(!/^\d+(\.\d+)?%?$/.test(raw))return 0;
+  const n=Number(raw.replace('%',''));
+  return n>0&&n<=100?n/100:0;
+ }
+ function swAmount(input){
+  const raw=input.value.trim().replace(/\s/g,'').replace(/zł$/i,'');
+  if(!raw)return '';
+  if(!/^\d[\d.]*(,\d{0,2})?$/.test(raw))return null;
+  const [whole,cents]=raw.split(',');
+  const digits=whole.replace(/\./g,'');
+  if(digits.length>12)return null;
+  return digits.replace(/\B(?=(\d{3})+(?!\d))/g,'.')+(cents===undefined?'':','+cents);
+ }
+ function formatSwAmount(el){
+  const next=swAmount(el);
+  if(next===null||next===el.value)return;
+  const position=el.selectionStart??el.value.length;
+  const left=el.value.slice(0,position).replace(/[^\d,]/g,'').length;
+  el.value=next;
+  let pos=0,seen=0;
+  while(pos<next.length&&seen<left){if(next[pos]!=='.')seen++;pos++}
+  el.setSelectionRange(pos,pos);
+ }
+
 let giftPersonId=0;
 let giftDonorSequence=1,giftRecipientSequence=1;
 let giftDonors=[{id:++giftPersonId,name:'Darczyńca 1',share:100,shareInput:'100'}];
@@ -801,7 +968,7 @@ function renderGiftParties(){
  updateGiftPairValues(val('lValue'));
 }
 function syncGiftRelationInputs(){
- document.querySelectorAll('.gift-relation').forEach(el=>{
+ root.querySelectorAll('.gift-relation').forEach(el=>{
   const id=el.dataset.relation;
   const x=giftRelationData[id]||giftRelation(...id.split('_').map(Number));
   const group=el.querySelector('[data-gift-group]');
@@ -828,13 +995,19 @@ function updateGiftPairValues(value){
  const validShares=Math.abs(donorTotal-100)<.001&&Math.abs(recipientTotal-100)<.001&&!giftDonors.some(p=>p.shareInvalid)&&!giftRecipients.some(p=>p.shareInvalid);
  giftDonors.forEach(d=>giftRecipients.forEach(r=>{
   const id=giftKey(d.id,r.id),amount=value*(Number(d.share)||0)/100*(Number(r.share)||0)/100;
-  const amountEl=document.querySelector('[data-gift-value="'+id+'"]');if(amountEl)amountEl.textContent=money(amount);
-  const taxEl=document.querySelector('[data-gift-tax="'+id+'"]');
-  if(taxEl){if(!validShares){taxEl.textContent='— (udziały wymagają korekty)';}else{const x=giftRelation(d.id,r.id),tax=x.exempt?0:giftTaxFor(x.group,amount,x.prior?x.priorValue:0,x.prior?x.priorTax:0);taxEl.textContent=money(tax)+(x.exempt?' · zwolnienie art. 4a':tax===0?' · kwota wolna':'');}}
+  const amountEl=root.querySelector('[data-gift-value="'+id+'"]');if(amountEl)amountEl.textContent=money(amount);
+  const taxEl=root.querySelector('[data-gift-tax="'+id+'"]');
+  if(taxEl){if(!validShares){taxEl.textContent='— (udziały wymagają korekty)';}else{const x=giftRelation(d.id,r.id),tax=x.exempt?0:giftTaxFor(x.group,amount,x.prior?x.priorValue:0,x.prior?x.priorTax:0);taxEl.textContent=money(tax)+(x.exempt?' · zwolnienie art. 4a':tax===0?(coop?' · brak podatku do zapłaty':' · kwota wolna'):'');}}
  }));
 }
 function parseGiftShare(raw){
  const text=String(raw??'').trim().replace(/\s/g,'').replace(',','.');
+ if(coop){
+  if(!/^\d+(?:\.\d+)?%?$/.test(text)&&!/^\d+\/\d+$/.test(text))return null;
+  const [a,b]=text.replace('%','').split('/').map(Number);
+  const number=b===undefined?a:a/b*100;
+  return Number.isFinite(number)&&number>=0&&number<=100?number:null;
+ }
  if(!text)return 0;
  if(text.includes('/')){const parts=text.split('/');if(parts.length!==2)return null;const n=Number(parts[0]),d=Number(parts[1]);if(!Number.isFinite(n)||!Number.isFinite(d)||d<=0||n<0)return null;return Math.max(0,Math.min(100,n/d*100));}
  const n=Number(text);return Number.isFinite(n)&&n>=0?Math.max(0,Math.min(100,n)):null;
@@ -860,7 +1033,7 @@ function handleGiftPartyInput(e){
  if(t.dataset.giftRemove){e.preventDefault();e.stopPropagation();removeGiftParty(t.dataset.giftRemove,id);}
 }
 function renderGiftRelationsOnly(){
- document.querySelectorAll('.gift-relation').forEach(el=>{
+ root.querySelectorAll('.gift-relation').forEach(el=>{
   const d=giftDonors.find(x=>x.id===Number(el.dataset.donor)),r=giftRecipients.find(x=>x.id===Number(el.dataset.recipient));
   if(d&&r)el.querySelector('.gift-relation-title').textContent=d.name+' → '+r.name;
  });
@@ -881,15 +1054,21 @@ function handleGiftRelationInput(e){
  recalcLocals();
 }
 function giftTaxFor(group,amount,priorValue,priorTax){
- const limits={'1':36120,'2':27090,'3':5733},excess=Math.max(0,amount+priorValue-limits[group]);
+ const limits={'1':36120,'2':27090,'3':5733};
+ const base=amount+priorValue;
+ const excess=Math.max(0,(coop?Math.round(base+1e-8):base)-limits[group]);
  let gross=0;
  if(excess>0&&excess<=11833)gross=excess*({'1':.03,'2':.07,'3':.12}[group]);
  else if(excess>11833&&excess<=23665)gross=({'1':355,'2':828.40,'3':1420}[group])+(excess-11833)*({'1':.05,'2':.09,'3':.16}[group]);
  else if(excess>23665)gross=({'1':946.60,'2':1893.30,'3':3313.20}[group])+(excess-23665)*({'1':.07,'2':.12,'3':.20}[group]);
- return Math.max(0,Math.round((gross-priorTax)*100)/100);
+ const due=Math.round((gross-priorTax)*100)/100;
+ return Math.max(0,coop?Math.round(due):due);
 }
 function calculateGiftTax(value){
  const donorTotal=giftDonors.reduce((n,p)=>n+(Number(p.share)||0),0),recipientTotal=giftRecipients.reduce((n,p)=>n+(Number(p.share)||0),0);
+ if(coop && (Math.abs(donorTotal-100)>=.001||Math.abs(recipientTotal-100)>=.001||[...giftDonors,...giftRecipients].some(p=>p.shareInvalid))){
+  return {invalid:true,summary:'Sprawdź udziały. W każdej grupie wpisz łącznie 100%. Użyj procentu lub ułamka, np. 1/2.'};
+ }
  if(Math.abs(donorTotal-100)>.001||Math.abs(recipientTotal-100)>.001)return {total:0,items:[],summary:'Udziały darczyńców i obdarowanych muszą wynosić po 100%.'};
  let total=0;const items=[];
  giftDonors.forEach(d=>giftRecipients.forEach(r=>{
@@ -912,40 +1091,75 @@ function syncGiftTaxVisibility(){
  section.style.setProperty('display',showTaxDetails?'block':'none','important');
 }
 function recalcLocals(){
+ const caseName=$('lCaseName').value.trim();
+ const caseTitle=coop?'SWPL':'Lokal mieszkalny';
+ $('lPrintTitle').textContent=caseName?caseTitle+' – '+caseName:caseTitle;
  const vat=val('lVat')/100,value=val('lValue'),kind=$('lKind').value;
- const maxFee=value<=3000?100:value<=10000?100+0.03*(value-3000):value<=30000?310+0.02*(value-10000):value<=60000?710+0.01*(value-30000):value<=1000000?1010+0.004*(value-60000):value<=2000000?4770+0.002*(value-1000000):value<=5000000?6770+0.0025*(value-2000000):Math.min(25000,14270+0.0015*(value-5000000));
+ let maxFee=value<=3000?100:value<=10000?100+0.03*(value-3000):value<=30000?310+0.02*(value-10000):value<=60000?710+0.01*(value-30000):value<=1000000?1010+0.004*(value-60000):value<=2000000?4770+0.002*(value-1000000):value<=5000000?6770+0.0025*(value-2000000):Math.min(25000,14270+0.0015*(value-5000000));
  const fees=[],copies=[],taxes=[],courts=[],extras=[];
- const add=(name,detail,amount)=>({name,detail,amount});
+ const add=(name,detail,amount)=>({name,detail,amount:coop?Math.round((amount+1e-9)*100)/100:amount});
  $('lSalePccSection').classList.toggle('hidden',kind!=='sale');
  syncGiftTaxVisibility();
  updateGiftPairValues(value);
  if(kind==='establish'){$('lBreakdown').innerHTML='<div class="note">Ta czynność zostanie dopracowana osobno. Na razie kalkulacja nie jest wykonywana.</div>';$('lTotal').textContent='Do ustalenia';return;}
- const fee=kind==='sale'?maxFee/2:maxFee;fees.push(add('Taksa notarialna',`${kind==='sale'?'1/2':'pełna'} maksymalnej stawki · maksymalna: ${money(maxFee)} netto`,fee));
- if($('lKw').checked){const k=val('lKwFee');fees.push(add('Wniosek wieczystoksięgowy','',k));}
- if(kind==='sale'&&$('lPccSaleEnabled').checked){const calculated=Math.round(Math.round(value)*0.02),pcc=localPccManual?Math.max(0,Number($('lPccSaleDisplay').value)||0):calculated;if(!localPccManual)$('lPccSaleDisplay').value=calculated;taxes.push(add('PCC od sprzedaży lokalu',localPccManual?'Kwota wpisana ręcznie':'2% wartości lokalu · art. 7 ust. 1 pkt 1 lit. a ustawy o PCC',pcc));}else{if(!localPccManual)$('lPccSaleDisplay').value=0;}
+ if(coop){
+  setSwDescription();
+  const limitNeeded=maxFee>15000;
+  $('swLimit').classList.toggle('hidden',!limitNeeded);
+  $('swFraction').classList.toggle('hidden',!$('swRight').checked);
+  $('lCourtOptions').classList.toggle('hidden',$('lCourtManual').value!=='');
+  $('lPccSaleDisplay').disabled=!$('lPccSaleEnabled').checked;
+  if(swAmount($('lValue'))===null||!value){
+   if(!localPccManual)$('lPccSaleDisplay').value='';
+   $('lGiftTaxAmount').textContent='—';
+   $('lGiftTaxDetail').textContent='Podaj wartość prawa.';
+   return incomplete('Wpisz wartość prawa większą od zera, np. 500.000 lub 500.000,50.');
+  }
+  if(kind==='sale' && $('lPccSaleEnabled').checked && localPccManual && (!$('lPccSaleDisplay').value||!$('lPccSaleDisplay').validity.valid))
+   return incomplete('Wpisz kwotę PCC w pełnych złotych lub wybierz „Przywróć 2%”.');
+  if(isBook() && !$('lCourtManual').validity.valid)return incomplete('Sprawdź ręcznie wpisaną opłatę sądową.');
+  if(limitNeeded && !$('swGroup').value)return incomplete('Wybierz limit taksy dla stron czynności.');
+  if(limitNeeded)maxFee=Math.min(maxFee,val('swGroup'));
+  if(isBook() && $('lMortgage').checked && swAmount($('lMortgageBase'))===null)
+   return incomplete('Sprawdź kwotę wierzytelności. Grosze oddziel przecinkiem.');
+ }
+ const half=coop||kind==='sale';
+ const fee=half?maxFee/2:maxFee;
+ fees.push(add('Taksa notarialna',(half?'1/2':'pełna')+' maksymalnej stawki · maksymalna: '+money(maxFee)+' netto',fee));
+ if(isBook()&&$('lKw').checked){const k=val('lKwFee');fees.push(add('Wniosek wieczystoksięgowy','',k));}
+ if(kind==='sale'&&$('lPccSaleEnabled').checked){const calculated=Math.round(Math.round(value)*0.02),pcc=localPccManual?Math.max(0,Number($('lPccSaleDisplay').value)||0):calculated;if(!localPccManual)$('lPccSaleDisplay').value=calculated;taxes.push(add(coop?'PCC od sprzedaży SWPL':'PCC od sprzedaży lokalu',localPccManual?'Kwota wpisana ręcznie':(coop?'2% wartości prawa':'2% wartości lokalu')+' · art. 7 ust. 1 pkt 1 lit. a ustawy o PCC',pcc));}else{if(!localPccManual)$('lPccSaleDisplay').value=0;}
  if(kind==='gift'&&!$('lGiftExemptAll').checked){
   const giftTax=calculateGiftTax(value);
+  if(giftTax.invalid){
+   $('lGiftTaxAmount').textContent='—';
+   $('lGiftTaxDetail').textContent=giftTax.summary;
+   return incomplete(giftTax.summary);
+  }
   $('lGiftTaxAmount').textContent=money(giftTax.total);
   $('lGiftTaxDetail').textContent=giftTax.summary;
   giftTax.items.forEach(item=>taxes.push(add('Podatek od spadków i darowizn',item.detail,item.tax)));
  }else{$('lGiftTaxAmount').textContent=money(0);}
- if($('lMortgage').checked){const m=val('lMortgageFee'),base=val('lMortgageBase'),p=base>0?Math.round(base*0.001):val('lPcc');fees.push(add('Dodatkowa taksa za hipotekę','',m));taxes.push(add('PCC od hipoteki',base>0?'0,1% od kwoty wierzytelności '+money(base)+' · art. 7 ust. 1 pkt 7 lit. a ustawy o PCC':'Wierzytelność o wysokości nieustalonej · art. 7 ust. 1 pkt 7 lit. b ustawy o PCC',p));}
- document.querySelectorAll('.copy-check').forEach(x=>{if(!x.checked)return;const id=x.id.replace('lCopy_',''),qty=Math.max(1,Math.floor(Number($('lQty_'+id).value)||1)),raw=$('lRate_'+id).value.trim(),rate=raw===''?val('lCopyFee'):Math.max(0,Number(raw)||0),amount=qty*rate;const names={parties:'strony czynności',court:'sąd wieczystoksięgowy',starostwo:'starostwo / EGiB',kas:'Szef KAS',mswia:'MSWiA',bank:'bank',preemption:'uprawniony z prawa pierwokupu',other:'inny / dodatkowy'};copies.push(add('Wypis – '+names[id],qty>1?`${qty} × ${money(rate)} netto`:'',amount));});
+ if(isBook()&&$('lMortgage').checked){const m=val('lMortgageFee'),base=val('lMortgageBase'),p=base>0?Math.round((coop?Math.round(base):base)*0.001):val('lPcc');fees.push(add('Dodatkowa taksa za hipotekę','',m));taxes.push(add('PCC od hipoteki',base>0?'0,1% od kwoty wierzytelności '+money(base)+' · art. 7 ust. 1 pkt 7 lit. a ustawy o PCC':'Wierzytelność o wysokości nieustalonej · art. 7 ust. 1 pkt 7 lit. b ustawy o PCC',p));}
+ root.querySelectorAll('.copy-check').forEach(x=>{if(!x.checked)return;const id=fieldKey(x).replace('lCopy_','');if(!isBook() && (id==='court'||id==='bank'))return;const qty=Math.max(1,Math.floor(Number($('lQty_'+id).value)||1)),raw=$('lRate_'+id).value.trim(),rate=raw===''?val('lCopyFee'):Math.max(0,Number(raw)||0),amount=qty*rate;const names={parties:'strony czynności',court:'sąd wieczystoksięgowy',starostwo:'starostwo / EGiB',coop:'spółdzielnia mieszkaniowa',kas:'Szef KAS',mswia:'MSWiA',bank:'bank',preemption:'uprawniony z prawa pierwokupu',other:'inny / dodatkowy'};copies.push(add('Wypis – '+names[id],qty>1?`${qty} × ${money(rate)} netto`:'',amount));});
  if($('lForeign').checked){extras.push(add('Elektroniczne umieszczenie wypisu do MSWiA','',5));}
  if($('lKasCrewan').checked){extras.push(add('Umieszczenie wypisu w CREWAN','',5));}
- const manual=$('lCourtManual').value.trim();
+ const manual=isBook()?$('lCourtManual').value.trim():'';
  if(manual!==''){
   courts.push(add('Łączna kwota wpisana ręcznie','Zastępuje zaznaczone pozycje',val('lCourtManual')));
- }else{
+ }else if(isBook()){
+  if(coop && $('swRight').checked && !swRightShare())return incomplete('Podaj udział w prawie w postaci ułamka lub procentu, np. 3/4 albo 75%.');
   $('lCourtOptions').querySelectorAll('.court-check:checked').forEach(check=>{
    const row=check.closest('.court-option');
    const qty=Math.max(1,Number(row.dataset.quantity)||1);
-   const base=val(check.id+'Fee');
-   const share=check.id==='c42share';
-   const unit=share?Math.max(100,Math.ceil(base/2)):base;
-   const title=share?'Wpis udziału':check.nextSibling.textContent.trim();
-   const basis=row.querySelector('small').textContent.trim().replace(/^250 zł · /,'');
-   const rule=share?` · 1/2 z ${money(base)}, minimum 100 zł`:'';
+   const base=val(fieldKey(check)+'Fee');
+   if(coop && fieldKey(check)==='swOpen' && $('swBook').value!=='new')return;
+   const swRight=coop && fieldKey(check)==='swRight';
+   const fraction=swRight?swRightShare():1;
+   const share=fieldKey(check)==='c42share'||fraction<1;
+   const unit=share?Math.max(100,Math.ceil(base*(coop?fraction:0.5)-1e-9)):base;
+   const title=share?(coop?'Wpis udziału w SWPL':'Wpis udziału'):check.nextSibling.textContent.trim();
+   const basis=swRight&&share?'art. 42 ust. 2':row.querySelector('small').textContent.trim().replace(/^250 zł · /,'');
+   const rule=share?' · '+(coop?escapeHtml($('swShare').value.trim())+( /[/%]/.test($('swShare').value)?'':'%'):'1/2')+' z '+money(base)+', minimum 100 zł':'';
    const quantity=qty>1?` · ${qty} × ${money(unit)}`:'';
    courts.push(add(escapeHtml(title),escapeHtml(basis)+rule+quantity,qty*unit));
   });
@@ -953,8 +1167,9 @@ function recalcLocals(){
 
  // Kwoty w podsumowaniu wynikają z tych samych pozycji, które widać w rozliczeniu.
  const sum=items=>items.reduce((total,item)=>total+item.amount,0);
- const net=sum(fees)+sum(copies);
- const vatAmount=net*vat;
+ const currency=n=>coop?Math.round((n+1e-9)*100)/100:n;
+ const net=currency(sum(fees)+sum(copies));
+ const vatAmount=currency(net*vat);
  const gross=net+vatAmount;
  const total=gross+(sum(taxes)+sum(extras)+sum(courts));
  const lines=items=>items.map(item=>line(item.name,item.detail,item.amount)).join('');
@@ -1023,18 +1238,31 @@ function formatAmountField(el){
 }
 
 // Pola osób i relacji podatkowych mają własną obsługę.
-const localForm=$('locals');
+const localForm=root;
+if(coop)root.addEventListener('paste',e=>{
+ const field=e.target;
+ if(!['lValue','lMortgageBase'].includes(fieldKey(field))||!e.clipboardData)return;
+ const raw=e.clipboardData.getData('text').trim().replace(/\s/g,'').replace(/zł$/i,'');
+ if(!/^\d+\.\d{1,2}$/.test(raw))return;
+ e.preventDefault();
+ field.setRangeText(raw.replace('.',','),field.selectionStart,field.selectionEnd,'end');
+ field.dispatchEvent(new Event('input',{bubbles:true}));
+});
 localForm.addEventListener('input',e=>{
  const field=e.target;
- if(!field.matches('input:not([type=checkbox])')||field.closest('#lGiftTaxSection'))return;
- if(field.id==='lValue'||field.id==='lMortgageBase')formatAmountField(field);
- if(field.id==='lPccSaleDisplay')localPccManual=true;
+ if(!field.matches('input:not([type=checkbox])')||$('lGiftTaxSection').contains(field))return;
+ if(fieldKey(field)==='lValue'||fieldKey(field)==='lMortgageBase')(coop?formatSwAmount:formatAmountField)(field);
+ if(coop && fieldKey(field)==='lValue')localPccManual=false;
+ if(fieldKey(field)==='lPccSaleDisplay')localPccManual=true;
  recalcLocals();
 });
 localForm.addEventListener('change',e=>{
  const field=e.target;
- if(!field.matches('select,input[type=checkbox]')||field.closest('#lGiftTaxSection'))return;
- if(field.id==='lCopy_mswia')$('lForeign').checked=field.checked;
+ if(!field.matches('select,input[type=checkbox]')||$('lGiftTaxSection').contains(field))return;
+ if(coop && fieldKey(field)==='swBook')updateBook();
+ if(coop && fieldKey(field)==='lPccSaleEnabled')localPccManual=false;
+ if(coop && fieldKey(field)==='lMortgage')$('swLien').checked=field.checked;
+ if(fieldKey(field)==='lCopy_mswia')$('lForeign').checked=field.checked;
  recalcLocals();
 });
 
@@ -1048,9 +1276,48 @@ $('lCourtOptions').addEventListener('click',e=>{
  row.querySelector('.court-qty-count').textContent=String(next);
  recalcLocals();
 });
-function resetLocalCalculator(){localPccManual=false;$('lPccSaleDisplay').value=0;Object.entries({lKind:'sale',lValue:'',lVat:23,lKwFee:300,lMortgageFee:400,lPcc:19,lMortgageBase:'',lCopyFee:100,c421Fee:200,c423Fee:150,c43Fee:150,c44Fee:100,c46aFee:100,c46bFee:75,c46cFee:50,c43a1Fee:40,c43a2Fee:30,c42shareFee:100,c250Fee:250}).forEach(([k,v])=>$(k).value=v);['lKw','lMortgage','lForeign','lKasCrewan','c421','c423','c43','c44','c46a','c46b','c46c','c43a1','c43a2','c42share','c250'].forEach(id=>$(id).checked=id==='lKw'||id==='lKasCrewan');$('lGiftExemptAll').checked=true;giftPersonId=0;giftDonorSequence=1;giftRecipientSequence=1;giftDonors=[{id:++giftPersonId,name:'Darczyńca 1',share:100,shareInput:'100'}];giftRecipients=[{id:++giftPersonId,name:'Obdarowany 1',share:100,shareInput:'100'}];giftRelationData={};renderGiftParties();$('lCourtManual').value='';document.querySelectorAll('#lCourtOptions .court-option').forEach(row=>{row.dataset.quantity='1';const count=row.querySelector('.court-qty-count');if(count)count.textContent='1'});document.querySelectorAll('.copy-check').forEach(x=>x.checked=x.defaultChecked);document.querySelectorAll('.copy-rate').forEach(x=>x.value='');document.querySelectorAll('.copy-qty').forEach(x=>x.value=1);$('lQty_parties').value=2;syncGiftTaxVisibility();recalcLocals()}
 
 
-// Default example is empty: the user enters the actual participants.
-updateEstate();recalcReject();recalcLocals();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+ function resetLocalCalculator(){
+  localPccManual=false;
+  root.querySelectorAll('input[id]').forEach(el=>{
+   if(el.type==='checkbox')el.checked=el.defaultChecked;
+   else el.value=el.defaultValue;
+  });
+  $('lKind').value='sale';
+  root.querySelectorAll('.court-option').forEach(row=>{
+   row.dataset.quantity='1';
+   row.querySelector('.court-qty-count').textContent='1';
+  });
+  if(coop){
+   $('swGroup').value='';
+   $('swBook').value='none';
+   updateBook();
+  }
+  giftPersonId=0;giftDonorSequence=1;giftRecipientSequence=1;
+  giftDonors=[{id:++giftPersonId,name:'Darczyńca 1',share:100,shareInput:'100'}];
+  giftRecipients=[{id:++giftPersonId,name:'Obdarowany 1',share:100,shareInput:'100'}];
+  giftRelationData={};
+  renderGiftParties();
+  recalcLocals();
+ }
+ $('giftAddDonor').onclick=addGiftDonor;
+ $('giftAddRecipient').onclick=addGiftRecipient;
+ $('giftEqualDonors').onclick=()=>equalizeGiftShares('donor');
+ $('giftEqualRecipients').onclick=()=>equalizeGiftShares('recipient');
+ $('giftRefreshTop').onclick=refreshGiftTax;
+ $('giftRefreshBottom').onclick=refreshGiftTax;
+ $('lReset').onclick=resetLocalCalculator;
+ $('lPrint').onclick=()=>window.print();
+ root.querySelector('.detail-heading button').onclick=recalcLocals;
+ if(coop)updateBook();
+ recalcLocals();
+ return recalcLocals;
+}
+updateEstate();
+recalcReject();
+const cooperativeRoot=createCooperativeSection();
+const recalcLocals=bindPropertyCalculator(document.getElementById('locals'),false);
+const recalcSwpl=bindPropertyCalculator(cooperativeRoot,true);
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script></body></html>
