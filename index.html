@@ -184,10 +184,108 @@ main{margin:14px auto;padding:0 12px 34px}
  #swpl .detail-heading button{display:none!important}
  #swpl .act-block,#swpl .line,#swpl .summary{break-inside:avoid!important}
 }
+@media screen{
+header{position:relative;isolation:isolate;overflow:hidden;padding:0;background:linear-gradient(112deg,#0b203d 0%,#102d50 44%,#1c4977 82%,#113459 100%);color:#fff}
+header:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 70% 22%,#4977a542,transparent 58%),linear-gradient(transparent 65%,#0b24442b);z-index:-1}
+.brand{position:relative;display:flex;align-items:center;gap:23px;margin:auto;max-width:1120px;padding:0 18px 30px;height:182px}
+.seal{width:93px;color:#edcf98;flex:none}
+.brand-copy{padding:1px 0 0}
+.brand-mark{display:flex;align-items:center;gap:14px;color:#ecd1a3;font-size:11px;letter-spacing:.34em;text-transform:uppercase;font-weight:600;margin:0 0 9px 3px}
+.brand-mark i{display:block;width:77px;height:1px;position:relative;background:linear-gradient(90deg,currentColor,transparent)}
+.brand-mark i:before{content:"";position:absolute;top:-2px;left:-2px;height:5px;width:5px;background:currentColor;transform:rotate(45deg)}
+.brand h1{font:400 49px/1.05 "Baskerville Old Face",Georgia,serif;letter-spacing:-.02em;color:#fffcf6;margin:0}
+.portico{position:absolute;z-index:-1;height:200px;right:-179px;top:-3px;color:#c1def9;opacity:.44;mask-image:linear-gradient(90deg,transparent 0%,#000 29%,#000 74%,transparent 100%)}
+.engraving{position:absolute;z-index:-2;color:#86b1d6;opacity:.23;width:100%;height:100%;left:0;bottom:0}
+main{position:relative;margin-top:-30px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;margin:0 0 20px;gap:0;padding:0;border-radius:13px;overflow:hidden;box-shadow:0 5px 16px #0e2d5410,0 1px 3px #112c4d12}
+.tab,.tab.active{position:relative;display:flex;justify-content:center;align-items:center;gap:11px;border:0;border-radius:0;background:transparent;min-height:62px;padding:8px;font-size:14px;letter-spacing:.005em;font-weight:600;color:#455973}
+.tab svg{height:22px;width:22px;flex-shrink:0;color:#526b88}
+.tab.active{background:#e8f1fb;color:#113e72;font-weight:700}
+.tab.active svg{color:#184e87}
+.tab.active:after{content:"";position:absolute;inset:auto 0 0;height:3px;background:#23598e}
+.tab:before{position:absolute;left:0;top:24%;height:52%;border-left:1px solid #dfe6ee;content:""}
+.tab:first-child:before,.tab.active:before,.tab.active+.tab:before{display:none}
+.tab:hover:not(.active){background:#f4f8fc}
+.tab:focus-visible{outline:2px solid #6298c9;outline-offset:-4px}
+@media(max-width:1050px){
+.portico{right:-246px;mask-image:linear-gradient(90deg,transparent 18%,#000 43%)}
+.brand h1{font-size:43px}.brand{gap:17px}.seal{width:85px}
+}
+@media(max-width:850px){
+.brand h1{font-size:38px}.brand{height:158px}.seal{width:75px}
+.portico{right:-305px;opacity:.31}.tab,.tab.active{font-size:13px;gap:7px}.tab svg{width:19px;height:19px}
+}
+@media(max-width:750px){
+.brand{height:142px;gap:14px;padding:0 14px 23px}.brand h1{font-size:clamp(23px,7.45vw,36px)}.seal{width:clamp(53px,15vw,70px)}.brand-mark{font-size:9px;margin:0 0 6px 1px}.brand-mark i{width:50px}
+.portico{height:170px;right:-333px;opacity:.17;mask-image:linear-gradient(90deg,transparent 14%,#000 61%)}
+.tabs{grid-template-columns:1fr 1fr;margin:0 0 14px;border-radius:11px}
+.tab,.tab.active{font-size:clamp(11px,3.15vw,13px);padding:4px 3px;white-space:normal;min-height:49px;gap:6px}
+.tab:nth-child(odd):before{display:none}.tab:nth-child(-n+2){border-bottom:1px solid #e4ebf3}
+.tab.active:after{height:2px}.tab svg{width:17px;height:17px}
+}
+@media(max-width:370px){.brand{gap:8px;padding-inline:10px}.brand h1{font-size:6.7vw}.tab,.tab.active{gap:4px}.tab svg{width:14px}}
+}
 </style></head>
-<body><header><div class="eyebrow">Narzędzie wewnętrzne · wersja 57</div><h1>Kalkulator notarialny</h1><p>Sprawy spadkowe · Odrzucenie spadku · Lokale mieszkalne · SWPL</p></header>
+<body><header>
+<svg aria-hidden="true" class="engraving" viewBox="0 0 1440 182" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width=".52"><path d="M-30 50 C200 178 295 194 598 132 S1050 40 1480 160 M-30 53.1 C200 179.35 295 192.75 598 134.7 S1050 36.4 1480 156 M-30 56.2 C200 180.7 295 191.5 598 137.4 S1050 32.8 1480 152 M-30 59.3 C200 182.05 295 190.25 598 140.1 S1050 29.2 1480 148 M-30 62.4 C200 183.4 295 189 598 142.8 S1050 25.6 1480 144 M-30 65.5 C200 184.75 295 187.75 598 145.5 S1050 22 1480 140 M-30 68.6 C200 186.1 295 186.5 598 148.2 S1050 18.4 1480 136 M-30 71.7 C200 187.45 295 185.25 598 150.9 S1050 14.8 1480 132 M-30 74.8 C200 188.8 295 184 598 153.6 S1050 11.2 1480 128 M-30 77.9 C200 190.15 295 182.75 598 156.3 S1050 7.600000000000001 1480 124 M-30 81 C200 191.5 295 181.5 598 159 S1050 4 1480 120 M-30 84.1 C200 192.85 295 180.25 598 161.7 S1050 0.3999999999999986 1480 116 M-30 87.2 C200 194.2 295 179 598 164.4 S1050 -3.200000000000003 1480 112 M-30 90.30000000000001 C200 195.55 295 177.75 598 167.1 S1050 -6.800000000000004 1480 108 M-30 93.4 C200 196.9 295 176.5 598 169.8 S1050 -10.399999999999999 1480 104 M-30 96.5 C200 198.25 295 175.25 598 172.5 S1050 -14 1480 100 M-30 99.6 C200 199.6 295 174 598 175.2 S1050 -17.6 1480 96 M-30 102.7 C200 200.95 295 172.75 598 177.9 S1050 -21.200000000000003 1480 92 M-30 105.80000000000001 C200 202.3 295 171.5 598 180.6 S1050 -24.799999999999997 1480 88 M-30 108.9 C200 203.65 295 170.25 598 183.3 S1050 -28.400000000000006 1480 84 M-30 112 C200 205 295 169 598 186 S1050 -32 1480 80 M-30 115.10000000000001 C200 206.35 295 167.75 598 188.7 S1050 -35.60000000000001 1480 76 M-30 118.2 C200 207.7 295 166.5 598 191.4 S1050 -39.2 1480 72 M-30 121.3 C200 209.05 295 165.25 598 194.1 S1050 -42.8 1480 68 M-30 124.4 C200 210.4 295 164 598 196.8 S1050 -46.400000000000006 1480 64 M-30 127.5 C200 211.75 295 162.75 598 199.5 S1050 -50 1480 60 M-30 130.60000000000002 C200 213.1 295 161.5 598 202.2 S1050 -53.60000000000001 1480 56 M-30 133.7 C200 214.45 295 160.25 598 204.9 S1050 -57.2 1480 52"/></svg>
+<div class="brand"><svg class="seal" viewBox="-54 -54 108 108" fill="none" stroke="currentColor" aria-hidden="true">
+<defs>
+<linearGradient id="gold" x2="0.35" y2="1"><stop stop-color="#ffeac1"/><stop offset="1" stop-color="#d5ae6a"/></linearGradient>
+<g id="sprig" fill="url(#gold)" stroke="none">
+ <path d="M4 35Q-37 32 -33 -7Q-34 30 4 34" />
+ <g transform="rotate(5) translate(-33 0)"><path d="M0 0Q-5 0 -7 -8Q-1 -5 0 0M0 0Q0 -7 5 -10Q5 -4 0 0"/></g><g transform="rotate(-5) translate(-33 0)"><path d="M0 0Q-5 0 -7 -8Q-1 -5 0 0M0 0Q0 -7 5 -10Q5 -4 0 0"/></g><g transform="rotate(-15) translate(-33 0)"><path d="M0 0Q-5 0 -7 -8Q-1 -5 0 0M0 0Q0 -7 5 -10Q5 -4 0 0"/></g><g transform="rotate(-25) translate(-33 0)"><path d="M0 0Q-5 0 -7 -8Q-1 -5 0 0M0 0Q0 -7 5 -10Q5 -4 0 0"/></g><g transform="rotate(-35) translate(-33 0)"><path d="M0 0Q-5 0 -7 -8Q-1 -5 0 0M0 0Q0 -7 5 -10Q5 -4 0 0"/></g><g transform="rotate(-45) translate(-33 0)"><path d="M0 0Q-5 0 -7 -8Q-1 -5 0 0M0 0Q0 -7 5 -10Q5 -4 0 0"/></g><g transform="rotate(-55) translate(-33 0)"><path d="M0 0Q-5 0 -7 -8Q-1 -5 0 0M0 0Q0 -7 5 -10Q5 -4 0 0"/></g><g transform="rotate(-65) translate(-33 0)"><path d="M0 0Q-5 0 -7 -8Q-1 -5 0 0M0 0Q0 -7 5 -10Q5 -4 0 0"/></g>
+</g>
+</defs>
+<circle r="50" stroke="url(#gold)" stroke-width="1.45"/><circle r="46.7" stroke-width=".65"/>
+<circle r="43.7" stroke-dasharray=".65 2.45" stroke-width="1.5"/>
+<use href="#sprig"/><use href="#sprig" transform="scale(-1 1)"/>
+<path d="M-21 -23h14M21 -23H7" stroke-width=".65"/>
+<path d="M0 -29Q1 -24 5 -23Q1 -22 0 -17Q-1 -22 -5 -23Q-1 -24 0 -29" fill="currentColor" stroke="none"/>
+<path d="M-19 -14H-9L14 10V-7Q14 -13 8 -13V-14H22V-13Q16 -13 16 -7V20H14L-12 -7V12Q-12 18 -5 18V19H-21V18Q-14 18 -14 12V-9Q-17 -13 -19 -13Z" stroke="none" fill="url(#gold)"/>
+<path d="M-4 26h8M-9 24h18" stroke-width=".7"/>
+</svg>
+<div class="brand-copy"><div class="brand-mark">Notariat<i></i></div><h1>Kalkulator notarialny</h1></div>
+<svg class="portico" viewBox="0 0 760 194" fill="none" stroke="currentColor" stroke-width=".92" stroke-linejoin="round" aria-hidden="true">
+<defs>
+ <pattern id="rib" width="4.3" height="3" patternUnits="userSpaceOnUse"><path d="M1 0v3M2 0v3" stroke-width=".56"/></pattern>
+ <pattern id="hatch" width="4" height="5" patternUnits="userSpaceOnUse"><path d="M0 5 4 0" stroke-width=".5"/></pattern>
+ <pattern id="dentil" width="8" height="5" patternUnits="userSpaceOnUse"><path d="M0 0h5v4H0z"/></pattern>
+ <g id="sculpt">
+ <path d="M-25 0h50v3h-50zM-22 3v3h44V3M-21 6h42l-4 9h-34zM-16 15v4h32v-4zM-15 19l-3 116h36L15 19Z"/>
+ <path d="M-18 6q18 5 36 0M-16 13h32M-16 17h32M-14 20h28" stroke-width=".7"/>
+ <path d="M-15 7q-8-4-7 3q2 6 6 3q4-6-2-5q-2 2 0 3M15 7q8-4 7 3q-2 6-6 3q-4-6 2-5q2 2 0 3" fill="#11345b"/>
+ <path d="M-12 9h24M-10 11h20" stroke-dasharray="1 1"/>
+ <path d="M-13 134l1.5 -111q1.43 -3.4 2.86 0l-1.6 111M-9.55 134l1.05 -111q1.43 -3.4 2.86 0l-1.1500000000000001 111M-6.1 134l0.6 -111q1.43 -3.4 2.86 0l-0.7000000000000001 111M-2.6499999999999986 134l0.1499999999999999 -111q1.43 -3.4 2.86 0l-0.25 111M0.8000000000000007 134l-0.30000000000000004 -111q1.43 -3.4 2.86 0l0.19999999999999996 111M4.25 134l-0.75 -111q1.43 -3.4 2.86 0l0.6499999999999999 111M7.700000000000003 134l-1.2000000000000002 -111q1.43 -3.4 2.86 0l1.1 111M11.150000000000002 134l-1.65 -111q1.43 -3.4 2.86 0l1.5499999999999998 111" stroke-width=".76"/>
+ <path d="M-15 21h7l-2 110h-8Z" fill="url(#rib)" stroke="none"/>
+ </g>
+ <g id="flower">
+ <circle r="12"/><circle r="10" stroke-width=".5"/><circle r="2"/>
+ <path transform="rotate(0)" d="M0 -2Q-4 -9 0 -9Q4 -9 0 -2Z" stroke-width=".7"/><path transform="rotate(30)" d="M0 -2Q-4 -9 0 -9Q4 -9 0 -2Z" stroke-width=".7"/><path transform="rotate(60)" d="M0 -2Q-4 -9 0 -9Q4 -9 0 -2Z" stroke-width=".7"/><path transform="rotate(90)" d="M0 -2Q-4 -9 0 -9Q4 -9 0 -2Z" stroke-width=".7"/><path transform="rotate(120)" d="M0 -2Q-4 -9 0 -9Q4 -9 0 -2Z" stroke-width=".7"/><path transform="rotate(150)" d="M0 -2Q-4 -9 0 -9Q4 -9 0 -2Z" stroke-width=".7"/><path transform="rotate(180)" d="M0 -2Q-4 -9 0 -9Q4 -9 0 -2Z" stroke-width=".7"/><path transform="rotate(210)" d="M0 -2Q-4 -9 0 -9Q4 -9 0 -2Z" stroke-width=".7"/><path transform="rotate(240)" d="M0 -2Q-4 -9 0 -9Q4 -9 0 -2Z" stroke-width=".7"/><path transform="rotate(270)" d="M0 -2Q-4 -9 0 -9Q4 -9 0 -2Z" stroke-width=".7"/><path transform="rotate(300)" d="M0 -2Q-4 -9 0 -9Q4 -9 0 -2Z" stroke-width=".7"/><path transform="rotate(330)" d="M0 -2Q-4 -9 0 -9Q4 -9 0 -2Z" stroke-width=".7"/>
+ </g>
+</defs>
+<g transform="translate(48 109) skewY(-6.3)">
+ <path d="M17 0H492L731 83V81L493 0V-16L255 -66Z" stroke="none"/>
+ <path d="M-7 -26L260 -69L499 -25L499 -21L260 -64L-7 -21ZM-2 -20L260 -63L496 -20V-16H-2Z"/>
+ <path d="M14 -18L260 -59L480 -18ZM33 -18L260 -54L462 -18ZM56 -19L260 -51L445 -19Z"/>
+ <path d="M-2 -19L260 -62L496 -19" stroke-width="2" stroke-dasharray="2.75 2"/>
+ <path d="M66 -20L260 -49L435 -20Z" fill="url(#hatch)" opacity=".55"/>
+ <g transform="translate(260 -34)"><use href="#flower" fill="#123359"/>
+ <path d="M-16 1q-15 -13-24 0q-4 11 7 9q7-4 0-8q-5 1-3 4M16 1q15-13 24 0q4 11-7 9q-7-4 0-8q5 1 3 4M-47 8q-8-17-25-3t-62 6M47 8q8-17 25-3t62 6M-57 9q-6-6-10 0T-101 10M57 9q6-6 10 0T101 10"/></g>
+ <path d="M-3 -16H496v4H-3ZM1 -12H492v7H1ZM6 -5H488v4H6Z"/>
+ <path d="M3 -11H492v5H3z" fill="url(#dentil)"/>
+ <path d="M7 0H487v20H7ZM4 20H489v3H4ZM8 23H485v4H8ZM12 27H481v3H12Z"/>
+ <path d="M24 1h16v18h-16Z" fill="url(#rib)"/><use href="#flower" transform="translate(54 10) scale(.51)"/><path d="M68 1h16v18h-16Z" fill="url(#rib)"/><use href="#flower" transform="translate(98 10) scale(.51)"/><path d="M112 1h16v18h-16Z" fill="url(#rib)"/><use href="#flower" transform="translate(142 10) scale(.51)"/><path d="M156 1h16v18h-16Z" fill="url(#rib)"/><use href="#flower" transform="translate(186 10) scale(.51)"/><path d="M200 1h16v18h-16Z" fill="url(#rib)"/><use href="#flower" transform="translate(230 10) scale(.51)"/><path d="M244 1h16v18h-16Z" fill="url(#rib)"/><use href="#flower" transform="translate(274 10) scale(.51)"/><path d="M288 1h16v18h-16Z" fill="url(#rib)"/><use href="#flower" transform="translate(318 10) scale(.51)"/><path d="M332 1h16v18h-16Z" fill="url(#rib)"/><use href="#flower" transform="translate(362 10) scale(.51)"/><path d="M376 1h16v18h-16Z" fill="url(#rib)"/><use href="#flower" transform="translate(406 10) scale(.51)"/><path d="M420 1h16v18h-16Z" fill="url(#rib)"/><use href="#flower" transform="translate(450 10) scale(.51)"/><path d="M464 1h16v18h-16Z" fill="url(#rib)"/><use href="#flower" transform="translate(494 10) scale(.51)"/>
+ <use href="#sculpt" x="41" y="30"/><use href="#sculpt" x="124" y="30"/><use href="#sculpt" x="207" y="30"/><use href="#sculpt" x="290" y="30"/><use href="#sculpt" x="373" y="30"/><use href="#sculpt" x="456" y="30"/>
+ <g transform="translate(495 0) skewY(21) scale(.73 1)">
+ <path d="M3 -25H420v4H3ZM1 -20H420v4H1ZM0 -16H420v4H0ZM-4 -12H420v7H-4ZM-9 -5H420v4H-9ZM-8 0H420v20H-8ZM-6 20H420v3H-6ZM-11 23H420v4H-11ZM-15 27H420v3H-15Z"/>
+ <path d="M-3 -11h420v5H-3Z" fill="url(#dentil)"/>
+ <path d="M-7 1h420v18H-7Z" fill="url(#hatch)"/>
+ <use href="#sculpt" x="14" y="30"/><use href="#sculpt" x="85" y="30"/><use href="#sculpt" x="156" y="30"/><use href="#sculpt" x="227" y="30"/><use href="#sculpt" x="298" y="30"/><use href="#sculpt" x="369" y="30"/>
+ </g>
+</g></svg></div>
+</header>
 <main>
-<div class="tabs"><button class="tab active" data-tab="estate">Sprawa spadkowa</button><button class="tab" data-tab="reject">Odrzucenie spadku</button><button class="tab" data-tab="locals">Lokale mieszkalne</button><button class="tab" data-tab="swpl" title="Spółdzielcze własnościowe prawo do lokalu">SWPL</button></div>
+<div class="tabs"><button class="tab active" data-tab="estate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21h14M6 17h3L20 6c2.6-2.6-.4-5.7-3-3L6 14l-1 4M14.4 5.6l4 4M10 15l-1 2M4 4h6M4 8h3"/></svg>Sprawa spadkowa</button><button class="tab" data-tab="reject"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21H5a1 1 0 0 1-1-1V4a2 2 0 0 1 2-2h8l5 5v4M14 2v6h5M8 8h2m-2 4h5m-5 4h2M15 15l6 6m0-6-6 6"/></svg>Odrzucenie spadku</button><button class="tab" data-tab="locals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11 11 3q1-1 2 0l9 8M4.6 9v10.5q0 1.5 1.5 1.5h3.4v-7h5v7h3.4q1.5 0 1.5-1.5V9"/></svg>Lokale mieszkalne</button><button class="tab" data-tab="swpl" title="Spółdzielcze własnościowe prawo do lokalu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21h20M4 21V4a1 1 0 0 1 1-1h10v18m0-12h5v12M8 7h.5m3 0h.5m-4 4h.5m3 0h.5M8 15h.5m3 0h.5M9 21v-3h2v3"/></svg>SWPL</button></div>
 <section id="estate" class="layout">
 <form class="panel" id="estateForm" autocomplete="off">
 <h2>Parametry sprawy spadkowej</h2>
@@ -365,7 +463,7 @@ main{margin:14px auto;padding:0 12px 34px}
 </div>
 <div class="panel"><div class="print-case-title" id="lPrintTitle"></div><div class="detail-heading"><h2>Szczegółowe rozliczenie</h2><button type="button" class="primary">Podlicz wszystko</button></div><div class="summary"><div class="label">Łączny koszt brutto</div><div class="total" id="lTotal">—</div></div><div id="lBreakdown"></div><div class="actions local-summary-actions"><button type="button" class="primary" id="lReset">Przywróć ustawienia domyślne</button><button type="button" id="lPrint">Drukuj rozliczenie</button></div><div class="note">Taksa maksymalna obliczana jest według § 3 rozporządzenia w sprawie maksymalnych stawek taksy notarialnej w brzmieniu obowiązującym od 5 listopada 2026 r. Sprzedaż lokalu mieszkalnego: połowa stawki na podstawie § 6 pkt 19. Darowizna: zgodnie z przyjętą w kancelarii zasadą pełnej stawki. Opłaty sądowe są poza podstawą VAT.</div></div>
 </section>
-</main><div class="footer">Prototyp do testowania. Przed wykorzystaniem w kancelarii należy zweryfikować konkretne czynności, stawki i zasady rozliczania.</div>
+</main><div class="footer">Narzędzie wewnętrzne · wersja 58. Prototyp do testowania. Przed wykorzystaniem w kancelarii należy zweryfikować konkretne czynności, stawki i zasady rozliczania.</div>
 <script>
 /* Nawigacja kategorii działa niezależnie od inicjalizacji kalkulatorów. */
 (function(){
