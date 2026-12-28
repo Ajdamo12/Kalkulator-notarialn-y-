@@ -97,26 +97,197 @@ main{margin:14px auto;padding:0 12px 34px}
  #lBreakdown .cost-heading{break-after:avoid}
  #lBreakdown .local-subtotal{break-before:avoid}
 }
+#reject .r-extracts{border-top:1px solid #dfe5ed;padding-top:12px;margin:2px 0 16px}
+#reject .r-caption{display:flex;justify-content:space-between;align-items:baseline;color:#243a5a;font-size:14px;margin-bottom:12px}
+#reject .r-caption span{font-size:12px}
+#reject .r-extracts .two{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:0;align-items:end}
+#reject .r-extracts .field{margin-bottom:10px}
+#rParentField.hidden+.field,#rSecond .r-extracts .field:last-child{grid-column:1/-1}
+#reject .r-extracts .hint{margin:0}
+#reject #rSecond .r-extracts{margin-bottom:0}
+#reject .r-subtotal{border-top:1px solid #c9d5e4;color:#172b47;font-weight:750}
+#reject .print-case-title{overflow-wrap:anywhere}
+@media print{
+ #reject .act-block,#reject .line,#reject .summary{break-inside:avoid!important;page-break-inside:avoid!important}
+ #reject .detail-heading button{display:none}
+ #reject .sectionlabel,#reject .print-case-title{break-after:avoid}
+}
+#estate{align-items:start}
+#estate .two{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+#estate .two>*{min-width:0}
+#estate .personhead{grid-template-columns:minmax(0,1fr) auto;margin-bottom:8px}
+#estate .personhead input,#estate .personhead button{grid-column:auto}
+#estate .flags{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px}
+#estate .flag{font-size:12px;line-height:1.35}
+#estate .flag:has(:disabled){color:#8993a2}
+#estate .estate-choice{display:block;font-size:12px;font-weight:650;margin-top:12px}
+#estate .estate-choice select{display:block;margin-top:5px;font-weight:400}
+#estate .subpanel h3:has(+.hidden){margin:0}
+#estate .subpanel>.switchline{font-size:13px;font-weight:650}
+#estate .scenario-list{max-height:min(65vh,460px);overflow:auto}
+#estate input:focus-visible,#estate select:focus-visible{outline:2px solid #42648b;outline-offset:1px}
+#estate .estate-recipient{display:grid;grid-template-columns:minmax(0,1fr) 68px 80px;gap:8px;align-items:center;font-size:13px;padding:8px 0;border-bottom:1px solid #e3e8ef}
+#estate .estate-recipient label{min-width:0;overflow-wrap:anywhere}
+#estate .estate-recipient button,#estate .estate-recipient input[type=number]{padding:7px}
+#estate .estate-recipient button{font-size:12px}
+#estate :disabled{cursor:default;background-color:#f1f4f8;color:#738196}
+#estate .estate-count{display:flex;justify-content:space-between;font-size:13px;padding-top:12px}
+#estateWarnings,#estate .estate-offer{background:#fff7e7;color:#714911;border-left:3px solid #d59a3f;padding:11px 13px;border-radius:8px;font-size:13px;line-height:1.45;margin:0 0 14px;overflow-wrap:anywhere}
+#estateWarnings ul{padding-left:17px;margin:6px 0 0}
+#estateWarnings li+li{margin-top:5px}
+#estate .estate-offer button{margin-top:7px;display:block}
+#estate .estate-sum{font-weight:750;color:#172b47;border-top:1px solid #ccd8e5}
+#estate .estate-final{font-size:16px;border-top:2px solid #243a5a;padding-top:14px}
+#estate .estate-final strong{font-size:inherit}
+#estate .act-title,#estate .line>div,#printCaseTitle{overflow-wrap:anywhere;min-width:0}
+#estate .detail:empty{display:none}
+@media(max-width:600px){
+ #estate .two{grid-template-columns:minmax(0,1fr)}
+ #estate .scenario-list{max-width:100%}
+ #estate .flags{grid-template-columns:minmax(0,1fr)}
+ #estate .estate-recipient{grid-template-columns:minmax(0,1fr) 60px 69px;gap:4px;font-size:12px}
+ #estate .estate-recipient button{padding:5px}
+}
+@media print{
+ #estate .detail-heading button{display:none}
+ #estate .act-block,#estate .line,#estate .summary,#estateWarnings{break-inside:avoid!important;page-break-inside:avoid!important}
+ #estate .sectionlabel,#printCaseTitle{break-after:avoid}
+}
 </style></head>
 <body><header><div class="eyebrow">Narzędzie wewnętrzne · wersja testowa 0.13</div><h1>Kalkulator notarialny</h1><p>Sprawy spadkowe · Odrzucenie spadku</p></header>
 <main>
 <div class="tabs"><button class="tab active" data-tab="estate">Sprawa spadkowa</button><button class="tab" data-tab="reject">Odrzucenie spadku</button><button class="tab" data-tab="locals">Lokale mieszkalne</button></div>
 <section id="estate" class="layout">
-<div class="panel"><h2>Parametry sprawy spadkowej</h2><div class="field"><label for="caseName">Nazwisko / oznaczenie sprawy</label><input id="caseName" type="text" placeholder="np. Kowalski" autocomplete="off"></div>
-<div class="two"><div class="field"><label for="hasWill">Testament</label><select id="hasWill"><option value="yes">Tak</option><option value="no">Nie – dziedziczenie ustawowe</option></select></div><div class="field"><label for="vat">VAT (%)</label><input id="vat" type="number" min="0" step="0.01" value="23"></div></div>
-<div class="sectionlabel">Uczestnicy sprawy</div><div class="hint">Dodaj każdą osobę obecną w sprawie. Zaznaczenia czynności można zmieniać ręcznie. Przy dodaniu spadkobiercy testamentowego przyjmującego spadek APD pozostałych spadkobierców ustawowych zostanie domyślnie odznaczone (możesz je ponownie zaznaczyć). Zapis zwykły i osoba objęta poleceniem nie są dodawani jako uczestnicy.</div>
-<div id="people"></div><div class="actions"><button class="primary" id="addPerson">+ Dodaj osobę</button><details class="scenario-picker" id="scenarioPicker"><summary>Wczytaj scenariusz ▾</summary><div class="scenario-list"><div class="scenario-caption">Gotowe przykłady spraw. Lista będzie uzupełniana o kolejne scenariusze.</div><button type="button" id="scenarioDisinherited">Małżonek, córka i wydziedziczony syn</button></div></details></div>
-<div class="sectionlabel">Ustawienia czynności i wypisów</div>
-<div class="subpanel"><h3>NORT – jeden protokół na całą sprawę</h3><div class="two"><div class="field"><label for="nortFee">Taksa netto</label><input id="nortFee" type="number" value="400" min="0" step="0.01"></div><div class="field"><label for="nortPages">Strony wypisu</label><input id="nortPages" type="number" value="3" min="0" step="1"></div></div><div class="hint">Wypisy: każdy stawający + 1 dodatkowy.</div></div>
-<div class="subpanel" id="openingPanel"><h3>Protokół otwarcia testamentu</h3><div class="two"><div class="field"><label for="openingFee">Taksa netto</label><input id="openingFee" type="number" value="100" min="0" step="0.01"></div><div class="field"><label for="openingPages">Strony wypisu</label><input id="openingPages" type="number" value="3" min="0" step="1"></div></div><div class="hint">Wypisy: każdy stawający + sąd + 1 dodatkowy do protokołu dziedziczenia.</div></div>
-<div class="subpanel"><h3>Protokół dziedziczenia</h3><div class="two"><div class="field"><label for="inheritFee">Taksa netto</label><input id="inheritFee" type="number" value="200" min="0" step="0.01"></div><div class="field"><label for="inheritPages">Strony wypisu</label><input id="inheritPages" type="number" value="5" min="0" step="1"></div></div><div class="hint">Jeden wypis dla każdej osoby uczestniczącej w protokole dziedziczenia.</div></div>
-<div class="subpanel"><h3>APD</h3><div class="two"><div class="field"><label for="apdFee">Taksa netto</label><input id="apdFee" type="number" value="200" min="0" step="0.01"></div><div class="field"><label for="apdPages">Strony wypisu</label><input id="apdPages" type="number" value="2" min="0" step="1"></div></div><div class="hint">Wypisy: każdy spadkobierca i zapisobierca windykacyjny + 1 dodatkowy + Starostwo + Szef KAS. Opłata za Rejestr Spadkowy: 5 zł.</div></div>
-<div class="subpanel"><h3>Protokoły indywidualne</h3><div class="two"><div class="field"><label for="acceptFee">Taksa za przyjęcie spadku – netto</label><input id="acceptFee" type="number" value="150" min="0" step="0.01"></div><div class="field"><label for="acceptPages">Strony wypisu</label><input id="acceptPages" type="number" value="4" min="0" step="1"></div></div><div class="two"><div class="field"><label for="rejectFee">Taksa za odrzucenie – netto</label><input id="rejectFee" type="number" value="200" min="0" step="0.01"></div><div class="field"><label for="rejectPages">Strony wypisu</label><input id="rejectPages" type="number" value="4" min="0" step="1"></div></div><div class="field"><label for="individualCopyPages">Strony kopii aktu zgonu (ustawienie wspólne dla całej sprawy)</label><input id="individualCopyPages" type="number" value="1" min="0" step="1"></div><div class="hint">Każdy protokół przyjęcia: 2 wypisy. Protokół odrzucenia: 2 wypisy. Każdy protokół rozliczany odrębnie.</div></div>
-<div class="actions"><button class="primary" id="resetEstate">Przywróć ustawienia domyślne</button><button id="printEstate">Drukuj rozliczenie</button></div>
+<form class="panel" id="estateForm" autocomplete="off">
+<h2>Parametry sprawy spadkowej</h2>
+<div class="field"><label for="caseName">Nazwisko / oznaczenie sprawy</label><input id="caseName" type="text" placeholder="np. Kowalski"></div>
+<div class="two">
+ <div class="field"><label for="hasWill">Testament</label><select id="hasWill">
+  <option value="yes">Do otwarcia i ogłoszenia</option>
+  <option value="opened">Już otwarty i ogłoszony</option>
+  <option value="no">Brak testamentu</option>
+ </select></div>
+ <div class="field"><label for="estateBasis">Podstawa dziedziczenia</label><select id="estateBasis">
+  <option value="testament">Testamentowe</option><option value="statute">Ustawowe</option><option value="mixed">Mieszane</option>
+ </select></div>
 </div>
-<div class="panel"><div class="print-case-title" id="printCaseTitle">Sprawa spadkowa</div><div class="detail-heading"><h2>Szczegółowe rozliczenie</h2><button type="button" class="primary" onclick="recalculateAll();return false;">Podlicz wszystko</button></div><div class="summary"><div class="label">Łączny koszt brutto</div><div class="total" id="estateTotal">—</div><div class="sub" id="estateNetGross">—</div></div><div id="estateBreakdown" aria-live="polite"></div><div class="note">Wypisy i kopie są obliczane według progów § 12 rozporządzenia w sprawie maksymalnych stawek taksy notarialnej: 12 zł za każdą z pierwszych 10 stron, 10 zł za strony 11–20 i 8 zł za każdą kolejną stronę. Sposób przyjęcia spadku (wprost / z dobrodziejstwem inwentarza) nie zmienia taksy.</div></div>
+<div class="two"><div id="willCountBox"><div class="field"><label for="willCount">Testamenty do otwarcia</label><input id="willCount" type="number" step="1" min="1" value="1"></div></div><div class="field"><label for="vat">VAT (%)</label><input id="vat" type="number" step="0.01" min="0" value="23"></div></div>
+<div class="field"><label for="statementMode">Oświadczenia spadkowe</label>
+ <select id="statementMode">
+  <option value="now">Składane obecnie</option><option value="past">Złożone wcześniej</option>
+  <option value="none">Brak potrzeby składania oświadczeń</option><option value="individual">Indywidualnie dla każdej osoby</option>
+ </select><small id="statementHint"></small>
+</div>
+<div class="sectionlabel">Uczestnicy sprawy</div>
+<div class="hint">Zaznaczenia określają udział osoby w czynnościach i odbiór wypisu APD. Możesz je zmienić ręcznie.</div>
+<div id="people"></div>
+<div class="actions">
+ <button type="button" class="primary" id="addPerson">+ Dodaj osobę</button>
+ <details class="scenario-picker" id="scenarioPicker"><summary>Wczytaj scenariusz ▾</summary><div class="scenario-list" id="estateScenarios"></div></details>
+</div>
+<div class="sectionlabel">Ustawienia czynności i wypisów</div>
+<div class="subpanel" id="nortPanel">
+ <h3><label class="switchline"><input type="checkbox" id="nortEnabled" checked aria-controls="nortSettings">Protokół NORT</label></h3>
+ <div id="nortSettings"><div class="two"><div class="field"><label for="nortFee">Taksa netto (zł)</label><input id="nortFee" type="number" step="0.01" min="0" value="400"></div><div class="field"><label for="nortPages">Strony jednego wypisu</label><input id="nortPages" type="number" step="1" min="0" value="3"></div></div><div class="hint">Po jednym wypisie dla stawających i jeden dodatkowy.</div></div>
+</div>
+<div class="subpanel" id="openingPanel">
+ <h3><label class="switchline"><input type="checkbox" id="openingEnabled" checked aria-controls="openingSettings">Otwarcie i ogłoszenie testamentu</label></h3>
+ <div id="openingSettings"><div class="two"><div class="field"><label for="openingFee">Za testament netto (zł)</label><input id="openingFee" type="number" step="0.01" min="0" value="100"></div><div class="field"><label for="openingPages">Strony jednego wypisu</label><input id="openingPages" type="number" step="1" min="0" value="3"></div></div><div class="hint">Taksa za każdy testament, jeden komplet wypisów dla stawających i sądu. Dodatkowy wypis do protokołu dziedziczenia, jeśli jest sporządzany.</div></div>
+</div>
+<div class="subpanel" id="inheritPanel">
+ <h3><label class="switchline"><input type="checkbox" id="inheritEnabled" checked aria-controls="inheritSettings">Protokół dziedziczenia</label></h3>
+ <div id="inheritSettings"><div class="two"><div class="field"><label for="inheritFee">Taksa netto (zł)</label><input id="inheritFee" type="number" step="0.01" min="0" value="200"></div><div class="field"><label for="inheritPages">Strony jednego wypisu</label><input id="inheritPages" type="number" step="1" min="0" value="5"></div></div><div class="hint">Po jednym wypisie dla uczestników protokołu.</div></div>
+</div>
+<div class="subpanel" id="apdPanel">
+ <h3><label class="switchline"><input type="checkbox" id="apdEnabled" checked aria-controls="apdSettings">Akt poświadczenia dziedziczenia (APD)</label></h3>
+ <div id="apdSettings"><div class="two"><div class="field"><label for="apdFee">Taksa netto (zł)</label><input id="apdFee" type="number" step="0.01" min="0" value="200"></div><div class="field"><label for="apdPages">Strony jednego wypisu</label><input id="apdPages" type="number" step="1" min="0" value="2"></div></div>
+ <div id="apdOffer" class="estate-offer hidden"><span id="apdMessage"></span><button type="button" id="applyApd"></button></div>
+ <h3>Wypisy APD</h3>
+ <div class="hint">„Auto” przywraca liczbę wypisów wynikającą z zaznaczeń APD przy uczestnikach.</div>
+ <div class="estate-recipient">
+ <label class="switchline"><input type="checkbox" id="apdHeirs" checked>Spadkobiercy</label>
+ <input id="qtyHeirs" type="number" aria-label="Liczba wypisów – Spadkobiercy" min="0" step="1" value="0">
+ <button type="button" data-auto="Heirs" title="Przywróć liczbę zgodną z listą uczestników" aria-label="Automatyczna liczba wypisów – Spadkobiercy">Auto</button>
+</div>
+<div class="estate-recipient">
+ <label class="switchline"><input type="checkbox" id="apdLegatees" checked>Zapisobiercy windykacyjni</label>
+ <input id="qtyLegatees" type="number" aria-label="Liczba wypisów – Zapisobiercy windykacyjni" min="0" step="1" value="0">
+ <button type="button" data-auto="Legatees" title="Przywróć liczbę zgodną z listą uczestników" aria-label="Automatyczna liczba wypisów – Zapisobiercy windykacyjni">Auto</button>
+</div>
+<div class="estate-recipient">
+ <label class="switchline"><input type="checkbox" id="apdCounty" checked>Starostwo</label>
+ <input id="qtyCounty" type="number" aria-label="Liczba wypisów – Starostwo" min="0" step="1" value="1">
+
+</div>
+<div class="estate-recipient">
+ <label class="switchline"><input type="checkbox" id="apdKas" checked>Szef KAS</label>
+ <input id="qtyKas" type="number" aria-label="Liczba wypisów – Szef KAS" min="0" step="1" value="1">
+
+</div>
+<div class="estate-recipient">
+ <label class="switchline"><input type="checkbox" id="apdExtra" checked>Dodatkowy wypis</label>
+ <input id="qtyExtra" type="number" aria-label="Liczba wypisów – Dodatkowy wypis" min="0" step="1" value="1">
+
+</div>
+ <div class="estate-count">Liczba wypisów APD <strong id="apdCount">0</strong></div></div>
+</div>
+<div class="subpanel"><label class="switchline"><input type="checkbox" id="registerEnabled" checked>Wpis do Rejestru Spadkowego · 5 zł</label></div>
+<div class="subpanel" id="statementFees"><h3>Odrębne protokoły oświadczeń</h3>
+ <div class="two"><div class="field"><label for="acceptFee">Przyjęcie netto (zł)</label><input id="acceptFee" type="number" step="0.01" min="0" value="150"></div><div class="field"><label for="acceptPages">Strony jednego wypisu</label><input id="acceptPages" type="number" step="1" min="0" value="4"></div></div>
+ <div class="two"><div class="field"><label for="rejectFee">Odrzucenie netto (zł)</label><input id="rejectFee" type="number" step="0.01" min="0" value="200"></div><div class="field"><label for="rejectPages">Strony jednego wypisu</label><input id="rejectPages" type="number" step="1" min="0" value="4"></div></div>
+ <div class="two"><div class="field"><label for="combinedFee">Art. 1022 KC netto (zł)</label><input id="combinedFee" type="number" step="0.01" min="0" value="150"></div><div class="field"><label for="combinedPages">Strony jednego wypisu</label><input id="combinedPages" type="number" step="1" min="0" value="4"></div></div>
+ <div class="hint">Art. 1022 KC – odrzucenie z testamentu i przyjęcie z ustawy. Do każdego odrębnego protokołu doliczane są dwa wypisy.</div>
+</div>
+<div class="subpanel"><h3>Kopia wierzytelna aktu zgonu</h3>
+ <div class="field"><label for="individualCopyPages">Liczba stron jednej kopii</label><input id="individualCopyPages" type="number" step="1" min="0" value="2"></div>
+ <div class="hint">Po jednej kopii do NORT, otwarcia testamentu i każdego odrębnego protokołu oświadczenia. Przy protokole dziedziczenia i APD korzystamy z oryginału.</div>
+</div>
+<div class="actions"><button type="button" class="primary" id="resetEstate">Przywróć ustawienia domyślne</button><button type="button" id="printEstate">Drukuj rozliczenie</button></div>
+</form>
+<div class="panel">
+ <div class="print-case-title" id="printCaseTitle">Sprawa spadkowa</div>
+ <div class="detail-heading"><h2>Szczegółowe rozliczenie</h2><button type="button" class="primary" id="estateCalculate">Podlicz wszystko</button></div>
+ <div class="summary"><div class="label">Łączny koszt brutto</div><div class="total" id="estateTotal" aria-live="polite">—</div><div class="sub" id="estateNetGross"></div></div>
+ <div id="estateWarnings" class="hidden" role="status"></div>
+ <div id="estateBreakdown"></div>
+ <div class="note">Wypisy i kopie liczone są osobno dla każdego egzemplarza. Pierwsze 10 stron po 12 zł, strony 11–20 po 10 zł, kolejne po 8 zł netto.</div>
+</div>
 </section>
-<section id="reject" class="layout hidden"><div class="panel"><h2>Parametry odrzucenia spadku</h2><div class="field"><label for="rVariant">Rodzaj protokołu</label><select id="rVariant"><option value="adult">Odrzucenie spadku przez osobę dorosłą</option><option value="minor">Odrzucenie spadku w imieniu małoletniego</option></select></div><div class="field"><label class="switchline"><input id="rTwoProtocols" type="checkbox"> Uwzględnij drugi, odrębny protokół za małoletniego</label></div><div class="field"><label for="rFee">Taksa za protokół – netto (zł)</label><input id="rFee" type="number" value="200" min="0" step="0.01"></div><div class="two"><div class="field"><label for="rCopyPages">Strony kopii aktu zgonu</label><input id="rCopyPages" type="number" value="2" min="0"></div><div class="field"><label for="rCopyRate">Stawka za stronę kopii – netto</label><input id="rCopyRate" type="number" value="12" min="0" step="0.01"></div></div><div class="two"><div class="field"><label for="rCopies">Liczba wypisów – pierwszy protokół</label><input id="rCopies" type="number" value="2" min="0"><small id="rParentCopyHint">Po zaznaczeniu drugiego protokołu automatycznie doliczymy 1 dodatkowy wypis dla rodzica.</small></div><div class="field"><label for="rPages">Strony na jeden wypis</label><input id="rPages" type="number" value="4" min="0"></div></div><div id="rSecond" class="subpanel hidden"><h3>Drugi protokół – małoletni</h3><div class="two"><div class="field"><label for="rFee2">Taksa netto</label><input id="rFee2" type="number" value="200"></div><div class="field"><label for="rCopyPages2">Strony kopii</label><input id="rCopyPages2" type="number" value="2"></div><div class="field"><label for="rCopies2">Liczba wypisów</label><input id="rCopies2" type="number" value="2"></div><div class="field"><label for="rPages2">Strony na wypis</label><input id="rPages2" type="number" value="5"></div></div></div><div class="field"><label for="rVat">VAT (%)</label><input id="rVat" type="number" value="23" min="0" step="0.01"></div><div class="actions"><button class="primary" id="rReset">Przywróć ustawienia domyślne</button><button id="rPrint">Drukuj rozliczenie</button></div></div><div class="panel"><div class="detail-heading"><h2>Szczegółowe rozliczenie</h2><button type="button" class="primary" onclick="recalculateAll();return false;">Podlicz wszystko</button></div><div class="summary"><div class="label">Łączny koszt brutto</div><div class="total" id="rTotal">—</div><div class="sub" id="rNetGross">—</div></div><div id="rBreakdown"></div><div class="note">Wypisy liczone według progów § 12 rozporządzenia o maksymalnych stawkach taksy notarialnej. Wartości można zmieniać.</div></div></section>
+<section id="reject" class="layout hidden"><div class="panel"><h2>Parametry odrzucenia spadku</h2>
+<div class="field"><label for="rCaseName">Nazwisko / oznaczenie sprawy</label><input type="text" id="rCaseName" autocomplete="off" placeholder="np. Kowalski"></div>
+<div class="field"><label for="rVariant">Rodzaj protokołu</label><select id="rVariant"><option value="adult">Odrzucenie spadku przez osobę pełnoletnią</option>
+<option value="minor">Odrzucenie spadku w imieniu małoletniego</option>
+<option value="both">Odrzucenie spadku w imieniu własnym oraz małoletniego</option></select></div>
+<div id="rTwoOption" class="field hidden"><label class="switchline"><input id="rTwoProtocols" type="checkbox" aria-controls="rSecond" disabled> Uwzględnij drugi, odrębny protokół za małoletniego</label></div>
+<div class="field"><label for="rFee">Taksa za protokół – netto (zł)</label><input id="rFee" type="number" value="200" min="0" step="0.01"></div>
+<div class="two"><div class="field"><label for="rCopyPages">Liczba stron kopii wierzytelnej aktu zgonu</label><input id="rCopyPages" type="number" value="2" min="0" step="1" aria-describedby="rCopyHint"></div>
+<div class="field"><label for="rCopyRate">Stawka za stronę kopii – netto</label><input id="rCopyRate" type="number" value="12" min="0" step="0.01"></div></div>
+<div id="rCopyHint" class="hint hidden">Liczba stron i stawka są wspólne dla obu protokołów. Koszt kopii jest liczony osobno dla każdego z nich.</div>
+<div class="r-extracts">
+ <div class="r-caption"><strong>Wypisy</strong><span>Liczba wypisów: <b id="rCopies">2</b></span></div>
+ <div class="two">
+  <div class="field"><label for="rParty">Dla stawającego</label><input id="rParty" type="number" min="0" step="1" value="1"></div>
+  <div class="field"><label for="rCourt">Dla sądu</label><input id="rCourt" type="number" min="0" step="1" value="1"></div>
+  <div id="rParentField" class="field hidden"><label for="rParent">Dla rodzica do drugiego protokołu</label><input id="rParent" type="number" min="0" step="1" value="1"></div>
+  <div class="field"><label for="rPages">Strony na jeden wypis</label><input id="rPages" type="number" min="0" step="1" value="4"></div>
+ </div>
+ <div class="hint">Wpisz 0, jeśli dany wypis nie jest potrzebny.</div>
+</div>
+<div id="rSecond" class="subpanel hidden"><h3>Drugi protokół – małoletni</h3>
+<div class="field"><label for="rFee2">Taksa za protokół – netto (zł)</label><input id="rFee2" type="number" value="200" min="0" step="0.01"></div>
+<div class="r-extracts">
+ <div class="r-caption"><strong>Wypisy</strong><span>Liczba wypisów: <b id="rCopies2">2</b></span></div>
+ <div class="two">
+  <div class="field"><label for="rParty2">Dla stawającego</label><input id="rParty2" type="number" min="0" step="1" value="1"></div>
+  <div class="field"><label for="rCourt2">Dla sądu</label><input id="rCourt2" type="number" min="0" step="1" value="1"></div>
+  <div class="field"><label for="rPages2">Strony na jeden wypis</label><input id="rPages2" type="number" min="0" step="1" value="5"></div>
+ </div>
+ <div class="hint">Wpisz 0, jeśli dany wypis nie jest potrzebny.</div>
+</div>
+</div>
+<div class="field"><label for="rVat">VAT (%)</label><input id="rVat" type="number" value="23" min="0" step="0.01"></div><div class="actions"><button class="primary" id="rReset">Przywróć ustawienia domyślne</button><button id="rPrint">Drukuj rozliczenie</button></div></div>
+<div class="panel"><div class="print-case-title" id="rPrintTitle">Odrzucenie spadku</div><div class="detail-heading"><h2>Szczegółowe rozliczenie</h2><button type="button" class="primary" onclick="recalculateAll();return false;">Podlicz wszystko</button></div><div class="summary"><div class="label">Łączny koszt brutto</div><div class="total" id="rTotal">—</div><div class="sub" id="rNetGross">—</div></div>
+<div id="rBreakdown"></div><div class="note">Wypisy liczone według progów § 12 rozporządzenia o maksymalnych stawkach taksy notarialnej. Wartości można zmieniać.</div></div></section>
 <section id="locals" class="layout hidden">
 <div class="panel"><h2>Parametry czynności – lokal mieszkalny</h2>
 <div class="field"><label for="lKind">Rodzaj czynności</label><select id="lKind"><option value="sale">Sprzedaż lokalu mieszkalnego – 1/2 maksymalnej taksy</option><option value="gift">Darowizna lokalu mieszkalnego – pełna maksymalna taksa</option><option value="establish">Ustanowienie odrębnej własności lokalu – do dopracowania</option></select></div>
@@ -186,21 +357,427 @@ main{margin:14px auto;padding:0 12px 34px}
 </script>
 <script>
 const $=id=>document.getElementById(id);const money=n=>new Intl.NumberFormat('pl-PL',{style:'currency',currency:'PLN'}).format(Number.isFinite(n)?n:0);const val=id=>Math.max(0,Number((id==='lValue'||id==='lMortgageBase')?String($(id).value).replace(/\./g,'').replace(/\s/g,''):$(id).value)||0);const tier=pages=>{let s=0;for(let i=1;i<=Math.floor(pages);i++)s+=i<=10?12:i<=20?10:8;return s};const line=(name,detail,amount)=>`<div class="line"><div>${name}<span class="detail">${detail}</span></div><strong>${money(amount)}</strong></div>`;
-let people=[],pid=0;const roleDefaults={heir:{n:1,o:1,a:1,d:1,p:1},testamentaryAccept:{n:1,o:1,a:1,d:1,p:1},testamentaryReject:{n:1,o:1,a:1,d:0,p:0},testamentaryRejectAcceptStatutory:{n:1,o:1,a:1,d:1,p:1},disinherited:{n:1,o:1,a:0,d:1,p:0},renounced:{n:1,o:1,a:0,d:0,p:0},spouse:{n:1,o:1,a:0,d:1,p:0},windykacyjny:{n:1,o:1,a:0,d:1,p:1},other:{n:0,o:0,a:0,d:0,p:0}};const roleNames={heir:'Spadkobierca ustawowy',testamentaryAccept:'Spadkobierca testamentowy – przyjmuje',testamentaryReject:'Spadkobierca testamentowy – odrzuca',testamentaryRejectAcceptStatutory:'Spadkobierca testamentowy – odrzuca testament, przyjmuje z ustawy',disinherited:'Wydziedziczony',renounced:'Odrzucający spadek',spouse:'Małżonek pominięty w testamencie',windykacyjny:'Zapisobierca windykacyjny',other:'Nie uczestniczy'};
-function applyTestamentaryDefault(exceptId=null){const active=people.some(x=>x.role==='testamentaryAccept');if(active){people.filter(x=>x.role==='heir'&&x.id!==exceptId).forEach(x=>{if(!x.apdManual)x.flags.p=0;if(!x.statementManual){x.flags.a=0;x.action='none';x.autoNoStatement=true}})}else{people.filter(x=>x.role==='heir'&&x.autoNoStatement).forEach(x=>{x.flags.a=1;x.action='accept';x.autoNoStatement=false})}}
-function addPerson(name='',role='heir',flags=null){const p={id:++pid,name:name||`Osoba ${pid}`,role,flags:{...(flags||roleDefaults[role])},apdManual:false,statementManual:false,autoNoStatement:false,action:role==='testamentaryAccept'||role==='heir'?'accept':role==='testamentaryReject'||role==='renounced'?'reject':role==='testamentaryRejectAcceptStatutory'?'art1022':'none'};people.push(p);if(role==='testamentaryAccept')applyTestamentaryDefault(p.id);if(role==='heir'&&people.some(x=>x.role==='testamentaryAccept'))applyTestamentaryDefault();renderPeople();recalcEstate()}
-function renderPeople(){const root=$('people');root.innerHTML='';if(!people.length){root.innerHTML='<div class="empty">Nie dodano jeszcze uczestników. Dodaj osobę, aby rozpocząć kalkulację.</div>';return}for(const p of people){const el=document.createElement('div');el.className='person';el.innerHTML=`<div class="personhead"><input aria-label="Imię i nazwisko" data-name="${p.id}" value="${escapeHtml(p.name)}"><select data-role="${p.id}" aria-label="Rola">${Object.entries(roleNames).map(([k,v])=>`<option value="${k}" ${p.role===k?'selected':''}>${v}</option>`).join('')}</select><button class="danger" data-remove="${p.id}">Usuń</button></div><div class="flags">${[['n','NORT'],['o','Otwarcie testamentu'],['a','Oświadczenie'],['d','Protokół dziedziczenia'],['p','APD']].map(([k,l])=>`<label class="flag"><input type="checkbox" data-flag="${p.id}" data-key="${k}" ${p.flags[k]?'checked':''}>${l}</label>`).join('')}</div><div class="two" style="margin-top:10px"><div class="field" style="margin:0"><label>${p.role==='testamentaryRejectAcceptStatutory'?'Oświadczenie tej osoby':'Oświadczenie tej osoby'}</label><select data-action="${p.id}">${(p.role==='testamentaryAccept'?[['accept','Przyjmuje spadek z testamentu']]:p.role==='testamentaryReject'?[['reject','Odrzuca spadek z testamentu']]:p.role==='testamentaryRejectAcceptStatutory'?[['art1022','Odrzuca spadek z testamentu i przyjmuje z ustawy']]:[['none','Brak'],['accept','Przyjęcie spadku'],['reject','Odrzucenie spadku'],['art1022','Odrzucenie testamentowego + przyjęcie ustawowego']]).map(([v,l])=>`<option value="${v}" ${p.action===v?'selected':''}>${l}</option>`).join('')}</select></div><div class="mini">${p.role==='testamentaryRejectAcceptStatutory'?'Odrzucenie powołania testamentowego i przyjęcie spadku z ustawy (art. 1022 KC).': 'Wybór oświadczenia powoduje naliczenie odpowiedniego protokołu indywidualnego.'} ${p.role==='testamentaryAccept'?'Dodanie takiej osoby automatycznie odznacza „Oświadczenie” i APD u pozostałych spadkobierców ustawowych; można je ponownie zaznaczyć ręcznie.':''}</div></div>`;root.appendChild(el)}root.querySelectorAll('[data-name]').forEach(x=>x.addEventListener('input',()=>{const p=people.find(p=>p.id==x.dataset.name);p.name=x.value;recalcEstate()}));root.querySelectorAll('[data-role]').forEach(x=>x.addEventListener('change',()=>{const p=people.find(p=>p.id==x.dataset.role);p.role=x.value;p.flags={...roleDefaults[p.role]};p.apdManual=false;p.statementManual=false;p.autoNoStatement=false;p.action=p.role==='testamentaryAccept'||p.role==='heir'?'accept':p.role==='testamentaryReject'||p.role==='renounced'?'reject':p.role==='testamentaryRejectAcceptStatutory'?'art1022':'none';if(p.role==='testamentaryAccept')applyTestamentaryDefault(p.id);else applyTestamentaryDefault();renderPeople();recalcEstate()}));root.querySelectorAll('[data-flag]').forEach(x=>x.addEventListener('change',()=>{const p=people.find(p=>p.id==x.dataset.flag);p.flags[x.dataset.key]=x.checked;if(x.dataset.key==='p')p.apdManual=true;if(x.dataset.key==='a'){p.statementManual=true;if(p.role==='heir')p.action=x.checked?'accept':'none';renderPeople()}recalcEstate()}));root.querySelectorAll('[data-action]').forEach(x=>x.addEventListener('change',()=>{const p=people.find(p=>p.id==x.dataset.action);p.action=x.value;if(p.role==='heir'&&x.value!=='none'){p.flags.a=true;p.statementManual=true}else if(p.role==='heir'&&x.value==='none'){p.flags.a=false;p.statementManual=true}if(x.value==='reject'){p.flags.d=0;p.flags.p=0}else if(x.value==='accept'||x.value==='art1022'){if(p.role==='heir'||x.value==='art1022'){p.flags.d=1;p.flags.p=1}}renderPeople();recalcEstate()}));root.querySelectorAll('[data-remove]').forEach(x=>x.addEventListener('click',()=>{people=people.filter(p=>p.id!=x.dataset.remove);renderPeople();recalcEstate()}))}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
 function updatePrintCaseTitle(){const name=$('caseName').value.trim();$('printCaseTitle').textContent=name?'Sprawa spadkowa – '+name:'Sprawa spadkowa'}
-$('caseName').addEventListener('input',updatePrintCaseTitle);
+
 function recalculateAll(){recalcEstate();recalcReject();recalcLocals();}
-function recalcEstate(){const vat=val('vat')/100,rows=[];let net=0;const count=k=>people.filter(p=>p.flags[k]).length;function add(label,fee,pages,copies,copyPages=0,detail=''){const f=fee,c=tier(copyPages)* (copyPages>0?1:0),w=tier(pages)*copies;const subtotal=f+c+w;net+=subtotal;rows.push(`<div class="act-block"><div class="act-title">${label}</div>`+line('Taksa notarialna',detail||`${money(f)} netto`,f*(1+vat))+ (copyPages>0?line('Kopia wierzytelna aktu zgonu',`${copyPages} str.`,c*(1+vat)):'')+line('Wypisy',`${copies} × ${pages} str. · jeden wypis: ${money(tier(pages))} netto`,w*(1+vat))+'</div>')}
-const nort=count('n');add('Protokół NORT',val('nortFee'),val('nortPages'),nort?nort+1:0,val('individualCopyPages'),`${nort} stawających + 1 dodatkowy wypis`);if($('hasWill').value==='yes'){$('openingPanel').classList.remove('hidden');const op=count('o');add('Protokół otwarcia testamentu',val('openingFee'),val('openingPages'),op?op+2:0,val('individualCopyPages'),`${op} stawających + sąd + 1 do protokołu dziedziczenia`)}else $('openingPanel').classList.add('hidden');
-people.filter(p=>p.action==='accept').forEach(p=>add(`Protokół przyjęcia spadku – ${escapeHtml(p.name)}`,val('acceptFee'),val('acceptPages'),2,val('individualCopyPages'),'2 wypisy dla stawającego i do akt'));people.filter(p=>p.action==='reject').forEach(p=>add(`Protokół odrzucenia spadku – ${escapeHtml(p.name)}`,val('rejectFee'),val('rejectPages'),2,val('individualCopyPages'),'2 wypisy dla stawającego i do akt'));people.filter(p=>p.action==='art1022').forEach(p=>add(`Protokół obejmujący odrzucenie spadku z testamentu i przyjęcie z ustawy – ${escapeHtml(p.name)}`,150,val('acceptPages'),2,val('individualCopyPages'),'150,00 zł netto; jedna czynność obejmująca oba oświadczenia; 2 wypisy'));
-const d=count('d');add('Protokół dziedziczenia',val('inheritFee'),val('inheritPages'),d,0,`${d} stawających – po jednym wypisie`);const ap=count('p');add('APD',val('apdFee'),val('apdPages'),ap?ap+3:0,0,`${ap} uprawnionych + dodatkowy + Starostwo + Szef KAS`);rows.push('<div class="sectionlabel">Opłaty i podsumowanie</div>'+line('Rejestr Spadkowy','Opłata stała – poza podstawą VAT',5));const tax=net*vat,gross=net+tax+5;$('estateTotal').textContent=money(gross);$('estateNetGross').textContent=`${money(net)} netto + ${money(tax)} VAT + 5,00 zł opłaty rejestrowej`;$('estateBreakdown').innerHTML=rows.join('')+line('Razem netto','Łącznie z opłatą 5 zł',net)+line(`VAT ${val('vat')}%`,'',tax)+line('Razem brutto','z opłatą rejestrową 5 zł',gross)}
-$('addPerson').onclick=()=>addPerson();$('scenarioDisinherited').onclick=()=>{people=[];pid=0;addPerson('Małżonka','heir');addPerson('Córka','heir');addPerson('Syn','disinherited');$('hasWill').value='yes';$('scenarioPicker').open=false;recalcEstate()};$('hasWill').onchange=recalcEstate;['vat','nortFee','nortPages','openingFee','openingPages','inheritFee','inheritPages','apdFee','apdPages','acceptFee','acceptPages','rejectFee','rejectPages','individualCopyPages'].forEach(id=>$(id).addEventListener('input',recalcEstate));$('resetEstate').onclick=()=>{people=[];pid=0;Object.entries({hasWill:'yes',vat:23,nortFee:400,nortPages:3,openingFee:100,openingPages:3,inheritFee:200,inheritPages:5,apdFee:200,apdPages:2,acceptFee:150,acceptPages:4,rejectFee:200,rejectPages:4,individualCopyPages:1}).forEach(([k,v])=>$(k).value=v);renderPeople();recalcEstate()};$('printEstate').onclick=()=>window.print();
-function recalcReject(){const v=val('rVat')/100,rows=[];let net=0;const second=$('rTwoProtocols').checked;const firstCopies=val('rCopies');$('rParentCopyHint').textContent=second?'Liczba obejmuje dodatkowy wypis dla rodzica do drugiego protokołu.':'Po zaznaczeniu drugiego protokołu liczba wypisów zwiększy się automatycznie o 1.';function add(label,f,cp,c,pg,detail=''){const copy=cp*val('rCopyRate'),w=tier(pg)*c;net+=f+copy+w;rows.push(`<div class="act-block"><div class="act-title">${label}</div>`+line('Taksa',`${money(f)} netto`,f*(1+v))+line('Kopia wierzytelna aktu zgonu',`${cp} str.`,copy*(1+v))+line('Wypisy',`${c} × ${pg} str.${detail?' · '+detail:''}`,w*(1+v))+'</div>')}add('Protokół 1 – rodzic',val('rFee'),val('rCopyPages'),firstCopies,val('rPages'),second?'w tym 1 dodatkowy wypis dla rodzica do drugiego protokołu':'');if(second)add('Protokół 2 – małoletni',val('rFee2'),val('rCopyPages2'),val('rCopies2'),val('rPages2'));const tax=net*v,g=net+tax;$('rTotal').textContent=money(g);$('rNetGross').textContent=`${money(net)} netto + ${money(tax)} VAT`;$('rBreakdown').innerHTML=rows.join('')+(fees.length+copies.length>1?line('Razem netto','',net):'')+line(`VAT ${val('rVat')}%`,'',tax)+line('Razem brutto','',g)}
-['rFee','rCopyPages','rCopyRate','rCopies','rPages','rFee2','rCopyPages2','rCopies2','rPages2','rVat'].forEach(id=>$(id).addEventListener('input',recalcReject));$('rVariant').onchange=()=>{$('rPages').value=$('rVariant').value==='minor'?5:4;recalcReject()};$('rTwoProtocols').onchange=()=>{const copies=$('rCopies');copies.value=Math.max(0,Number(copies.value||0)+($('rTwoProtocols').checked?1:-1));$('rSecond').classList.toggle('hidden',!$('rTwoProtocols').checked);recalcReject()};$('rReset').onclick=()=>{Object.entries({rVariant:'adult',rFee:200,rCopyPages:2,rCopyRate:12,rCopies:2,rPages:4,rFee2:200,rCopyPages2:2,rCopies2:2,rPages2:5,rVat:23}).forEach(([k,v])=>$(k).value=v);$('rTwoProtocols').checked=false;$('rSecond').classList.add('hidden');recalcReject()};$('rPrint').onclick=()=>window.print();
+
+const estateRoles={
+ heir:['Spadkobierca ustawowy','nodp','accept'],
+ testamentaryAccept:['Spadkobierca testamentowy – przyjmuje','nodp','accept'],
+ testamentaryReject:['Spadkobierca testamentowy – odrzuca','no','reject'],
+ testamentaryRejectAcceptStatutory:['Odrzuca z testamentu i przyjmuje z ustawy','nodp','art1022'],
+ disinherited:['Wydziedziczony','nod','none'],
+ renounced:['Odrzucający spadek','no','reject'],
+ spouse:['Małżonek pominięty w testamencie','nod','none'],
+ windykacyjny:['Zapisobierca windykacyjny','nodp','none'],
+ other:['Nie uczestniczy','','none']
+};
+const estateActions={none:'Brak',accept:'Przyjęcie spadku',reject:'Odrzucenie spadku',art1022:'Odrzucenie z testamentu i przyjęcie z ustawy'};
+const estateMethods={separate:'Odrębny protokół',included:'W protokole dziedziczenia',past:'Złożone wcześniej',none:'Niewymagane'};
+const estateModes={
+ now:'Osobne protokoły według zaznaczeń uczestników. Aby ująć oświadczenie w protokole dziedziczenia, wybierz tryb indywidualny.',
+ past:'Oświadczenia złożono wcześniej. Nie doliczamy odrębnych protokołów.',
+ none:'Nie doliczamy protokołów oświadczeń.',
+ individual:'Przy każdej osobie wybierz sposób złożenia oświadczenia. Tylko odrębny protokół dolicza taksę, wypisy i kopię.'
+};
+let people=[],pid=0;
+function makePerson(name,role='heir'){
+ const id=++pid;
+ return {id,name:name||`Osoba ${id}`,role,manual:{},method:'separate',last:null};
+}
+function estateOptions(options,selected){
+ return Object.entries(options).map(([v,label])=>`<option value="${v}" ${v===selected?'selected':''}>${label}</option>`).join('');
+}
+function estateSettings(){
+ const will=$('hasWill').value;
+ const mode=$('statementMode').value;
+ const basis=$('estateBasis').value;
+ const opening=will==='yes' && $('openingEnabled').checked;
+ const apd=$('apdEnabled').checked;
+ return {will,mode,basis,opening,apd,nort:$('nortEnabled').checked,inherit:$('inheritEnabled').checked,
+  suppress:will!=='no' && basis==='testament' && people.some(p=>p.role==='testamentaryAccept')};
+}
+// Automatyczne wybory wynikają z bieżącego składu sprawy. Ręczne decyzje są przechowywane oddzielnie.
+function estateRow(p,settings){
+ const [,defaults,usual]=estateRoles[p.role];
+ const suppressed=settings.suppress && p.role==='heir';
+ const method=settings.mode==='individual'?p.method:settings.mode==='now'?'separate':settings.mode;
+ const editable=p.role!=='other' && (method==='separate'||method==='included');
+ const chosen=p.manual.action??(suppressed?'none':usual);
+ const action=editable?chosen:'none';
+ const flag=k=>p.manual[k]??defaults.includes(k);
+ return {p,method,editable,action,chosen,suppressed,
+  n:settings.nort && flag('n'),o:settings.opening && flag('o'),
+  d:settings.inherit && (p.manual.d??((method==='included' && action!=='none' && action!=='missing') ||
+    (chosen!=='reject' && (defaults.includes('d')||chosen==='art1022')))),
+  pApd:settings.apd && (p.manual.p??((!suppressed||p.manual.action==='art1022') && chosen!=='reject' && (defaults.includes('p')||chosen==='art1022')))};
+}
+function renderPeople(){
+ const root=$('people'),s=estateSettings();
+ if(!people.length){root.innerHTML='<div class="empty">Dodaj uczestnika lub wczytaj scenariusz, aby rozpocząć.</div>';return}
+ const roles=Object.fromEntries(Object.entries(estateRoles).map(([k,v])=>[k,v[0]]));
+ root.innerHTML=people.map(person=>{
+  const r=estateRow(person,s),id=person.id;
+  const flags=[['n','NORT',s.nort,r.n],['o','Otwarcie testamentu',s.opening,r.o],
+   ['a','Oświadczenie',r.editable,r.action!=='none'],['d','Protokół dziedziczenia',s.inherit,r.d],
+   ['p','APD',s.apd,r.pApd]];
+  const individual=s.mode==='individual';
+  const actions={...estateActions};
+  if(person.role==='testamentaryAccept'||person.role==='testamentaryReject'||person.role==='testamentaryRejectAcceptStatutory'){
+   for(const k of Object.keys(actions))if(k!=='none'&&k!==estateRoles[person.role][2])delete actions[k];
+  }
+  if(r.action==='missing')actions.missing='Wybierz rodzaj…';
+  return `<div class="person" data-person="${id}">
+   <div class="personhead"><input aria-label="Imię i nazwisko" data-name="${id}" value="${escapeHtml(person.name)}">
+   <button type="button" class="danger" data-remove="${id}">Usuń</button></div>
+   <select data-role="${id}" aria-label="Rola uczestnika">${estateOptions(roles,person.role)}</select>
+   ${person.role==='other'?'':`
+   <div class="flags">${flags.map(([k,label,enabled,checked])=>`<label class="flag"><input type="checkbox" data-flag="${id}" data-key="${k}" ${checked?'checked':''} ${enabled?'':'disabled'}>${label}</label>`).join('')}</div>
+   ${individual?`<label class="estate-choice">Sposób złożenia oświadczenia<select data-method="${id}">${estateOptions(estateMethods,person.method)}</select></label>`:''}
+   ${r.editable?`<label class="estate-choice">Oświadczenie tej osoby<select data-action="${id}">${estateOptions(actions,r.action)}</select></label>`:''}
+   ${r.suppressed?'<div class="mini">Przy dziedziczeniu testamentowym oświadczenie i APD tej osoby są domyślnie wyłączone. Możesz je włączyć ręcznie.</div>':''}`}
+  </div>`;
+ }).join('');
+}
+function chooseStatement(p,action){
+ if(action!=='none' && action!=='missing')p.last=action;
+ p.manual.action=action;
+}
+
+const apdGroups={Heirs:'Spadkobiercy',Legatees:'Zapisobiercy windykacyjni',County:'Starostwo',Kas:'Szef KAS',Extra:'Dodatkowy wypis'};
+const fixedCounts=new Set();
+let suggestedApdApplied=false;
+function syncEstateSettings(s,persons){
+ const canOpen=s.will==='yes';
+ $('openingPanel').classList.toggle('hidden',!canOpen);
+ $('willCountBox').classList.toggle('hidden',!canOpen||!s.opening);
+ for(const key of ['nort','opening','inherit','apd']){
+  $(key+'Settings').classList.toggle('hidden',!s[key]);
+ }
+ $('registerEnabled').disabled=!s.apd;
+ $('registerEnabled').closest('.subpanel').classList.toggle('hidden',!s.apd);
+ $('statementHint').textContent=estateModes[s.mode];
+ $('statementFees').classList.toggle('hidden',s.mode==='none'||s.mode==='past');
+ const hasLegacy=persons.some(r=>r.p.role==='windykacyjny');
+ const eligible=hasLegacy && s.will!=='no';
+ const proposed=eligible?300:200;
+ const offer=eligible||suggestedApdApplied;
+ $('apdOffer').classList.toggle('hidden',!offer||val('apdFee')===proposed);
+ $('apdMessage').textContent=eligible?'Zapis windykacyjny. Proponowana taksa za APD wynosi 300 zł netto.':'Bez zapisu windykacyjnego możesz wrócić do 200 zł netto.';
+ $('applyApd').textContent='Ustaw '+proposed+' zł';
+ $('applyApd').onclick=()=>{
+  $('apdFee').value=proposed;
+  suggestedApdApplied=eligible;
+  recalcEstate();
+ };
+ const counts={Heirs:0,Legatees:0};
+ for(const r of persons){
+  if(r.pApd)counts[r.p.role==='windykacyjny'?'Legatees':'Heirs']++;
+ }
+ const recipients=[];
+ for(const [key,label] of Object.entries(apdGroups)){
+  const input=$('qty'+key);
+  if(key in counts){
+   if(!fixedCounts.has(key))input.value=counts[key];
+   const button=$('estateForm').querySelector('[data-auto="'+key+'"]');
+   button.disabled=!fixedCounts.has(key);
+   button.textContent=button.disabled?'Auto':'Przywróć';
+  }
+  input.disabled=!$('apd'+key).checked;
+  const count=input.disabled?0:Math.floor(val(input.id));
+  if(count && s.apd && persons.some(r=>r.pApd))recipients.push({label,count});
+ }
+ $('apdCount').textContent=recipients.reduce((total,x)=>total+x.count,0);
+ return recipients;
+}
+function estateWarnings(s,persons){
+ const warnings=[];
+ if(!persons.length){$('estateWarnings').classList.add('hidden');$('estateWarnings').textContent='';return}
+ const labels={n:'NORT',o:'Otwarcie testamentu',d:'Protokół dziedziczenia',pApd:'APD'};
+ for(const [key,on] of Object.entries({n:s.nort,o:s.opening,d:s.inherit,pApd:s.apd})){
+  if(on && !persons.some(r=>r[key]))warnings.push(key==='pApd'?
+   'APD bez uprawnionych. Pominięto akt, jego wypisy i opłatę rejestrową.':
+   labels[key]+' – brak uczestników. Pominięto koszt tej czynności.');
+ }
+ if(s.apd && persons.some(r=>r.pApd)){
+  for(const key of fixedCounts){
+   const expected=persons.filter(r=>r.pApd && (r.p.role==='windykacyjny')===(key==='Legatees')).length;
+   if($('apd'+key).checked && val('qty'+key)!==expected)warnings.push(apdGroups[key]+' – ręczna liczba wypisów APD różni się od liczby zaznaczonych osób ('+expected+').');
+  }
+ }
+ if(s.will==='no'&&s.basis!=='statute')warnings.push('Sprawdź podstawę dziedziczenia. Wybrano brak testamentu.');
+ for(const r of persons){
+  const who=(r.p.name.trim()||'Osoba '+r.p.id)+' – ';
+  if((r.chosen==='reject'||r.p.role==='renounced'||r.p.role==='testamentaryReject')&&r.pApd)
+   warnings.push(who+'sprawdź zaznaczenie APD przy odrzuceniu spadku.');
+  if(s.will==='no' && (r.p.role.startsWith('testamentary')||['windykacyjny','disinherited','spouse'].includes(r.p.role)||r.action==='art1022'))
+   warnings.push(who+'wybrana rola lub oświadczenie wymaga sprawdzenia przy braku testamentu.');
+  if(r.action==='missing')warnings.push(who+'wybierz rodzaj oświadczenia. Do tego czasu jego koszt jest pominięty.');
+  if(r.method==='included' && r.action!=='none' && !r.d)
+   warnings.push(who+'oświadczenie w protokole dziedziczenia bez zaznaczonego udziału w tym protokole.');
+ }
+ if(s.opening && (!Number.isInteger(val('willCount'))||val('willCount')<1))
+  warnings.push('Wpisz całkowitą liczbę testamentów do otwarcia, co najmniej 1.');
+ const box=$('estateWarnings');
+ box.classList.toggle('hidden',warnings.length===0);
+ box.innerHTML=warnings.length?'<strong>Sprawdź przed rozliczeniem</strong><ul>'+warnings.map(w=>'<li>'+escapeHtml(w)+'</li>').join('')+'</ul>':'';
+}
+
+function recalcEstate(){
+ const s=estateSettings();
+ const persons=people.filter(p=>p.role!=='other').map(p=>estateRow(p,s));
+ const recipients=syncEstateSettings(s,persons);
+ const count=key=>persons.filter(r=>r[key]).length;
+ const rows=[];
+ const vat=val('vat');
+ const totals={fees:0,extracts:0,copies:0};
+ const cash=grosze=>money(grosze/100);
+ const feeFor=key=>Math.round(val(key+'Fee')*100);
+ const taxOn=net=>Math.round(net*vat/100);
+ let net=0;
+ // Rozdziel VAT zaokrąglony od sumy, aby kwoty brutto pozycji dały tę samą sumę co podsumowanie.
+ function item(label,detail,amount,category){
+  const tax=taxOn(net+amount)-taxOn(net);
+  totals[category]+=amount;
+  net+=amount;
+  return line(label,detail,(amount+tax)/100);
+ }
+ function act(title,key,qty,description,includeCopy=true,multiplier=1,recipientsText=''){
+  const before=net+taxOn(net);
+  const unit=feeFor(key);
+  const pages=Math.floor(val(key+'Pages'));
+  const rate=tier(pages)*100;
+  const copyPages=includeCopy?Math.floor(val('individualCopyPages')):0;
+  let html=`<div class="act-block"><div class="act-title">${escapeHtml(title)}</div>`;
+  const detail=(key==='opening'?multiplier+' × ':'')+cash(unit)+' netto';
+  html+=item('Taksa notarialna',detail,unit*multiplier,'fees');
+  if(copyPages)html+=item('Kopia wierzytelna aktu zgonu',copyPages+' str. · '+money(tier(copyPages))+' netto',tier(copyPages)*100,'copies');
+  if(qty){
+   const info=[`${qty} × ${pages} str. · jeden wypis ${cash(rate)} netto`,description,recipientsText].filter(Boolean).join('<br>');
+   html+=item('Wypisy',info,rate*qty,'extracts');
+  }
+  const gross=net+taxOn(net)-before;
+  rows.push(html+`<div class="line estate-sum"><span>Razem za czynność brutto</span><strong>${cash(gross)}</strong></div></div>`);
+ }
+ const n=count('n'),o=count('o'),d=count('d'),a=count('pApd');
+ if(n)act('Protokół NORT','nort',n+1,n+' dla stawających i 1 dodatkowy');
+ if(o)act('Otwarcie i ogłoszenie testamentu','opening',o+1+(d?1:0),
+  o+' dla stawających, 1 dla sądu'+(d?' i 1 do protokołu dziedziczenia':''),
+  true,Math.max(1,Math.floor(val('willCount'))));
+ const protocols={
+  accept:['accept','Przyjęcie spadku'],reject:['reject','Odrzucenie spadku'],
+  art1022:['combined','Odrzucenie z testamentu i przyjęcie z ustawy (art. 1022 KC)']
+ };
+ for(const r of persons){
+  if(r.method!=='separate'||!protocols[r.action])continue;
+  const [key,title]=protocols[r.action];
+  act(title+' – '+(r.p.name.trim()||'Osoba '+r.p.id),key,2,'Dla stawającego i do akt');
+ }
+ if(d){
+  const included=persons.filter(r=>r.d&&r.method==='included'&&protocols[r.action])
+   .map(r=>escapeHtml(r.p.name)+' – '+estateActions[r.action]);
+  act('Protokół dziedziczenia','inherit',d,'Po jednym wypisie dla uczestników',false,1,
+   included.length?'Oświadczenia w protokole (bez odrębnej taksy i wypisów)<br>'+included.join('<br>'):'');
+ }
+ if(a)act('Akt poświadczenia dziedziczenia','apd',recipients.reduce((sum,r)=>sum+r.count,0),
+  recipients.map(r=>r.label+' × '+r.count).join(' · '),false);
+
+ const registry=a && $('registerEnabled').checked?500:0;
+ const tax=taxOn(net),gross=net+tax+registry;
+ $('estateTotal').textContent=cash(gross);
+ $('estateNetGross').textContent=cash(net)+' netto + '+cash(tax)+' VAT'+(registry?' + '+cash(registry)+' za wpis do Rejestru Spadkowego':'');
+ estateWarnings(s,persons);
+ $('estateBreakdown').innerHTML=rows.length?'<div class="sectionlabel">Koszty brutto według czynności</div>'+rows.join('')+
+  '<div class="sectionlabel">Podsumowanie sprawy</div>'+
+  line('Taksy za czynności netto','',totals.fees/100)+
+  line('Wypisy netto','',totals.extracts/100)+
+  line('Kopie wierzytelne netto','',totals.copies/100)+
+  `<div class="line estate-sum"><span>Razem netto</span><strong>${cash(net)}</strong></div>`+
+  line('VAT '+vat+'%','',tax/100)+
+  (registry?line('Rejestr Spadkowy','Opłata poza VAT',registry/100):'')+
+  `<div class="line estate-sum estate-final"><span>Łącznie do zapłaty</span><strong>${cash(gross)}</strong></div>`:
+  `<div class="empty">${persons.length?'Brak czynności do rozliczenia.':'Dodaj uczestnika, aby zobaczyć koszty.'}</div>`;
+}
+
+const estateCases=[
+ ['Małżonek, córka i wydziedziczony syn','yes','statute',[['Małżonka'],['Córka'],['Syn','disinherited']]],
+ ['Małżonek i dwoje dzieci','no','statute',[['Małżonek'],['Córka'],['Syn']]],
+ ['Dwoje dzieci bez małżonka','no','statute',[['Córka'],['Syn']]],
+ ['Małżonek dziedziczy z testamentu, dwoje dzieci pominiętych','yes','testament',[['Małżonek','testamentaryAccept'],['Córka'],['Syn']]],
+ ['Jedno dziecko przyjmuje, drugie odrzuca, dziedziczą też wnuki','no','statute',[['Córka'],['Syn','renounced'],['Wnuczka'],['Wnuk']]],
+ ['Testament z zapisem windykacyjnym','yes','testament',[['Spadkobierca','testamentaryAccept'],['Zapisobierca','windykacyjny']]],
+ ['Odrzucenie z testamentu i przyjęcie z ustawy','yes','statute',[['Córka','testamentaryRejectAcceptStatutory'],['Syn']]],
+ ['Po upływie terminu – bez nowych oświadczeń','no','statute',[['Małżonek'],['Córka']],'none'],
+ ['Testament już otwarty i ogłoszony','opened','testament',[['Spadkobierca','testamentaryAccept']]],
+ ['Dziedziczenie mieszane','yes','mixed',[['Spadkobierca testamentowy','testamentaryAccept'],['Spadkobierca ustawowy']]]
+];
+function updateEstate(){
+ $('hasWill').dataset.previous=$('hasWill').value;
+ renderPeople();
+ updatePrintCaseTitle();
+ recalcEstate();
+}
+function resetEstate(caseIndex){
+ $('estateForm').reset();
+ $('scenarioPicker').open=false;
+ people=[];pid=0;
+ fixedCounts.clear();
+ suggestedApdApplied=false;
+ if(caseIndex!==undefined){
+  const [,will,basis,list,mode='now']=estateCases[caseIndex];
+  $('hasWill').value=will;
+  $('estateBasis').value=basis;
+  $('statementMode').value=mode;
+  people=list.map(([name,role])=>makePerson(name,role));
+ }
+ updateEstate();
+}
+$('estateScenarios').innerHTML='<div class="scenario-caption">Scenariusz zastąpi bieżącą sprawę i przywróci stawki domyślne.</div>'+
+ estateCases.map(([title],i)=>`<button type="button" data-preset="${i}">${title}</button>`).join('');
+$('estateScenarios').onclick=e=>{
+ const button=e.target.closest('[data-preset]');
+ if(button)resetEstate(Number(button.dataset.preset));
+};
+$('estateForm').onsubmit=e=>e.preventDefault();
+$('addPerson').onclick=()=>{
+ const person=makePerson('');
+ people.push(person);
+ updateEstate();
+ $('people').querySelector('[data-name="'+person.id+'"]').select();
+};
+$('people').onclick=e=>{
+ const remove=e.target.closest('[data-remove]');
+ if(!remove)return;
+ people=people.filter(p=>p.id!==Number(remove.dataset.remove));
+ updateEstate();
+};
+$('people').onchange=e=>{
+ const el=e.target;
+ const p=people.find(person=>person.id===Number(el.closest('[data-person]')?.dataset.person));
+ if(!p||el.hasAttribute('data-name'))return;
+ if(el.hasAttribute('data-role')){
+  p.role=el.value;
+  p.manual={};p.method='separate';p.last=null;
+ }else if(el.hasAttribute('data-method'))p.method=el.value;
+ else if(el.hasAttribute('data-action'))chooseStatement(p,el.value);
+ else if(el.hasAttribute('data-flag')){
+  const key=el.dataset.key;
+  if(key==='a'){
+   const usual=estateRoles[p.role][2];
+   chooseStatement(p,el.checked?(p.last||(usual==='none'?'missing':usual)):'none');
+  }else p.manual[key]=el.checked;
+ }
+ updateEstate();
+};
+$('estateForm').addEventListener('input',e=>{
+ const el=e.target;
+ if(el.hasAttribute('data-name')){
+  const person=people.find(p=>p.id===Number(el.dataset.name));
+  if(person)person.name=el.value;
+ }else if(el.id==='caseName'){updatePrintCaseTitle();return}
+ else if(el.type!=='number')return;
+ if(el.id==='qtyHeirs'||el.id==='qtyLegatees')fixedCounts.add(el.id.slice(3));
+ if(el.id==='apdFee')suggestedApdApplied=false;
+ recalcEstate();
+});
+$('estateForm').addEventListener('change',e=>{
+ const el=e.target;
+ if(el.closest('#people')||!el.matches('select,input[type="checkbox"]'))return;
+ if(el.id==='hasWill'){
+  if(el.value==='no')$('estateBasis').value='statute';
+  else if($('estateBasis').value==='statute'&&el.dataset.previous==='no')$('estateBasis').value='testament';
+ }
+ updateEstate();
+});
+$('estateForm').addEventListener('click',e=>{
+ const button=e.target.closest('[data-auto]');
+ if(!button)return;
+ fixedCounts.delete(button.dataset.auto);
+ recalcEstate();
+});
+$('estateCalculate').onclick=recalcEstate;
+$('resetEstate').onclick=()=>resetEstate();
+$('printEstate').onclick=()=>window.print();
+function recalcReject(){
+ const variant=$('rVariant').value;
+ const combined=variant==='both';
+ const second=combined && $('rTwoProtocols').checked;
+ const vat=val('rVat')/100;
+ const rows=[];
+ let net=0;
+
+ $('rTwoOption').classList.toggle('hidden',!combined);
+ $('rTwoProtocols').disabled=!combined;
+ $('rSecond').classList.toggle('hidden',!second);
+ $('rParentField').classList.toggle('hidden',!second);
+ $('rCopyHint').classList.toggle('hidden',!second);
+ const caseName=$('rCaseName').value.trim();
+ $('rPrintTitle').textContent=caseName?'Odrzucenie spadku – '+caseName:'Odrzucenie spadku';
+
+ const copyPages=val('rCopyPages');
+ const copyRate=val('rCopyRate');
+ const copyCost=copyPages*copyRate;
+ function addProtocol(title,suffix,extraCopy){
+  const fee=val('rFee'+suffix);
+  const pages=val('rPages'+suffix);
+  const perCopy=tier(pages);
+  const recipients=[
+   ['dla stawającego','rParty'+suffix],
+   ['dla sądu','rCourt'+suffix]
+  ];
+  if(extraCopy)recipients.push(['dla rodzica do drugiego protokołu','rParent']);
+  let count=0;
+  const extracts=[];
+  for(const [recipient,id] of recipients){
+   const qty=Math.floor(val(id));
+   if(!qty)continue;
+   count+=qty;
+   extracts.push(line('Wypisy – '+recipient,
+    `${qty} × ${pages} str. · jeden wypis ${money(perCopy)} netto`,qty*perCopy*(1+vat)));
+  }
+  $('rCopies'+suffix).textContent=count;
+  const subtotal=fee+copyCost+count*perCopy;
+  net+=subtotal;
+  rows.push(
+   `<div class="act-block"><div class="act-title">${title}</div>`+
+   line('Taksa za protokół',`${money(fee)} netto`,fee*(1+vat))+
+   line('Kopia wierzytelna aktu zgonu',`${copyPages} str. × ${money(copyRate)} netto`,copyCost*(1+vat))+
+   extracts.join('')+
+   `<div class="line r-subtotal"><span>Razem za protokół brutto</span><strong>${money(subtotal+subtotal*vat)}</strong></div></div>`
+  );
+ }
+ const firstTitle=second?'Protokół 1 – w imieniu własnym':$('rVariant').selectedOptions[0].textContent;
+ addProtocol(firstTitle,'',second);
+ if(second)addProtocol('Protokół 2 – w imieniu małoletniego','2',false);
+ const tax=net*vat;
+ const gross=net+tax;
+ $('rTotal').textContent=money(gross);
+ $('rNetGross').textContent=`${money(net)} netto + ${money(tax)} VAT`;
+ $('rBreakdown').innerHTML='<div class="sectionlabel">Koszty brutto</div>'+rows.join('')+
+  '<div class="sectionlabel">Podsumowanie</div>'+
+  line('Razem netto','',net)+line(`VAT ${val('rVat')}%`,'',tax)+line('Razem brutto','',gross);
+}
+
+$('reject').addEventListener('input',event=>{
+ if(event.target.matches('input[type="number"],#rCaseName'))recalcReject();
+});
+$('rVariant').onchange=()=>{
+ $('rTwoProtocols').checked=$('rVariant').value==='both';
+ $('rParent').value=$('rParent').defaultValue;
+ $('rPages').value=$('rVariant').value==='minor'?5:4;
+ recalcReject();
+};
+$('rTwoProtocols').onchange=recalcReject;
+$('rReset').onclick=()=>{
+ $('rCaseName').value='';
+ $('rVariant').value='adult';
+ $('rTwoProtocols').checked=false;
+ document.querySelectorAll('#reject input[type="number"]').forEach(field=>field.value=field.defaultValue);
+ recalcReject();
+};
+$('rPrint').onclick=()=>window.print();
 let giftPersonId=0;
 let giftDonorSequence=1,giftRecipientSequence=1;
 let giftDonors=[{id:++giftPersonId,name:'Darczyńca 1',share:100,shareInput:'100'}];
@@ -475,5 +1052,5 @@ function resetLocalCalculator(){localPccManual=false;$('lPccSaleDisplay').value=
 
 
 // Default example is empty: the user enters the actual participants.
-recalcEstate();recalcReject();recalcLocals();updatePrintCaseTitle();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+updateEstate();recalcReject();recalcLocals();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script></body></html>
