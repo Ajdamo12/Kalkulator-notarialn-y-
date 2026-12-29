@@ -260,7 +260,9 @@ main{position:relative;margin-top:-30px}
 #land .doc-other{padding-bottom:10px;border-bottom:1px solid #cdd9e7}
 #land .doc-chosen .document-row{border:0;border-top:1px solid #d5e0ed;margin-top:10px;padding:10px 0 0}
 #land .doc-chosen .document-row>span{font-weight:600;color:#1b3657}
-#land .doc-chosen small{display:none}
+#land .doc-chosen small,#land .doc-reminder{display:none}
+#land .doc-chosen [data-status="pending"] .doc-reminder{display:block;grid-column:1/-1;color:#ab202b;font-size:12px;line-height:1.45;font-weight:600;margin-top:-3px}
+@media print{#land .doc-reminder{display:none!important}}
 #land .doc-empty{margin:8px 0 0;font-size:13px;color:#516982}
 #land .document-row{grid-template-columns:minmax(0,1fr) auto;gap:10px}
 #land .doc-status{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
@@ -554,7 +556,7 @@ main{position:relative;margin-top:-30px}
 </div>
 <div class="panel"><div class="print-case-title" id="lPrintTitle"></div><div class="detail-heading"><h2>Szczegółowe rozliczenie</h2><button type="button" class="primary">Podlicz wszystko</button></div><div class="summary"><div class="label">Łączny koszt brutto</div><div class="total" id="lTotal">—</div></div><div id="lBreakdown"></div><div class="actions local-summary-actions"><button type="button" class="primary" id="lReset">Przywróć ustawienia domyślne</button><button type="button" id="lPrint">Drukuj rozliczenie</button></div><div class="note">Taksa maksymalna obliczana jest według § 3 rozporządzenia w sprawie maksymalnych stawek taksy notarialnej w brzmieniu obowiązującym od 5 listopada 2026 r. Sprzedaż lokalu mieszkalnego: połowa stawki na podstawie § 6 pkt 19. Darowizna: zgodnie z przyjętą w kancelarii zasadą pełnej stawki. Opłaty sądowe są poza podstawą VAT.</div></div>
 </section>
-</main><div class="footer">Narzędzie wewnętrzne · wersja 64. Prototyp do testowania. Przed wykorzystaniem w kancelarii należy zweryfikować konkretne czynności, stawki i zasady rozliczania.</div>
+</main><div class="footer">Narzędzie wewnętrzne · wersja 65. Prototyp do testowania. Przed wykorzystaniem w kancelarii należy zweryfikować konkretne czynności, stawki i zasady rozliczania.</div>
 <script>
 /* Nawigacja kategorii działa niezależnie od inicjalizacji kalkulatorów. */
 (function(){
@@ -1262,11 +1264,10 @@ function setupLand(root, field, recalculate, parseShare) {
    </div>
    <div class="book-extra">
     <small class="hint">Ułamek lub procent, np. 1/1 = 100%, 3/4 = 75%, 1 = 1%.</small>
-    <label class="switchline"><input class="book-open" type="checkbox"> Założenie nowej KW – 100 zł</label>
    </div>
    <div class="book-detachment">
     <label class="switchline"><input class="book-detach" type="checkbox"> Odłączenie działki lub działek z KW</label>
-    <small class="book-detach-hint">Dodaje wypis i wyrys do dokumentów. Założenie nowej KW zaznacz osobno.</small>
+    <small class="book-detach-hint">Dodaje wyrys z mapy ewidencyjnej do wypisu z rejestru gruntów.</small>
    </div>
    <div class="book-fee"></div>`;
   card.querySelector('button').onclick = () => {
@@ -1338,10 +1339,8 @@ function setupLand(root, field, recalculate, parseShare) {
    }
    if (key) seen.add(key);
    if (hide) {preview.textContent='';continue;}
-   const opening = !manual && card.querySelector('.book-open').checked;
-   if (opening) entries.push({name:'Założenie księgi – '+escapeHtml(label),detail:'Także przy odłączeniu · art. 44 ust. 1 pkt 1 i ust. 2',amount:100});
    if (manual || type === 'none') {
-    preview.textContent = manual ? 'Obowiązuje ręczna suma opłat.' : opening ? 'Założenie KW · '+money(100) : 'Bez opłaty za wpis własności';
+    preview.textContent = manual ? 'Obowiązuje ręczna suma opłat.' : 'Bez opłaty za wpis własności';
     continue;
    }
    if (type === 'standard' && !fraction) {
@@ -1354,7 +1353,7 @@ function setupLand(root, field, recalculate, parseShare) {
    const amount = farm ? 150 : proportionalEntryFee(200, fraction);
    const basis = farm ? 'grunt rolny do 5 ha · art. 43 pkt 2' :
     partial ? 'udział ' + raw + (/[/%]/.test(raw) ? '' : '%') + ' · minimum 100 zł · art. 42 ust. 2' : 'art. 42 ust. 1';
-   preview.textContent = 'Wpis własności · ' + money(amount) + (opening?' + założenie KW · '+money(100):'');
+   preview.textContent = 'Wpis własności · ' + money(amount);
    entries.push({name:'Wpis własności – ' + escapeHtml(label), detail:escapeHtml(basis), amount});
   }
   const description = [kind.selectedOptions[0].textContent];
@@ -1417,7 +1416,7 @@ function setupPropertyDocuments(root, coop, field, land) {
   sections.push(section);
   return section;
  }
- function add(section, title, applies = () => true, hint = '', automaticWhen = () => false) {
+ function add(section, title, applies = () => true, hint = '', automaticWhen = () => false, reminder = '') {
   const row = document.createElement(land?'div':'label');
   row.className = 'document-row';
   const label = document.createElement('span');
@@ -1463,6 +1462,12 @@ function setupPropertyDocuments(root, coop, field, land) {
    controls.append(option);
   }
   row.append(controls);
+  if (reminder) {
+   const note=document.createElement('small');
+   note.className='doc-reminder';
+   note.textContent=reminder;
+   row.append(note);
+  }
   item.boxes=controls.querySelectorAll('input');
  }
  function updateLandDocument(item) {
@@ -1523,7 +1528,8 @@ function setupPropertyDocuments(root, coop, field, land) {
   add(property, 'Informacja ze spółdzielni o braku sprzeciwu wobec założenia księgi wieczystej',
    () => field('swBook').value === 'new', 'Może być częścią zaświadczenia spółdzielni.');
  } else {
-  add(property, 'Zaświadczenie z urzędu miasta lub gminy dotyczące rewitalizacji', sale);
+  add(property, 'Zaświadczenie z urzędu miasta lub gminy dotyczące rewitalizacji', sale, '', sale,
+   'Sprawdź, czy prawo pierwokupu gminy jest wyłączone, np. przy sprzedaży osobie bliskiej sprzedawcy (art. 109 ust. 3 pkt 1 w zw. z art. 4 pkt 13 UGN).');
  }
  add(property, 'Świadectwo charakterystyki energetycznej', () => sale() && (!land || land.built()),
   land ? '' : 'Jeśli w sprawie zachodzi wyjątek, wybierz „Nie dotyczy”.',
@@ -1533,12 +1539,14 @@ function setupPropertyDocuments(root, coop, field, land) {
 
  if (land) {
   const survey = group('Grunt, ewidencja i plan miejscowy');
-  add(survey, 'Zaświadczenie o przeznaczeniu w planie miejscowym, wypis z planu lub zaświadczenie o braku planu z informacją o warunkach zabudowy', undefined, 'Urząd miasta lub gminy');
-  add(survey, 'Wypis z rejestru gruntów', undefined, 'Starostwo powiatowe', land.detached);
-  add(survey, 'Wypis z kartoteki budynków', land.built, 'Starostwo powiatowe');
+  const always = () => true;
+  add(survey, 'Zaświadczenie o przeznaczeniu w planie miejscowym, wypis z planu lub zaświadczenie o braku planu z informacją o warunkach zabudowy', undefined, 'Urząd miasta lub gminy', always);
+  add(survey, 'Wypis z rejestru gruntów', undefined, 'Starostwo powiatowe', always);
+  add(survey, 'Wypis z kartoteki budynków', land.built, 'Starostwo powiatowe', land.built);
   add(survey, 'Wyrys z mapy ewidencyjnej', undefined, 'Przy odłączeniu działki lub podziale geodezyjnym nieujawnionym w KW.', land.detached);
   add(survey, 'Kopia mapy ewidencyjnej');
-  add(survey, 'Zaświadczenie wydane w trybie ustawy o lasach', undefined, 'Starostwo powiatowe');
+  add(survey, 'Zaświadczenie wydane w trybie ustawy o lasach', undefined, 'Starostwo powiatowe', sale,
+   'Sprawdź wyłączenia z art. 37a ust. 4 ustawy o lasach, np. gdy nabywcą jest małżonek zbywcy, jego krewny lub powinowaty w granicach wskazanych w pkt 1.');
   add(survey, 'Prawomocna decyzja zatwierdzająca projekt podziału nieruchomości', undefined, 'Urząd miasta lub gminy');
   add(survey, 'Mapa do celów projektowych', undefined, 'Podział do korzystania lub ustanowienie służebności gruntowych.');
   add(survey, 'Mapa zasadnicza', land.built, 'Gdy brak kartoteki budynków.');
