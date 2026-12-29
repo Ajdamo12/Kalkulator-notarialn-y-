@@ -97,6 +97,19 @@ main{margin:14px auto;padding:0 12px 34px}
  :is(#lBreakdown,#sw-lBreakdown,#land-lBreakdown) .cost-heading{break-after:avoid}
  :is(#lBreakdown,#sw-lBreakdown,#land-lBreakdown) .local-subtotal{break-before:avoid}
 }
+#reject .r-people{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;background:#f1f6fc;border:1px solid #d5e1ef;border-radius:11px;margin:0 0 15px}
+#reject .r-people label{display:block;color:#19395d;font-weight:650;font-size:14px}
+#reject .r-people small{display:block;font-size:12px;color:#516982;line-height:1.45;margin-top:3px}
+#reject .r-counter{display:flex;align-items:center;gap:4px}
+#reject .r-counter button{padding:0;width:38px;height:40px;font-size:20px;line-height:1;background:#fff}
+#reject .r-counter button:disabled{opacity:.45;cursor:default}
+#reject .r-counter input{width:63px;height:40px;font-size:16px;text-align:center;padding:5px;font-weight:700;appearance:textfield}
+#reject .r-counter input::-webkit-inner-spin-button,#reject .r-counter input::-webkit-outer-spin-button{appearance:none}
+#reject .r-counter input[aria-invalid=true]{border-color:#b73434}
+#reject #rTotal{overflow-wrap:anywhere}
+#reject #rGroupInfo{font-size:14px;font-weight:600;margin:6px 0}
+#reject #rGroupInfo:empty{display:none}
+@media(max-width:540px){#reject .r-people{flex-wrap:wrap;gap:9px}#reject .r-counter{width:100%}#reject .r-counter input{flex:1}#reject .r-counter button{width:46px}}
 #reject .r-extracts{border-top:1px solid #dfe5ed;padding-top:12px;margin:2px 0 16px}
 #reject .r-caption{display:flex;justify-content:space-between;align-items:baseline;color:#243a5a;font-size:14px;margin-bottom:12px}
 #reject .r-caption span{font-size:12px}
@@ -560,6 +573,14 @@ body:has(#settingsDialog[open]){overflow:hidden}
 <div class="field"><label for="rVariant">Rodzaj protokołu</label><select id="rVariant"><option value="adult">Odrzucenie spadku przez osobę pełnoletnią</option>
 <option value="minor">Odrzucenie spadku w imieniu małoletniego</option>
 <option value="both">Odrzucenie spadku w imieniu własnym oraz małoletniego</option></select></div>
+<div class="r-people" id="rPeopleBox">
+ <div><label for="rPeople">Liczba osób</label><small id="rPeopleHint">Jeden protokół na osobę. Poniższe parametry dotyczą jednej osoby.</small></div>
+ <div class="r-counter">
+  <button type="button" id="rLess" aria-label="Zmniejsz liczbę osób">−</button>
+  <input id="rPeople" type="number" min="1" step="1" value="1" required autocomplete="off" inputmode="numeric" aria-describedby="rPeopleHint">
+  <button type="button" id="rMore" aria-label="Zwiększ liczbę osób">+</button>
+ </div>
+</div>
 <div id="rTwoOption" class="field hidden"><label class="switchline"><input id="rTwoProtocols" type="checkbox" aria-controls="rSecond" disabled> Uwzględnij drugi, odrębny protokół za małoletniego</label></div>
 <div class="field"><label for="rFee">Taksa za protokół – netto (zł)</label><input id="rFee" type="number" value="200" min="0" step="0.01"></div>
 <div class="two"><div class="field"><label for="rCopyPages">Liczba stron kopii wierzytelnej aktu zgonu</label><input id="rCopyPages" type="number" value="2" min="0" step="1" aria-describedby="rCopyHint"></div>
@@ -588,7 +609,7 @@ body:has(#settingsDialog[open]){overflow:hidden}
 </div>
 </div>
 <div class="field"><label for="rVat">VAT (%)</label><input id="rVat" type="number" value="23" min="0" step="0.01"></div><div class="actions"><button class="primary" id="rReset">Przywróć ustawienia domyślne</button><button id="rPrint">Drukuj rozliczenie</button></div></div>
-<div class="panel"><div class="print-case-title" id="rPrintTitle">Odrzucenie spadku</div><div class="detail-heading"><h2>Szczegółowe rozliczenie</h2><button type="button" class="primary" onclick="recalculateAll();return false;">Podlicz wszystko</button></div><div class="summary"><div class="label">Łączny koszt brutto</div><div class="total" id="rTotal">—</div><div class="sub" id="rNetGross">—</div></div>
+<div class="panel"><div class="print-case-title" id="rPrintTitle">Odrzucenie spadku</div><div class="detail-heading"><h2>Szczegółowe rozliczenie</h2><button type="button" class="primary" onclick="recalculateAll();return false;">Podlicz wszystko</button></div><div class="summary"><div class="label">Łączny koszt brutto</div><div class="total" id="rTotal" aria-live="polite">—</div><div id="rGroupInfo"></div><div class="sub" id="rNetGross">—</div></div>
 <div id="rBreakdown"></div><div class="note">Wypisy liczone według progów § 12 rozporządzenia o maksymalnych stawkach taksy notarialnej. Wartości można zmieniać.</div></div></section>
 <section id="locals" class="layout hidden">
 <div class="panel"><h2>Parametry czynności – lokal mieszkalny</h2>
@@ -681,7 +702,7 @@ body:has(#settingsDialog[open]){overflow:hidden}
  </div>
 </dialog>
 <div id="prefToast" role="status" hidden></div>
-<div class="footer">Narzędzie wewnętrzne · wersja 69. Prototyp do testowania. Przed wykorzystaniem w kancelarii należy zweryfikować konkretne czynności, stawki i zasady rozliczania.</div>
+<div class="footer">Narzędzie wewnętrzne · wersja 70. Prototyp do testowania. Przed wykorzystaniem w kancelarii należy zweryfikować konkretne czynności, stawki i zasady rozliczania.</div>
 <script>
 /* Nawigacja kategorii działa niezależnie od inicjalizacji kalkulatorów. */
 (function(){
@@ -1063,6 +1084,15 @@ $('resetEstate').onclick=()=>resetEstate();
 $('printEstate').onclick=()=>window.print();
 function recalcReject(){
  const variant=$('rVariant').value;
+ const adult=variant==='adult';
+ const peopleField=$('rPeople');
+ const quantity=adult?peopleField.valueAsNumber:1;
+ const invalid=adult && (!peopleField.validity.valid || !Number.isSafeInteger(quantity));
+ $('rPeopleBox').classList.toggle('hidden',!adult);
+ peopleField.disabled=!adult;
+ peopleField.setAttribute('aria-invalid',String(invalid));
+ $('rLess').disabled=invalid||quantity<=1;
+ $('rGroupInfo').textContent='';
  const combined=variant==='both';
  const second=combined && $('rTwoProtocols').checked;
  const vat=val('rVat')/100;
@@ -1112,19 +1142,43 @@ function recalcReject(){
  const firstTitle=second?'Protokół 1 – w imieniu własnym':$('rVariant').selectedOptions[0].textContent;
  addProtocol(firstTitle,'',second);
  if(second)addProtocol('Protokół 2 – w imieniu małoletniego','2',false);
- const tax=net*vat;
- const gross=net+tax;
+ if(invalid){
+  $('rTotal').textContent='Do uzupełnienia';
+  $('rNetGross').textContent='Wpisz liczbę całkowitą większą od zera.';
+  $('rBreakdown').replaceChildren();
+  return;
+ }
+ const group=quantity>1;
+ // Każda osoba ma osobny protokół, więc mnożymy kwoty zaokrąglone na osobę.
+ const unitNet=Math.round(net*100);
+ const unitTax=Math.round(unitNet*Math.round(val('rVat')*100)/10000);
+ const unitGross=(unitNet+unitTax)/100;
+ const tax=group?unitTax*quantity/100:net*vat;
+ const gross=group?(unitNet+unitTax)*quantity/100:net+tax;
+ if(group){
+  net=unitNet*quantity/100;
+  $('rGroupInfo').textContent='Liczba osób: '+quantity+' · '+money(unitGross)+' brutto za osobę';
+ }
  $('rTotal').textContent=money(gross);
  $('rNetGross').textContent=`${money(net)} netto + ${money(tax)} VAT`;
- $('rBreakdown').innerHTML='<div class="sectionlabel">Koszty brutto</div>'+rows.join('')+
-  '<div class="sectionlabel">Podsumowanie</div>'+
-  line('Razem netto','',net)+line(`VAT ${val('rVat')}%`,'',tax)+line('Razem brutto','',gross);
+ $('rBreakdown').innerHTML='<div class="sectionlabel">'+(group?'Koszty brutto na osobę':'Koszty brutto')+'</div>'+rows.join('')+
+  '<div class="sectionlabel">'+(group?'Podsumowanie dla wszystkich osób':'Podsumowanie')+'</div>'+
+  line('Razem netto','',net)+line(`VAT ${val('rVat')}%`,'',tax)+
+  line('Razem brutto',group?quantity+' × '+money(unitGross):'',gross);
 }
 
+for(const [id,delta] of [['rLess',-1],['rMore',1]]){
+ $(id).onclick=()=>{
+  const input=$('rPeople');
+  input.value=input.validity.valid && Number.isSafeInteger(input.valueAsNumber)?Math.max(1,input.valueAsNumber+delta):1;
+  input.dispatchEvent(new Event('input',{bubbles:true}));
+ };
+}
 $('reject').addEventListener('input',event=>{
  if(event.target.matches('input[type="number"],#rCaseName'))recalcReject();
 });
 $('rVariant').onchange=()=>{
+ $('rPeople').value='1';
  $('rTwoProtocols').checked=$('rVariant').value==='both' && prefs.get('reject','second');
  $('rParent').value=$('rParent').defaultValue;
  $('rPages').value=prefs.get('reject',$('rVariant').value==='minor'?'minorPages':'rPages');
