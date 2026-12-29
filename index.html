@@ -248,6 +248,34 @@ main{position:relative;margin-top:-30px}
 
 #land .land-description{margin:0 0 12px;color:#425875;font-size:13px;font-weight:650;line-height:1.55;overflow-wrap:anywhere}
 #land .land-reminder{padding:10px 12px;background:#edf3fa;border-left:3px solid #42648b;margin:0 0 14px;color:#345073}
+#land .joint-option{grid-column:1/-1;margin-left:25px;padding:8px 10px;background:#eef3fa;border-left:2px solid #9aafca;border-radius:0 6px 6px 0}
+#land .joint-option .switchline{row-gap:0;color:#233c5f;cursor:pointer}
+#land .joint-option .switchline small{margin-top:2px}
+#land .joint-option input{align-self:start}
+#land .book-detach-hint{display:block;color:#546781;margin:-4px 0 8px 26px;font-size:12px}
+#land .case-documents{container-type:inline-size}
+#land .doc-chosen{background:#f1f6fc;border:1px solid #bdcfe5;border-radius:12px;padding:12px;margin:12px 0 20px}
+#land .doc-chosen h4,#land .doc-other{display:flex;align-items:center;gap:8px;font-size:14px;margin:0}
+#land .doc-count{display:inline-grid;place-items:center;background:#243a5a;color:#fff;border-radius:20px;min-width:24px;padding:3px 7px;font-size:12px}
+#land .doc-other{padding-bottom:10px;border-bottom:1px solid #cdd9e7}
+#land .doc-chosen .document-row{border:0;border-top:1px solid #d5e0ed;margin-top:10px;padding:10px 0 0}
+#land .doc-chosen .document-row>span{font-weight:600;color:#1b3657}
+#land .doc-chosen small{display:none}
+#land .doc-empty{margin:8px 0 0;font-size:13px;color:#516982}
+#land .document-row{grid-template-columns:minmax(0,1fr) auto;gap:10px}
+#land .doc-status{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#land .doc-status label{display:flex;align-items:center;gap:6px;border:1px solid #d8e1eb;background:#fff;border-radius:7px;color:#425875;font-size:12px;line-height:1.35;padding:7px;cursor:pointer}
+#land .doc-status input{margin:0;width:15px;height:15px;flex:0 0 auto}
+#land .doc-status label:hover{border-color:#819dbb}
+#land [data-status="pending"] .doc-pending{background:#fff5df;color:#804500;border-color:#e4c384}
+#land [data-status="received"] .doc-received{background:#e5f6ef;color:#135b45;border-color:#a1d3c0}
+#land .doc-pending input{accent-color:#925807}
+#land .doc-received input{accent-color:#176749}
+#land .doc-farm{background:#f6f9fc;border:1px solid #dbe5f0;padding:0 12px;border-radius:9px;margin:14px 0}
+#land .doc-farm summary{font-weight:650;font-size:13px;padding:12px 0;cursor:pointer;color:#24466d}
+#land .doc-farm summary::marker{color:#42648b}
+@container (max-width:510px){#land .document-row{grid-template-columns:minmax(0,1fr);gap:7px}#land .doc-status label{min-height:36px}}
+@media(max-width:540px){#land .joint-option{margin-left:8px}#land .doc-status label{font-size:11.5px;padding:6px}#land .doc-status input{width:16px;min-height:16px}#land .doc-chosen{padding:10px}}
 #land .land-warning{color:#804200;background:#fff4db;border-left:3px solid #c17419;padding:10px;font-size:13px;font-weight:650}
 #land .gift-party-row .share-percent{grid-column:2/-1;margin:0;overflow-wrap:anywhere}
 #land .share-percent{display:block;color:#345073;font-size:12px;margin:4px 0}
@@ -526,7 +554,7 @@ main{position:relative;margin-top:-30px}
 </div>
 <div class="panel"><div class="print-case-title" id="lPrintTitle"></div><div class="detail-heading"><h2>Szczegółowe rozliczenie</h2><button type="button" class="primary">Podlicz wszystko</button></div><div class="summary"><div class="label">Łączny koszt brutto</div><div class="total" id="lTotal">—</div></div><div id="lBreakdown"></div><div class="actions local-summary-actions"><button type="button" class="primary" id="lReset">Przywróć ustawienia domyślne</button><button type="button" id="lPrint">Drukuj rozliczenie</button></div><div class="note">Taksa maksymalna obliczana jest według § 3 rozporządzenia w sprawie maksymalnych stawek taksy notarialnej w brzmieniu obowiązującym od 5 listopada 2026 r. Sprzedaż lokalu mieszkalnego: połowa stawki na podstawie § 6 pkt 19. Darowizna: zgodnie z przyjętą w kancelarii zasadą pełnej stawki. Opłaty sądowe są poza podstawą VAT.</div></div>
 </section>
-</main><div class="footer">Narzędzie wewnętrzne · wersja 63. Prototyp do testowania. Przed wykorzystaniem w kancelarii należy zweryfikować konkretne czynności, stawki i zasady rozliczania.</div>
+</main><div class="footer">Narzędzie wewnętrzne · wersja 64. Prototyp do testowania. Przed wykorzystaniem w kancelarii należy zweryfikować konkretne czynności, stawki i zasady rozliczania.</div>
 <script>
 /* Nawigacja kategorii działa niezależnie od inicjalizacji kalkulatorów. */
 (function(){
@@ -1078,7 +1106,12 @@ function createLandSection() {
  lien.querySelector('.court-amount').id = 'landLienFee';
  lien.querySelector('label[for]').htmlFor = 'landLienFee';
  otherRight.before(lien);
- lien.insertAdjacentHTML('afterend','<label class="switchline"><input type="checkbox" id="landJoint"> Hipoteka łączna – jedna opłata dla wszystkich KW (art. 45 ust. 3)</label>');
+ lien.insertAdjacentHTML('beforeend', `
+  <div class="joint-option" hidden>
+   <label class="switchline"><input type="checkbox" id="landJoint" autocomplete="off"> Hipoteka łączna
+    <small>Jedna opłata za wpis do kilku ksiąg · art. 45 ust. 3</small>
+   </label>
+  </div>`);
  field('c44').nextSibling.textContent=' Połączenie nieruchomości, sprostowanie działu I-O, ostrzeżenie lub inny wpis';
  field('lCourtManual').closest('.field').insertAdjacentHTML('afterend','<p class="land-warning" role="status" hidden></p>');
  root.querySelector('[for="lKwFee"]').textContent = 'Netto za jeden wniosek (zł)';
@@ -1165,10 +1198,12 @@ function setupLand(root, field, recalculate, parseShare) {
  for (const id of ['landLien','lCopy_bank']) {
   field(id).addEventListener('change',()=>autoChecks.delete(id));
  }
+ field('landLien').addEventListener('change',()=>{field('landJoint').checked=false;});
  field('lMortgage').addEventListener('change',()=>{
   for (const id of ['landLien','lCopy_bank']) {
    const box=field(id);
    if (field('lMortgage').checked && !box.checked) {
+    if (id==='landLien') field('landJoint').checked=false;
     autoChecks.add(id);
     box.checked=true;
    } else if (!field('lMortgage').checked && autoChecks.delete(id)) box.checked=false;
@@ -1227,7 +1262,11 @@ function setupLand(root, field, recalculate, parseShare) {
    </div>
    <div class="book-extra">
     <small class="hint">Ułamek lub procent, np. 1/1 = 100%, 3/4 = 75%, 1 = 1%.</small>
-    <label class="switchline"><input class="book-open" type="checkbox"> Założenie nowej KW, także po odłączeniu – 100 zł</label>
+    <label class="switchline"><input class="book-open" type="checkbox"> Założenie nowej KW – 100 zł</label>
+   </div>
+   <div class="book-detachment">
+    <label class="switchline"><input class="book-detach" type="checkbox"> Odłączenie działki lub działek z KW</label>
+    <small class="book-detach-hint">Dodaje wypis i wyrys do dokumentów. Założenie nowej KW zaznacz osobno.</small>
    </div>
    <div class="book-fee"></div>`;
   card.querySelector('button').onclick = () => {
@@ -1259,7 +1298,8 @@ function setupLand(root, field, recalculate, parseShare) {
   const hide = conditional();
   const lien = field('landLien');
   const joint = field('landJoint');
-  joint.closest('label').hidden = !lien.checked;
+  if (!lien.checked) joint.checked=false;
+  joint.closest('.joint-option').hidden = !lien.checked;
   lien.closest('.court-option').querySelector('.court-qty-controls').hidden = joint.checked && lien.checked;
   const warning=root.querySelector('.land-warning');
   warning.hidden = hide || !manual;
@@ -1282,6 +1322,7 @@ function setupLand(root, field, recalculate, parseShare) {
    card.querySelector('.share-percent').textContent=fraction ? percentage(fraction*100) : 'Sprawdź udział';
    card.querySelector('.land-book-fields').hidden = manual || hide;
    card.querySelector('.book-extra').hidden = manual || hide;
+   card.querySelector('.book-detachment').hidden = hide;
    card.querySelector('.book-extra small').hidden = type!=='standard';
    const preview = card.querySelector('.book-fee');
    const key = number;
@@ -1333,7 +1374,8 @@ function setupLand(root, field, recalculate, parseShare) {
   return {entries, error:error || validateFees(manual), warning:warning.hidden?'':warning.textContent};
  }
  reset();
- return {calculate, reset, built, conditional, staged};
+ const detached = () => !conditional() && !!books.querySelector('.book-detach:checked');
+ return {calculate, reset, built, conditional, staged, detached};
 }
 
 function percentage(n) {
@@ -1357,17 +1399,26 @@ function setupPropertyDocuments(root, coop, field, land) {
  const sections = [];
  const rows = [];
  const statusNames = {pending:'Do otrzymania', received:'Otrzymano', skipped:'Nie dotyczy'};
- function group(name) {
-  const section = document.createElement('div');
-  const title = document.createElement('h4');
+ const chosen = document.createElement('div');
+ if (land) {
+  checklist.querySelector('.hint').textContent='Zaznacz jeden status, aby dodać dokument do rozliczenia i wydruku. Odznacz go, aby usunąć dokument z listy.';
+  chosen.className='doc-chosen';
+  chosen.innerHTML='<h4>Wybrane dokumenty <span class="doc-count" aria-live="polite"></span></h4><p class="doc-empty">Nie wybrano jeszcze dokumentów.</p>';
+  checklist.append(chosen);
+  checklist.insertAdjacentHTML('beforeend','<h4 class="doc-other">Pozostałe dokumenty</h4>');
+ }
+ function group(name, collapsible=false) {
+  const section = document.createElement(collapsible?'details':'div');
+  if (collapsible) section.className='doc-farm';
+  const title = document.createElement(collapsible?'summary':'h4');
   title.textContent = name;
   section.append(title);
   checklist.append(section);
   sections.push(section);
   return section;
  }
- function add(section, title, applies = () => true, hint = '') {
-  const row = document.createElement('label');
+ function add(section, title, applies = () => true, hint = '', automaticWhen = () => false) {
+  const row = document.createElement(land?'div':'label');
   row.className = 'document-row';
   const label = document.createElement('span');
   label.textContent = title;
@@ -1376,12 +1427,64 @@ function setupPropertyDocuments(root, coop, field, land) {
    note.textContent = hint;
    label.append(note);
   }
-  const select = document.createElement('select');
-  select.add(new Option('Wybierz status', ''));
-  for (const [value, name] of Object.entries(statusNames)) select.add(new Option(name, value));
-  row.append(label, select);
+  row.append(label);
   section.append(row);
-  rows.push({row, title, select, applies});
+  const item = {row, title, applies, automaticWhen, status:'', trigger:false, automatic:false};
+  rows.push(item);
+  if (!land) {
+   const select = document.createElement('select');
+   select.add(new Option('Wybierz status', ''));
+   for (const [value, name] of Object.entries(statusNames)) select.add(new Option(name, value));
+   row.append(select);
+   item.select=select;
+   return;
+  }
+  // Zachowaj pierwotne miejsce dokumentu także po przeniesieniu do wybranych.
+  item.anchor=document.createComment('dokument');
+  row.before(item.anchor);
+  const controls=document.createElement('div');
+  controls.className='doc-status';
+  controls.setAttribute('role','group');
+  controls.setAttribute('aria-label',title);
+  for (const status of ['pending','received']) {
+   const option=document.createElement('label');
+   option.className='doc-'+status;
+   const box=document.createElement('input');
+   box.type='checkbox';
+   box.autocomplete='off';
+   box.value=status;
+   box.setAttribute('aria-label',statusNames[status]+' – '+title);
+   box.addEventListener('change',()=>{
+    item.status=box.checked ? status : '';
+    item.automatic=false;
+    for (const other of item.boxes) other.checked=other.value===item.status;
+   });
+   option.append(box,statusNames[status]);
+   controls.append(option);
+  }
+  row.append(controls);
+  item.boxes=controls.querySelectorAll('input');
+ }
+ function updateLandDocument(item) {
+  const {row, anchor}=item;
+  const trigger=!row.hidden && item.automaticWhen();
+  if (trigger!==item.trigger) {
+   if (item.automatic) item.status='';
+   item.automatic=!!trigger && !item.status;
+   if (item.automatic) item.status='pending';
+   item.trigger=trigger;
+  }
+  for (const box of item.boxes) box.checked=box.value===item.status;
+  const selected=!!item.status && !row.hidden;
+  if (selected !== (row.parentNode===chosen)) {
+   const focused=row.querySelector('input:focus-visible');
+   if (selected) chosen.querySelector('.doc-empty').after(row);
+   else anchor.after(row);
+   if (focused && !row.hidden) {
+    const collapsed=row.closest('details:not([open])');
+    (collapsed ? collapsed.querySelector('summary') : focused).focus();
+   }
+  }
  }
 
  const property = group(land ? 'Nieruchomość i podstawa nabycia' : coop ? 'Prawo do lokalu' : 'Lokal i podstawa nabycia');
@@ -1422,23 +1525,25 @@ function setupPropertyDocuments(root, coop, field, land) {
  } else {
   add(property, 'Zaświadczenie z urzędu miasta lub gminy dotyczące rewitalizacji', sale);
  }
- add(property, 'Świadectwo charakterystyki energetycznej', () => sale() && (!land || land.built()), 'Jeśli w sprawie zachodzi wyjątek, wybierz „Nie dotyczy”.');
+ add(property, 'Świadectwo charakterystyki energetycznej', () => sale() && (!land || land.built()),
+  land ? '' : 'Jeśli w sprawie zachodzi wyjątek, wybierz „Nie dotyczy”.',
+  () => ['sale','conditional'].includes(field('lKind').value) && field('lKind').value);
  add(property, 'Zaświadczenie lub zgoda naczelnika urzędu skarbowego (art. 19 ustawy o podatku od spadków i darowizn)',
   undefined, 'Sprawdź podstawę i datę nabycia, zwłaszcza przy dziedziczeniu.');
 
  if (land) {
   const survey = group('Grunt, ewidencja i plan miejscowy');
   add(survey, 'Zaświadczenie o przeznaczeniu w planie miejscowym, wypis z planu lub zaświadczenie o braku planu z informacją o warunkach zabudowy', undefined, 'Urząd miasta lub gminy');
-  add(survey, 'Wypis z rejestru gruntów', undefined, 'Starostwo powiatowe');
+  add(survey, 'Wypis z rejestru gruntów', undefined, 'Starostwo powiatowe', land.detached);
   add(survey, 'Wypis z kartoteki budynków', land.built, 'Starostwo powiatowe');
-  add(survey, 'Wyrys z mapy ewidencyjnej', undefined, 'Przy odłączeniu działki lub podziale geodezyjnym nieujawnionym w KW.');
+  add(survey, 'Wyrys z mapy ewidencyjnej', undefined, 'Przy odłączeniu działki lub podziale geodezyjnym nieujawnionym w KW.', land.detached);
   add(survey, 'Kopia mapy ewidencyjnej');
   add(survey, 'Zaświadczenie wydane w trybie ustawy o lasach', undefined, 'Starostwo powiatowe');
   add(survey, 'Prawomocna decyzja zatwierdzająca projekt podziału nieruchomości', undefined, 'Urząd miasta lub gminy');
   add(survey, 'Mapa do celów projektowych', undefined, 'Podział do korzystania lub ustanowienie służebności gruntowych.');
   add(survey, 'Mapa zasadnicza', land.built, 'Gdy brak kartoteki budynków.');
   add(survey, 'Zrzeczenie się służebności z podpisem notarialnie poświadczonym albo akt zgonu');
-  const farm = group('Grunty rolne i rolnik indywidualny');
+  const farm = group('Grunty rolne i rolnik indywidualny', true);
   add(farm, 'Decyzja KOWR ze zgodą na nabycie nieruchomości');
   add(farm, 'Decyzja KOWR ze zgodą na zbycie przed upływem 5 lat', undefined,
    'Sprawdź datę nabycia, zastosowanie art. 2b UKUR i wyjątki.');
@@ -1470,10 +1575,18 @@ function setupPropertyDocuments(root, coop, field, land) {
   updateBookNumber(enabled);
   summary.replaceChildren();
   const lists = {pending:[], received:[]};
-  for (const {row, title, select, applies} of rows) {
+  for (const item of rows) {
+   const {row,title,applies}=item;
    row.hidden = !enabled || !applies();
-   row.dataset.status = select.value;
-   if (!row.hidden && lists[select.value]) lists[select.value].push(title);
+   if (land) updateLandDocument(item);
+   else item.status=item.select.value;
+   row.dataset.status = item.status;
+   if (!row.hidden && lists[item.status]) lists[item.status].push(title);
+  }
+  if (land) {
+   const count=lists.pending.length+lists.received.length;
+   chosen.querySelector('.doc-count').textContent=String(count);
+   chosen.querySelector('.doc-empty').hidden=!!count;
   }
   for (const section of sections) section.hidden = !section.querySelector('.document-row:not([hidden])');
   summary.hidden = !lists.pending.length && !lists.received.length;
@@ -1496,8 +1609,13 @@ function setupPropertyDocuments(root, coop, field, land) {
  }
  function reset() {
   resetBookNumber();
-  for (const {select} of rows) select.value = '';
-  update();
+  for (const item of rows) {
+   if (item.select) item.select.value='';
+   item.status='';
+   item.automatic=false;
+   item.trigger=false;
+  }
+  for (const section of sections) if (section.tagName==='DETAILS') section.open=false;
  }
  return {update, reset};
 }
