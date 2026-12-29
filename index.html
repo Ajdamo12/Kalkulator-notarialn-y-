@@ -225,6 +225,21 @@ main{position:relative;margin-top:-30px}
 }
 @media(max-width:370px){.brand{gap:8px;padding-inline:10px}.brand h1{font-size:6.7vw}.tab,.tab.active{gap:4px}.tab svg{width:14px}}
 }
+.case-documents,.document-summary{border-top:1px solid #d5dce6;margin-top:18px;padding-top:16px}
+.case-documents h3,.document-summary h3{margin:0;font-size:16px;color:#172b47}
+.case-documents h4,.document-summary h4{font-size:13px;margin:15px 0 4px;color:#24466d}
+.document-row{display:grid;grid-template-columns:minmax(0,1fr) 154px;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #e8edf5;font-size:13px;line-height:1.45}
+.document-row small{display:block;color:#546781;margin-top:3px;font-size:12px}
+.document-row select{padding:9px 6px;font-size:13px}
+.document-row[data-status="pending"] select{color:#804500;background:#fff7e6;border-color:#e3c48e}
+.document-row[data-status="received"] select{color:#115943;background:#ecf8f2;border-color:#a6d7bf}
+.document-row[data-status="skipped"]{color:#627287}
+.document-row[hidden],.case-documents[hidden],.document-summary[hidden]{display:none!important}
+.document-summary ul{padding-left:19px;margin:5px 0;font-size:13px;line-height:1.45}
+.document-summary li{margin-bottom:5px;break-inside:avoid}
+.document-summary h3,.document-summary h4{break-after:avoid}
+@media(max-width:540px){.document-row{grid-template-columns:1fr;gap:6px}}
+@media print{.document-summary ul{font-size:10pt}.document-summary h4{margin-top:8px}}
 </style></head>
 <body><header>
 <svg aria-hidden="true" class="engraving" viewBox="0 0 1440 182" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width=".52"><path d="M-30 50 C200 178 295 194 598 132 S1050 40 1480 160 M-30 53.1 C200 179.35 295 192.75 598 134.7 S1050 36.4 1480 156 M-30 56.2 C200 180.7 295 191.5 598 137.4 S1050 32.8 1480 152 M-30 59.3 C200 182.05 295 190.25 598 140.1 S1050 29.2 1480 148 M-30 62.4 C200 183.4 295 189 598 142.8 S1050 25.6 1480 144 M-30 65.5 C200 184.75 295 187.75 598 145.5 S1050 22 1480 140 M-30 68.6 C200 186.1 295 186.5 598 148.2 S1050 18.4 1480 136 M-30 71.7 C200 187.45 295 185.25 598 150.9 S1050 14.8 1480 132 M-30 74.8 C200 188.8 295 184 598 153.6 S1050 11.2 1480 128 M-30 77.9 C200 190.15 295 182.75 598 156.3 S1050 7.600000000000001 1480 124 M-30 81 C200 191.5 295 181.5 598 159 S1050 4 1480 120 M-30 84.1 C200 192.85 295 180.25 598 161.7 S1050 0.3999999999999986 1480 116 M-30 87.2 C200 194.2 295 179 598 164.4 S1050 -3.200000000000003 1480 112 M-30 90.30000000000001 C200 195.55 295 177.75 598 167.1 S1050 -6.800000000000004 1480 108 M-30 93.4 C200 196.9 295 176.5 598 169.8 S1050 -10.399999999999999 1480 104 M-30 96.5 C200 198.25 295 175.25 598 172.5 S1050 -14 1480 100 M-30 99.6 C200 199.6 295 174 598 175.2 S1050 -17.6 1480 96 M-30 102.7 C200 200.95 295 172.75 598 177.9 S1050 -21.200000000000003 1480 92 M-30 105.80000000000001 C200 202.3 295 171.5 598 180.6 S1050 -24.799999999999997 1480 88 M-30 108.9 C200 203.65 295 170.25 598 183.3 S1050 -28.400000000000006 1480 84 M-30 112 C200 205 295 169 598 186 S1050 -32 1480 80 M-30 115.10000000000001 C200 206.35 295 167.75 598 188.7 S1050 -35.60000000000001 1480 76 M-30 118.2 C200 207.7 295 166.5 598 191.4 S1050 -39.2 1480 72 M-30 121.3 C200 209.05 295 165.25 598 194.1 S1050 -42.8 1480 68 M-30 124.4 C200 210.4 295 164 598 196.8 S1050 -46.400000000000006 1480 64 M-30 127.5 C200 211.75 295 162.75 598 199.5 S1050 -50 1480 60 M-30 130.60000000000002 C200 213.1 295 161.5 598 202.2 S1050 -53.60000000000001 1480 56 M-30 133.7 C200 214.45 295 160.25 598 204.9 S1050 -57.2 1480 52"/></svg>
@@ -464,7 +479,7 @@ main{position:relative;margin-top:-30px}
 </div>
 <div class="panel"><div class="print-case-title" id="lPrintTitle"></div><div class="detail-heading"><h2>Szczegółowe rozliczenie</h2><button type="button" class="primary">Podlicz wszystko</button></div><div class="summary"><div class="label">Łączny koszt brutto</div><div class="total" id="lTotal">—</div></div><div id="lBreakdown"></div><div class="actions local-summary-actions"><button type="button" class="primary" id="lReset">Przywróć ustawienia domyślne</button><button type="button" id="lPrint">Drukuj rozliczenie</button></div><div class="note">Taksa maksymalna obliczana jest według § 3 rozporządzenia w sprawie maksymalnych stawek taksy notarialnej w brzmieniu obowiązującym od 5 listopada 2026 r. Sprzedaż lokalu mieszkalnego: połowa stawki na podstawie § 6 pkt 19. Darowizna: zgodnie z przyjętą w kancelarii zasadą pełnej stawki. Opłaty sądowe są poza podstawą VAT.</div></div>
 </section>
-</main><div class="footer">Narzędzie wewnętrzne · wersja 59. Prototyp do testowania. Przed wykorzystaniem w kancelarii należy zweryfikować konkretne czynności, stawki i zasady rozliczania.</div>
+</main><div class="footer">Narzędzie wewnętrzne · wersja 60. Prototyp do testowania. Przed wykorzystaniem w kancelarii należy zweryfikować konkretne czynności, stawki i zasady rozliczania.</div>
 <script>
 /* Nawigacja kategorii działa niezależnie od inicjalizacji kalkulatorów. */
 (function(){
@@ -971,10 +986,120 @@ function createCooperativeSection(){
  document.getElementById('locals').after(root);
  return root;
 }
+function setupPropertyDocuments(root, coop, field) {
+ const checklist = document.createElement('section');
+ checklist.className = 'case-documents';
+ checklist.innerHTML = '<h3>Dokumenty do sprawy</h3><p class="hint">Na wydruku pojawią się dokumenty ze statusem „Do otrzymania” lub „Otrzymano”.</p>';
+ const form = root.querySelector('.panel:first-child');
+ form.insertBefore(checklist, form.querySelector(':scope > .note'));
+ const summary = document.createElement('section');
+ summary.className = 'document-summary';
+ field('lBreakdown').after(summary);
+
+ const sections = [];
+ const rows = [];
+ const statusNames = {pending:'Do otrzymania', received:'Otrzymano', skipped:'Nie dotyczy'};
+ function group(name) {
+  const section = document.createElement('div');
+  const title = document.createElement('h4');
+  title.textContent = name;
+  section.append(title);
+  checklist.append(section);
+  sections.push(section);
+  return section;
+ }
+ function add(section, title, applies = () => true, hint = '') {
+  const row = document.createElement('label');
+  row.className = 'document-row';
+  const label = document.createElement('span');
+  label.textContent = title;
+  if (hint) {
+   const note = document.createElement('small');
+   note.textContent = hint;
+   label.append(note);
+  }
+  const select = document.createElement('select');
+  select.add(new Option('Wybierz status', ''));
+  for (const [value, name] of Object.entries(statusNames)) select.add(new Option(name, value));
+  row.append(label, select);
+  section.append(row);
+  rows.push({row, title, select, applies});
+ }
+
+ const property = group(coop ? 'Prawo do lokalu' : 'Lokal i podstawa nabycia');
+ const sale = () => field('lKind').value === 'sale';
+ const existingBook = () => !coop || field('swBook').value === 'existing';
+ add(property, 'Numer księgi wieczystej lub ksiąg wieczystych', existingBook);
+ add(property, 'Dokument potwierdzający podstawę i datę nabycia przez zbywcę', undefined,
+  'Np. akt notarialny, decyzja administracyjna lub postanowienie sądu.');
+ if (coop) {
+  add(property, 'Zaświadczenie spółdzielni mieszkaniowej potwierdzające uprawnienia do lokalu');
+  add(property, 'Informacja ze spółdzielni o braku sprzeciwu wobec założenia księgi wieczystej',
+   () => field('swBook').value === 'new', 'Może być częścią zaświadczenia spółdzielni.');
+ } else {
+  add(property, 'Zaświadczenie z urzędu miasta lub gminy dotyczące rewitalizacji', sale);
+ }
+ add(property, 'Świadectwo charakterystyki energetycznej', sale, 'Jeśli w sprawie zachodzi wyjątek, wybierz „Nie dotyczy”.');
+ add(property, 'Zaświadczenie lub zgoda naczelnika urzędu skarbowego (art. 19 ustawy o podatku od spadków i darowizn)',
+  undefined, 'Sprawdź podstawę i datę nabycia, zwłaszcza przy dziedziczeniu.');
+
+ const parties = group('Dokumenty stron');
+ add(parties, 'Umowa majątkowa małżeńska (rozdzielność majątkowa lub rozszerzenie wspólności majątkowej)');
+ add(parties, 'Prawomocny wyrok rozwodowy albo odpis skrócony aktu małżeństwa z adnotacją o rozwodzie');
+ add(parties, 'Pełnomocnictwo notarialne lub konsularne', undefined,
+  'Przy dokumencie zagranicznym sprawdź potrzebę tłumaczenia przysięgłego, apostille lub legalizacji.');
+
+ const bank = group('Finansowanie i hipoteka');
+ const mortgage = () => (!coop || field('swBook').value !== 'none') && field('lMortgage').checked;
+ add(bank, 'Umowa kredytu', mortgage);
+ add(bank, 'Umowa pożyczki', mortgage);
+ add(bank, 'Umowa dofinansowania', mortgage);
+ add(bank, 'Oświadczenie lub zaświadczenie banku do ustanowienia hipoteki', mortgage,
+  'Sprawdź, czy obejmuje roszczenie o przeniesienie hipoteki na opróżnione miejsce hipoteczne.');
+ add(bank, 'Promesa banku z aktualnym zadłużeniem i numerem rachunku technicznego do spłaty kredytu', existingBook);
+ add(bank, 'Zgoda wierzyciela na wykreślenie hipoteki', existingBook);
+
+ function update() {
+  const enabled = field('lKind').value !== 'establish';
+  checklist.hidden = !enabled;
+  summary.replaceChildren();
+  const lists = {pending:[], received:[]};
+  for (const {row, title, select, applies} of rows) {
+   row.hidden = !enabled || !applies();
+   row.dataset.status = select.value;
+   if (!row.hidden && lists[select.value]) lists[select.value].push(title);
+  }
+  for (const section of sections) section.hidden = !section.querySelector('.document-row:not([hidden])');
+  summary.hidden = !lists.pending.length && !lists.received.length;
+  if (summary.hidden) return;
+  const heading = document.createElement('h3');
+  heading.textContent = 'Dokumenty do sprawy';
+  summary.append(heading);
+  for (const [status, titles] of Object.entries(lists)) {
+   if (!titles.length) continue;
+   const title = document.createElement('h4');
+   title.textContent = statusNames[status];
+   const list = document.createElement('ul');
+   for (const name of titles) {
+    const item = document.createElement('li');
+    item.textContent = name;
+    list.append(item);
+   }
+   summary.append(title, list);
+  }
+ }
+ function reset() {
+  for (const {select} of rows) select.value = '';
+  update();
+ }
+ return {update, reset};
+}
+
 function bindPropertyCalculator(root,coop){
  const prefix=coop?'sw-':'';
  const $=key=>document.getElementById(prefix+key);
  const fieldKey=el=>el.id.slice(prefix.length);
+ const documents = setupPropertyDocuments(root, coop, $);
  const isBook=()=>!coop||$('swBook').value!=='none';
  const signedMoney=raw=>Number(String(raw).replace(/\s|\./g,'').replace(',','.'));
  const val=id=>{
@@ -1191,6 +1316,7 @@ function syncGiftTaxVisibility(){
  section.style.setProperty('display',showTaxDetails?'block':'none','important');
 }
 function recalcLocals(){
+ documents.update();
  const caseName=$('lCaseName').value.trim();
  const caseTitle=coop?'SWPL':'Lokal mieszkalny';
  $('lPrintTitle').textContent=caseName?caseTitle+' – '+caseName:caseTitle;
@@ -1380,6 +1506,7 @@ $('lCourtOptions').addEventListener('click',e=>{
 
 
  function resetLocalCalculator(){
+  documents.reset();
   localPccManual=false;
   root.querySelectorAll('input[id]').forEach(el=>{
    if(el.type==='checkbox')el.checked=el.defaultChecked;
