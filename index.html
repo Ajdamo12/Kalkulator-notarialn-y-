@@ -248,6 +248,10 @@ main{position:relative;margin-top:-30px}
 
 #land .land-description{margin:0 0 12px;color:#425875;font-size:13px;font-weight:650;line-height:1.55;overflow-wrap:anywhere}
 #land .land-reminder{padding:10px 12px;background:#edf3fa;border-left:3px solid #42648b;margin:0 0 14px;color:#345073}
+#land .land-warning{color:#804200;background:#fff4db;border-left:3px solid #c17419;padding:10px;font-size:13px;font-weight:650}
+#land .gift-party-row .share-percent{grid-column:2/-1;margin:0;overflow-wrap:anywhere}
+#land .share-percent{display:block;color:#345073;font-size:12px;margin:4px 0}
+#land .land-book .switchline input{width:auto;margin:0 6px 0 0}
 #land .land-books{margin:14px 0}
 #land .land-books-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;color:#243a5a}
 #land .land-book{padding:12px;border:1px solid #d5e0ed;background:white;border-radius:10px;margin:9px 0}
@@ -522,7 +526,7 @@ main{position:relative;margin-top:-30px}
 </div>
 <div class="panel"><div class="print-case-title" id="lPrintTitle"></div><div class="detail-heading"><h2>Szczegółowe rozliczenie</h2><button type="button" class="primary">Podlicz wszystko</button></div><div class="summary"><div class="label">Łączny koszt brutto</div><div class="total" id="lTotal">—</div></div><div id="lBreakdown"></div><div class="actions local-summary-actions"><button type="button" class="primary" id="lReset">Przywróć ustawienia domyślne</button><button type="button" id="lPrint">Drukuj rozliczenie</button></div><div class="note">Taksa maksymalna obliczana jest według § 3 rozporządzenia w sprawie maksymalnych stawek taksy notarialnej w brzmieniu obowiązującym od 5 listopada 2026 r. Sprzedaż lokalu mieszkalnego: połowa stawki na podstawie § 6 pkt 19. Darowizna: zgodnie z przyjętą w kancelarii zasadą pełnej stawki. Opłaty sądowe są poza podstawą VAT.</div></div>
 </section>
-</main><div class="footer">Narzędzie wewnętrzne · wersja 62. Prototyp do testowania. Przed wykorzystaniem w kancelarii należy zweryfikować konkretne czynności, stawki i zasady rozliczania.</div>
+</main><div class="footer">Narzędzie wewnętrzne · wersja 63. Prototyp do testowania. Przed wykorzystaniem w kancelarii należy zweryfikować konkretne czynności, stawki i zasady rozliczania.</div>
 <script>
 /* Nawigacja kategorii działa niezależnie od inicjalizacji kalkulatorów. */
 (function(){
@@ -1038,12 +1042,11 @@ function createLandSection() {
   <option value="sale">Sprzedaż działki zabudowanej</option>
   <option value="sale-vacant">Sprzedaż działki niezabudowanej</option>
   <option value="gift">Darowizna działki zabudowanej</option>
-  <option value="gift-vacant">Darowizna działki niezabudowanej</option>`;
+  <option value="gift-vacant">Darowizna działki niezabudowanej</option>
+  <option value="conditional">Umowa warunkowa</option>
+  <option value="transfer">Umowa przeniesienia własności po umowie warunkowej</option>`;
  field('lKind').closest('.field').insertAdjacentHTML('afterend', `
-  <div class="field" id="landRateField">
-   <label for="landRate">Podstawa stawki taksy</label>
-   <select id="landRate"></select>
-  </div>
+  <div class="field" id="landStage"><label class="switchline"><input type="checkbox" id="landBuilt" checked> Działka zabudowana</label></div>
   <div class="hint land-reminder" id="landReminder"></div>`);
  root.querySelector('[for="lValue"]').textContent = 'Łączna wartość zbywanych nieruchomości lub udziałów (zł)';
  field('lValue').inputMode = 'decimal';
@@ -1056,10 +1059,11 @@ function createLandSection() {
     <option value="25000">Pozostałe przypadki – 25 000 zł</option>
    </select>
   </div>`);
+ field('lValue').insertAdjacentHTML('afterend','<small>Przykład: 500.000,50 zł. Kropka przed jedną lub dwiema cyframi oznacza grosze.</small>');
  field('lSalePccSection').querySelector('.sectionlabel').textContent = 'PCC od sprzedaży nieruchomości';
  field('lPccSaleEnabled').nextSibling.textContent = ' Dolicz PCC 2% od wartości nieruchomości';
- field('lPccSaleDisplay').closest('.field').querySelector('small').textContent = 'Po zmianie wartości nieruchomości kalkulator wraca do automatycznego wyliczenia 2%.';
- field('lGiftTaxSection').querySelector('.hint').textContent = 'Każdy darczyńca przekazuje swoją część proporcjonalnie do udziałów obdarowanych. Udziały podaj procentowo lub jako ułamki.';
+ field('lPccSaleDisplay').closest('.field').querySelector('small').textContent = 'Zmiana wartości lub rodzaju czynności przywraca automatyczne wyliczenie 2%.';
+ field('lGiftTaxSection').querySelector('.hint').textContent = 'Każdy darczyńca przekazuje swoją część proporcjonalnie do udziałów obdarowanych. Udziały wpisuj jako ułamek lub procent. 1/1 to 100%, 1/2 to 50%, sama liczba 1 oznacza 1%.';
  field('lKwFee').closest('.two').insertAdjacentHTML('beforeend', `
   <div class="field"><label for="landRequests">Liczba wniosków KW</label>
    <input type="number" id="landRequests" value="1" min="1" step="1"></div>`);
@@ -1074,14 +1078,17 @@ function createLandSection() {
  lien.querySelector('.court-amount').id = 'landLienFee';
  lien.querySelector('label[for]').htmlFor = 'landLienFee';
  otherRight.before(lien);
+ lien.insertAdjacentHTML('afterend','<label class="switchline"><input type="checkbox" id="landJoint"> Hipoteka łączna – jedna opłata dla wszystkich KW (art. 45 ust. 3)</label>');
+ field('c44').nextSibling.textContent=' Połączenie nieruchomości, sprostowanie działu I-O, ostrzeżenie lub inny wpis';
+ field('lCourtManual').closest('.field').insertAdjacentHTML('afterend','<p class="land-warning" role="status" hidden></p>');
  root.querySelector('[for="lKwFee"]').textContent = 'Netto za jeden wniosek (zł)';
- field('lCourtManual').closest('.field').before(Object.assign(document.createElement('div'), {
+ root.querySelector('[data-kw]').before(Object.assign(document.createElement('div'), {
   className: 'land-books',
   innerHTML: `<div class="land-books-heading"><b>Księgi wieczyste</b>
     <button type="button" class="small" id="landAdd">+ Dodaj KW</button></div>
    <p class="hint">Dodaj jedną pozycję na księgę. Działki w tej samej KW ujęte w jednym wpisie dodaj razem. Numer możesz uzupełnić później.</p>
    <div id="landBooks"></div>
-   <p class="hint">Opłaty za założenie lub odłączenie KW, hipotekę i pozostałe wpisy wybierz osobno poniżej. Sprawdź liczbę wniosków i wypisów do sądu.</p>`
+   <p class="hint book-tip">Liczbę wniosków i wypisów do sądu ustaw osobno. Wpis hipoteki i inne opłaty wybierz poniżej.</p>`
  }));
  const county = field('lCopy_starostwo').closest('.copy-option');
  const municipality = county.cloneNode(true);
@@ -1103,19 +1110,106 @@ function createLandSection() {
 
 function setupLand(root, field, recalculate, parseShare) {
  const books = field('landBooks');
- const rate = field('landRate');
  const kind = field('lKind');
- const built = () => !kind.value.endsWith('-vacant');
- const sale = () => kind.value.startsWith('sale');
- function setRates() {
-  rate.replaceChildren();
-  if (built() || sale()) {
-   rate.add(new Option('Wybierz podstawę taksy', ''));
-   if (built()) rate.add(new Option('Dom jednorodzinny – ½ stawki (§ 6 pkt 18)', 'house'));
-   if (sale()) rate.add(new Option('Działka budowlana – ½ stawki (§ 6 pkt 17)', 'building'));
+ const conditional = () => kind.value === 'conditional';
+ const staged = () => conditional() || kind.value === 'transfer';
+ const built = () => staged() ? field('landBuilt').checked : !kind.value.endsWith('-vacant');
+ const gift = () => kind.value.startsWith('gift');
+ const autoChecks = new Set();
+ const manualCourt = field('lCourtManual');
+ const courtState = () => [books.childElementCount,field('lMortgage').checked,field('landLien').checked].join('/');
+ let manualState = '';
+ manualCourt.addEventListener('input',()=>{ manualState = manualCourt.value ? courtState() : ''; });
+ let priorCopies = null;
+ let lastKind = '';
+ function switchKind() {
+  const hide = conditional();
+  if (staged() && !['conditional','transfer'].includes(lastKind))
+   field('landBuilt').checked = !lastKind.endsWith('-vacant');
+  lastKind = kind.value;
+  field('landStage').hidden = !staged();
+  for (const section of root.querySelectorAll('[data-kw],[data-mortgage],.book-tip')) section.hidden = hide;
+  for (const id of ['lForeign','lKasCrewan']) field(id).closest('.field').hidden = hide;
+  for (const option of root.querySelectorAll('.copy-option'))
+   option.hidden = hide && !option.querySelector('#land-lCopy_parties,#land-lCopy_preemption');
+  const special = ['parties','preemption'];
+  if (hide && !priorCopies) {
+   priorCopies = special.map(id => {
+    const check = field('lCopy_'+id), qty = field('lQty_'+id), rate = field('lRate_'+id);
+    const previous = {check,qty,rate,selected:check.checked,count:qty.value,price:rate.value};
+    check.checked = true;
+    qty.value = id === 'parties' ? '2' : '1';
+    rate.value = '';
+    return previous;
+   });
+  } else if (!hide && priorCopies) {
+   for (const p of priorCopies) {
+    p.check.checked=p.selected;
+    p.qty.value=p.count;
+    p.rate.value=p.price;
+   }
+   priorCopies=null;
   }
-  rate.add(new Option('Zasady ogólne – pełna stawka (§ 3)', 'full'));
-  rate.add(new Option('Inna podstawa – ½ stawki', 'half'));
+  if (kind.value === 'transfer') {
+   field('lKw').checked = true;
+   field('lCopy_court').checked = true;
+  }
+  field('lPccSaleEnabled').checked = true;
+  field('lCopy_preemption').nextSibling.textContent = hide ? ' Wypis dla uprawnionego z prawa pierwokupu' :
+   ' Wypis dla uprawnionego z prawa pierwokupu lub nabycia (np. gmina, KOWR, Lasy Państwowe)';
+  root.querySelector('.panel:last-child .note').textContent = hide ?
+   '½ stawki i wypisy. Bez wniosku KW, opłat sądowych i PCC.' :
+   'Taksa od łącznej wartości. Opłaty sądowe według zaznaczonych wpisów lub ręcznej sumy.';
+ }
+ kind.addEventListener('change',switchKind);
+ for (const id of ['landLien','lCopy_bank']) {
+  field(id).addEventListener('change',()=>autoChecks.delete(id));
+ }
+ field('lMortgage').addEventListener('change',()=>{
+  for (const id of ['landLien','lCopy_bank']) {
+   const box=field(id);
+   if (field('lMortgage').checked && !box.checked) {
+    autoChecks.add(id);
+    box.checked=true;
+   } else if (!field('lMortgage').checked && autoChecks.delete(id)) box.checked=false;
+  }
+ });
+ function normalizeBook(raw) {
+  const compact=raw.toUpperCase().replace(/[\s-]/g,'');
+  if (/^.{4}\/\d{1,8}$/.test(compact)) return '';
+  const match=compact.match(/^([A-Z]{2}\d[A-Z])\/?(\d{1,8})\/?(\d)$/);
+  return match ? match[1]+'/'+match[2].padStart(8,'0')+'/'+match[3] : '';
+ }
+ books.addEventListener('focusout',e=>{
+  if (e.target.matches('.book-id')) e.target.value=normalizeBook(e.target.value)||e.target.value.trim().toUpperCase();
+ });
+ function validateFees(manual) {
+  const invalid = el => !el.value || !el.validity.valid || el.valueAsNumber < 0 || el.valueAsNumber > 999999999999;
+  if (!conditional() && manual && invalid(manualCourt)) return 'Sprawdź ręcznie wpisaną opłatę sądową.';
+  if (!conditional() && !gift() && field('lPccSaleEnabled').checked && field('lPccSaleDisplay').valueAsNumber>999999999999) return 'Sprawdź kwotę PCC.';
+  if (invalid(field('lVat')) || field('lVat').valueAsNumber>100) return 'Podaj stawkę VAT od 0 do 100%.';
+  for (const box of root.querySelectorAll('.copy-check:checked')) {
+   if (box.closest('.copy-option').hidden) continue;
+   const name=box.nextSibling.textContent.trim();
+   const id=box.id.slice('land-lCopy_'.length);
+   const qty=field('lQty_'+id), rate=field('lRate_'+id);
+   if (invalid(qty)) return name+' – podaj dodatnią, całkowitą liczbę wypisów.';
+   if (!rate.validity.valid) return name+' – sprawdź indywidualną taksę.';
+   if (invalid(rate.value ? rate : field('lCopyFee'))) return name+' – uzupełnij stawkę netto za wypis.';
+  }
+  if (conditional()) return '';
+  if (field('lKw').checked) {
+   if (invalid(field('landRequests'))) return 'Podaj liczbę wniosków KW jako dodatnią liczbę całkowitą.';
+   if (invalid(field('lKwFee'))) return 'Uzupełnij wynagrodzenie netto za wniosek KW.';
+  }
+  if (field('lMortgage').checked) {
+   if (invalid(field('lMortgageFee'))) return 'Uzupełnij taksę za ustanowienie hipoteki.';
+   if (!field('lMortgageBase').value.trim() && invalid(field('lPcc'))) return 'Uzupełnij kwotę PCC od hipoteki.';
+  }
+  if (!manual) for (const box of field('lCourtOptions').querySelectorAll('.court-check:checked')) {
+   if (invalid(box.closest('.court-option').querySelector('.court-amount'))) return 'Uzupełnij kwotę opłaty sądowej – '+box.nextSibling.textContent.trim()+'.';
+  }
+  return '';
  }
  function addBook() {
   const card = document.createElement('div');
@@ -1129,7 +1223,11 @@ function setupLand(root, field, recalculate, parseShare) {
      <option value="farm">Rolna do 5 ha – 150 zł</option>
      <option value="none">Bez wpisu własności</option>
     </select></label>
-    <label class="book-share-field">Udział<input class="book-share" type="text" value="1/1" placeholder="np. 3/4"></label>
+    <label class="book-share-field">Udział<input class="book-share" type="text" value="1/1" placeholder="np. 3/4"><span class="share-percent"></span></label>
+   </div>
+   <div class="book-extra">
+    <small class="hint">Ułamek lub procent, np. 1/1 = 100%, 3/4 = 75%, 1 = 1%.</small>
+    <label class="switchline"><input class="book-open" type="checkbox"> Założenie nowej KW, także po odłączeniu – 100 zł</label>
    </div>
    <div class="book-fee"></div>`;
   card.querySelector('button').onclick = () => {
@@ -1146,19 +1244,33 @@ function setupLand(root, field, recalculate, parseShare) {
   recalculate();
   row.querySelector('input').focus();
  };
- kind.addEventListener('change', setRates);
  function reset() {
-  setRates();
+  autoChecks.clear();
+  manualState='';
+  priorCopies=null;
+  lastKind='';
+  switchKind();
   books.replaceChildren();
   addBook();
  }
  function calculate(value, manual) {
   const labels = [];
   const entries = [];
+  const hide = conditional();
+  const lien = field('landLien');
+  const joint = field('landJoint');
+  joint.closest('label').hidden = !lien.checked;
+  lien.closest('.court-option').querySelector('.court-qty-controls').hidden = joint.checked && lien.checked;
+  const warning=root.querySelector('.land-warning');
+  warning.hidden = hide || !manual;
+  warning.textContent = (manualState && manualState!==courtState() ? 'Uwaga! Zmieniono liczbę KW lub ustawienia hipoteki. Kwota pozostała bez zmian. ' : '')+
+   'Ręczna opłata sądowa zastępuje wszystkie wpisy. Liczba KW: '+books.childElementCount+
+   (field('lMortgage').checked || lien.checked ? ' · hipoteka' : '')+'. Po zmianach sprawdź kwotę lub wyczyść pole.';
   const seen = new Set();
   let error = '';
   for (const [index, card] of Array.from(books.children).entries()) {
-   const number = card.querySelector('.book-id').value.toUpperCase().replace(/\s/g,'');
+   const input=card.querySelector('.book-id');
+   const number=normalizeBook(input.value);
    const label = number ? 'KW ' + number : 'KW nr ' + (index + 1);
    card.querySelector('strong').textContent = 'Księga ' + (index + 1);
    card.querySelector('button').hidden = books.childElementCount === 1;
@@ -1167,17 +1279,28 @@ function setupLand(root, field, recalculate, parseShare) {
    const raw = card.querySelector('.book-share').value.trim();
    const fraction = parseShare(raw);
    card.querySelector('.book-share-field').hidden = type !== 'standard';
-   card.querySelector('.land-book-fields').hidden = manual;
+   card.querySelector('.share-percent').textContent=fraction ? percentage(fraction*100) : 'Sprawdź udział';
+   card.querySelector('.land-book-fields').hidden = manual || hide;
+   card.querySelector('.book-extra').hidden = manual || hide;
+   card.querySelector('.book-extra small').hidden = type!=='standard';
    const preview = card.querySelector('.book-fee');
-   const key = number.replaceAll('/','');
+   const key = number;
+   if (!number && input.value.trim()) {
+    error = 'Sprawdź numer KW w pozycji '+(index+1)+'. Wpisz np. WA1M/12345/6 lub pozostaw puste.';
+    preview.textContent = error;
+    continue;
+   }
    if (key && seen.has(key)) {
     error = 'Ten sam numer KW wpisano więcej niż raz. Sprawdź księgę ' + (index + 1) + '.';
     preview.textContent = error;
     continue;
    }
    if (key) seen.add(key);
+   if (hide) {preview.textContent='';continue;}
+   const opening = !manual && card.querySelector('.book-open').checked;
+   if (opening) entries.push({name:'Założenie księgi – '+escapeHtml(label),detail:'Także przy odłączeniu · art. 44 ust. 1 pkt 1 i ust. 2',amount:100});
    if (manual || type === 'none') {
-    preview.textContent = manual ? 'Obowiązuje ręczna suma opłat.' : 'Bez opłaty za wpis własności';
+    preview.textContent = manual ? 'Obowiązuje ręczna suma opłat.' : opening ? 'Założenie KW · '+money(100) : 'Bez opłaty za wpis własności';
     continue;
    }
    if (type === 'standard' && !fraction) {
@@ -1190,25 +1313,31 @@ function setupLand(root, field, recalculate, parseShare) {
    const amount = farm ? 150 : proportionalEntryFee(200, fraction);
    const basis = farm ? 'grunt rolny do 5 ha · art. 43 pkt 2' :
     partial ? 'udział ' + raw + (/[/%]/.test(raw) ? '' : '%') + ' · minimum 100 zł · art. 42 ust. 2' : 'art. 42 ust. 1';
-   preview.textContent = 'Wpis własności · ' + money(amount);
+   preview.textContent = 'Wpis własności · ' + money(amount) + (opening?' + założenie KW · '+money(100):'');
    entries.push({name:'Wpis własności – ' + escapeHtml(label), detail:escapeHtml(basis), amount});
   }
-  const description = [kind.selectedOptions[0].textContent, money(value), labels.join(', ')];
-  if (sale() && !field('lPccSaleEnabled').checked) description.push('Wyłączono PCC od sprzedaży');
-  if (!sale() && field('lGiftExemptAll').checked) description.push('Zaznaczono zwolnienie z podatku od darowizny');
+  const description = [kind.selectedOptions[0].textContent];
+  if (staged()) description.push(built()?'działka zabudowana':'działka niezabudowana');
+  description.push(value ? money(value) : 'Brak poprawnej wartości',labels.join(', '));
+  if (!hide && !gift() && !field('lPccSaleEnabled').checked) description.push('Wyłączono PCC od sprzedaży');
+  if (gift() && field('lGiftExemptAll').checked) description.push('Zaznaczono zwolnienie z podatku od darowizny');
   root.querySelector('.land-description').textContent = description.join(' · ');
   const notes = [];
+  if (hide) notes.push('½ taksy. Bez wniosku KW i PCC. Domyślnie po jednym wypisie dla sprzedającego, kupującego i uprawnionego z prawa pierwokupu.');
+  else if (staged()) notes.push('½ taksy. Sprawdź wniosek KW oraz PCC od sprzedaży.');
+  else notes.push('Pełna taksa. Sprawdź podstawę i datę nabycia oraz '+(gift()?'prawo nabycia':'prawo pierwokupu')+'.');
   if (built()) notes.push('Przy budynku mieszkalnym ustal powierzchnię użytkową i liczbę izb.');
-  if (sale() && built()) notes.push('Sprawdź zwolnienie z PCC przy zakupie pierwszego domu.');
-  notes.push('Sprawdź podstawę i datę nabycia oraz ' + (sale() ? 'prawo pierwokupu' : 'prawo nabycia') + ' i ewentualny dodatkowy wypis.');
+  if (!hide && !gift() && built()) notes.push('Sprawdź zwolnienie z PCC przy zakupie pierwszego domu.');
   field('landReminder').textContent = notes.join(' ');
   field('landRequests').disabled = !field('lKw').checked;
-  if (field('lKw').checked && (!field('landRequests').value || !field('landRequests').validity.valid))
-   error = 'Podaj liczbę wniosków KW jako dodatnią liczbę całkowitą.';
-  return {entries, error};
+  return {entries, error:error || validateFees(manual), warning:warning.hidden?'':warning.textContent};
  }
  reset();
- return {calculate, reset, built, rate};
+ return {calculate, reset, built, conditional, staged};
+}
+
+function percentage(n) {
+ return n.toLocaleString('pl-PL',{maximumFractionDigits:6})+'%';
 }
 
 function proportionalEntryFee(base, fraction) {
@@ -1256,7 +1385,7 @@ function setupPropertyDocuments(root, coop, field, land) {
  }
 
  const property = group(land ? 'Nieruchomość i podstawa nabycia' : coop ? 'Prawo do lokalu' : 'Lokal i podstawa nabycia');
- const sale = () => field('lKind').value.startsWith('sale');
+ const sale = () => land ? !field('lKind').value.startsWith('gift') : field('lKind').value.startsWith('sale');
  const existingBook = () => !coop || field('swBook').value === 'existing';
  let updateBookNumber = () => {};
  let resetBookNumber = () => {};
@@ -1326,7 +1455,7 @@ function setupPropertyDocuments(root, coop, field, land) {
   'Przy dokumencie zagranicznym sprawdź potrzebę tłumaczenia przysięgłego, apostille lub legalizacji.');
 
  const bank = group('Finansowanie i hipoteka');
- const mortgage = () => (!coop || field('swBook').value !== 'none') && field('lMortgage').checked;
+ const mortgage = () => !land?.conditional() && (!coop || field('swBook').value !== 'none') && field('lMortgage').checked;
  add(bank, 'Umowa kredytu', mortgage);
  add(bank, 'Umowa pożyczki', mortgage);
  add(bank, 'Umowa dofinansowania', mortgage);
@@ -1381,11 +1510,12 @@ function bindPropertyCalculator(root,coop){
  const fieldKey=el=>el.id.slice(prefix.length);
  const land = isLand ? setupLand(root, $, recalcLocals, ownershipShare) : null;
  const documents = setupPropertyDocuments(root, coop, $, land);
- const transaction = () => $('lKind').value.split('-')[0];
- const isBook=()=>!coop||$('swBook').value!=='none';
+ const transaction = () => isLand && $('lKind').value==='transfer' ? 'sale' : $('lKind').value.split('-')[0];
+ const isBook=()=>land ? !land.conditional() : !coop||$('swBook').value!=='none';
  const signedMoney=raw=>Number(String(raw).replace(/\s|\./g,'').replace(',','.'));
  const val=id=>{
   const raw=$(id).value;
+  if (isLand && (id==='lValue'||id==='lMortgageBase')) return signedMoney(decimalComma(landAmount(raw)||''));
   const amount=id==='lValue'||id==='lMortgageBase'?signedMoney(raw):Number(raw);
   return Number.isFinite(amount)?Math.max(0,amount):0;
  };
@@ -1432,7 +1562,38 @@ function bindPropertyCalculator(root,coop){
   const n=Number(raw.replace('%',''));
   return n>0&&n<=100?n/100:0;
  }
+ // Grupowanie tysięcy nie może zmieniać kwoty podczas edycji groszy.
+ function landAmount(raw) {
+  raw=raw.trim().replace(/\s*zł$/i,'').trim();
+  if (!raw) return '';
+  const match=raw.match(/^(\d+|\d{1,3}(?:\.\d{3})+|\d{1,3}(?:\s\d{3})+)(?:([,.])(\d{0,2}))?$/);
+  if (!match) return null;
+  const digits=match[1].replace(/\D/g,'');
+  if (digits.length>12) return null;
+  return digits.replace(/\B(?=(\d{3})+(?!\d))/g,'.')+(match[2]?match[2]+match[3]:'');
+ }
+ function decimalComma(amount) {
+  return amount.replace(/\.(\d{0,2})$/,',$1');
+ }
+ if (isLand) for (const id of ['lValue','lMortgageBase']) {
+  const box=$(id);
+  box.addEventListener('beforeinput',e=>{
+   if (e.isComposing || !box.value.includes('.') || landAmount(box.value)===null) return;
+   if (box.selectionStart===box.value.length && e.inputType==='insertText' &&
+       (/^[.,]$/.test(e.data) || /[.,]\d{0,2}$/.test(box.value))) return;
+   const withoutGroups=s=>s.replace(/\.(?=\d{3})/g,'');
+   const start=box.selectionStart,end=box.selectionEnd,old=box.value;
+   box.value=withoutGroups(old);
+   const offset=n=>n-Array.from(old.matchAll(/\.(?=\d{3})/g)).filter(m=>m.index<n).length;
+   box.setSelectionRange(offset(start),offset(end));
+  });
+  box.addEventListener('blur',()=>{
+   const value=landAmount(box.value);
+   if(value!==null) box.value=decimalComma(value).replace(/,$/,'');
+  });
+ }
  function swAmount(input){
+  if (isLand) return landAmount(input.value);
   const raw=input.value.trim().replace(/\s/g,'').replace(/zł$/i,'');
   if(!raw)return '';
   if(!/^\d[\d.]*(,\d{0,2})?$/.test(raw))return null;
@@ -1445,6 +1606,15 @@ function bindPropertyCalculator(root,coop){
   const next=swAmount(el);
   if(next===null||next===el.value)return;
   const position=el.selectionStart??el.value.length;
+  if (isLand) {
+   const boundary=(s,n)=>Array.from(s.matchAll(/[\d,]|\.(?!\d{3})/g)).filter(m=>m.index<n).length;
+   const left=boundary(el.value,position);
+   el.value=next;
+   let pos=0;
+   while(pos<next.length && boundary(next,pos)<left) pos++;
+   el.setSelectionRange(pos,pos);
+   return;
+  }
   const left=el.value.slice(0,position).replace(/[^\d,]/g,'').length;
   el.value=next;
   let pos=0,seen=0;
@@ -1460,7 +1630,7 @@ let giftRelationData={};
 const giftKey=(d,r)=>d+'_'+r;
 function giftRelation(d,r){const k=giftKey(d,r);if(!giftRelationData[k])giftRelationData[k]={group:'3',exempt:false,prior:false,priorValue:0,priorTax:0};return giftRelationData[k]}
 function renderGiftParties(){
- const render=(arr,root,type)=>{$(root).innerHTML=arr.map(p=>'<div class="gift-party-row"><input data-gift-party-name="'+type+'" data-id="'+p.id+'" aria-label="Imię i nazwisko" value="'+escapeHtml(p.name)+'"><input data-gift-party-share="'+type+'" data-id="'+p.id+'" type="text" inputmode="decimal" placeholder="np. 1/2 lub 50" aria-label="Udział procentowy – wpisz procent albo ułamek" value="'+escapeHtml(p.shareInput??String(p.share))+'"><button type="button" data-gift-remove="'+type+'" data-id="'+p.id+'" aria-label="Usuń">×</button></div>').join('')};
+ const render=(arr,root,type)=>{$(root).innerHTML=arr.map(p=>'<div class="gift-party-row"><input data-gift-party-name="'+type+'" data-id="'+p.id+'" aria-label="Imię i nazwisko" value="'+escapeHtml(p.name)+'"><input data-gift-party-share="'+type+'" data-id="'+p.id+'" type="text" inputmode="decimal" placeholder="np. 1/2 lub 50" aria-label="Udział procentowy – wpisz procent albo ułamek" value="'+escapeHtml(p.shareInput??String(p.share))+'"><button type="button" data-gift-remove="'+type+'" data-id="'+p.id+'" aria-label="Usuń">×</button>'+(isLand?'<span class="share-percent"></span>':'')+'</div>').join('')};
  render(giftDonors,'giftDonors','donor');render(giftRecipients,'giftRecipients','recipient');
  const total=a=>a.reduce((n,p)=>n+(Number(p.share)||0),0);
  const dt=total(giftDonors),rt=total(giftRecipients);
@@ -1572,6 +1742,17 @@ function giftTaxFor(group,amount,priorValue,priorTax){
  return Math.max(0,extended?Math.round(due):due);
 }
 function calculateGiftTax(value){
+ if (isLand) {
+  let invalidPrior=false;
+  for (const row of root.querySelectorAll('.gift-relation')) {
+   if (!row.querySelector('[data-gift-prior]').checked || row.querySelector('[data-gift-exempt]').checked) continue;
+   if ([...row.querySelectorAll('.gift-prior input')].some(el=>!el.value || !el.validity.valid || el.valueAsNumber>999999999999)) {
+    row.querySelector('[data-gift-tax]').textContent='Do uzupełnienia';
+    invalidPrior=true;
+   }
+  }
+  if (invalidPrior) return {invalid:true,summary:'Uzupełnij wartość wcześniejszych nabyć i zapłacony podatek. W razie potrzeby wpisz 0.'};
+ }
  const donorTotal=giftDonors.reduce((n,p)=>n+(Number(p.share)||0),0),recipientTotal=giftRecipients.reduce((n,p)=>n+(Number(p.share)||0),0);
  if(extended && (Math.abs(donorTotal-100)>=.001||Math.abs(recipientTotal-100)>=.001||[...giftDonors,...giftRecipients].some(p=>p.shareInvalid))){
   return {invalid:true,summary:'Sprawdź udziały. W każdej grupie wpisz łącznie 100%. Użyj procentu lub ułamka, np. 1/2.'};
@@ -1609,6 +1790,18 @@ function recalcLocals(){
  $('lSalePccSection').classList.toggle('hidden',kind!=='sale');
  syncGiftTaxVisibility();
  updateGiftPairValues(value);
+ const giftTax=kind==='gift'&&!$('lGiftExemptAll').checked?calculateGiftTax(value):null;
+ if (giftTax) {
+  $('lGiftTaxAmount').textContent=giftTax.invalid?'—':money(giftTax.total);
+  $('lGiftTaxDetail').textContent=giftTax.summary;
+ }
+ if (isLand) {
+  if (!localPccManual && kind==='sale') $('lPccSaleDisplay').value=Math.round(Math.round(value)*0.02);
+  for (const box of root.querySelectorAll('[data-gift-party-share]')) {
+   const percent=parseGiftShare(box.value);
+   box.parentNode.querySelector('.share-percent').textContent=percent===null?'Sprawdź udział':percentage(percent);
+  }
+ }
  const ownershipEntry=isLand ? null : $(coop?'swRight':'ownerEntry');
  if(!isLand) $('ownershipFraction').classList.toggle('hidden',!ownershipEntry.checked || kind==='establish');
  if(kind==='establish'){$('lBreakdown').innerHTML='<div class="note">Ta czynność zostanie dopracowana osobno. Na razie kalkulacja nie jest wykonywana.</div>';$('lTotal').textContent='Do ustalenia';return;}
@@ -1630,15 +1823,14 @@ function recalcLocals(){
   if(isBook() && !$('lCourtManual').validity.valid)return incomplete('Sprawdź ręcznie wpisaną opłatę sądową.');
   if(limitNeeded && !$('swGroup').value)return incomplete('Wybierz limit taksy dla stron czynności.');
   if(limitNeeded)maxFee=Math.min(maxFee,val('swGroup'));
-  if(isBook() && $('lMortgage').checked && swAmount($('lMortgageBase'))===null)
-   return incomplete('Sprawdź kwotę wierzytelności. Grosze oddziel przecinkiem.');
+  if(isBook() && $('lMortgage').checked && (swAmount($('lMortgageBase'))===null || (isLand && $('lMortgageBase').value.trim() && !val('lMortgageBase'))))
+   return incomplete('Podaj dodatnią kwotę wierzytelności lub pozostaw puste pole dla ryczałtu.');
  }
  if (landResult?.error) return incomplete(landResult.error);
- if (land && !land.rate.value) return incomplete('Wybierz podstawę stawki taksy dla nieruchomości.');
- const half = land ? land.rate.value !== 'full' : coop || kind === 'sale';
+ const half = land ? land.staged() : coop || kind === 'sale';
  const fee=half?maxFee/2:maxFee;
  const feeDetail = half ? '½ stawki maksymalnej (' + money(maxFee) + ' netto)' : 'Pełna stawka maksymalna';
- fees.push(add('Taksa notarialna',land ? land.rate.selectedOptions[0].textContent : feeDetail,fee));
+ fees.push(add('Taksa notarialna',isLand ? (half?'½ stawki · '+(land.conditional()?'umowa warunkowa':'przeniesienie własności'):'Pełna stawka') : feeDetail,fee));
  if(isBook() && $('lKw').checked){
   const count = land ? val('landRequests') : 1;
   const rate = val('lKwFee');
@@ -1647,38 +1839,32 @@ function recalcLocals(){
   fees.push(add(label,detail,count*rate));
  }
  if(kind==='sale'&&$('lPccSaleEnabled').checked){const calculated=Math.round(Math.round(value)*0.02),pcc=localPccManual?Math.max(0,Number($('lPccSaleDisplay').value)||0):calculated;if(!localPccManual)$('lPccSaleDisplay').value=calculated;taxes.push(add(land?'PCC od sprzedaży gruntu':coop?'PCC od sprzedaży SWPL':'PCC od sprzedaży lokalu',localPccManual?'Kwota wpisana ręcznie':(land?'2% wartości nieruchomości':coop?'2% wartości prawa':'2% wartości lokalu')+' · art. 7 ust. 1 pkt 1 lit. a ustawy o PCC',pcc));}else{if(!localPccManual)$('lPccSaleDisplay').value=0;}
- if(kind==='gift'&&!$('lGiftExemptAll').checked){
-  const giftTax=calculateGiftTax(value);
-  if(giftTax.invalid){
-   $('lGiftTaxAmount').textContent='—';
-   $('lGiftTaxDetail').textContent=giftTax.summary;
-   return incomplete(giftTax.summary);
-  }
-  $('lGiftTaxAmount').textContent=money(giftTax.total);
-  $('lGiftTaxDetail').textContent=giftTax.summary;
+ if(giftTax){
+  if(giftTax.invalid) return incomplete(giftTax.summary);
   giftTax.items.forEach(item=>taxes.push(add('Podatek od spadków i darowizn',item.detail,item.tax)));
  }else{$('lGiftTaxAmount').textContent=money(0);}
  if(isBook()&&$('lMortgage').checked){const m=val('lMortgageFee'),base=val('lMortgageBase'),p=base>0?Math.round((extended?Math.round(base):base)*0.001):val('lPcc');fees.push(add('Dodatkowa taksa za hipotekę','',m));taxes.push(add('PCC od hipoteki',base>0?'0,1% od kwoty wierzytelności '+money(base)+' · art. 7 ust. 1 pkt 7 lit. a ustawy o PCC':'Wierzytelność o wysokości nieustalonej · art. 7 ust. 1 pkt 7 lit. b ustawy o PCC',p));}
- root.querySelectorAll('.copy-check').forEach(x=>{if(!x.checked)return;const id=fieldKey(x).replace('lCopy_','');if(!isBook() && (id==='court'||id==='bank'))return;const qty=Math.max(1,Math.floor(Number($('lQty_'+id).value)||1)),raw=$('lRate_'+id).value.trim(),rate=raw===''?val('lCopyFee'):Math.max(0,Number(raw)||0),amount=qty*rate;const names={parties:'strony czynności',court:'sąd wieczystoksięgowy',starostwo:'starostwo / EGiB',gmina:'gmina',coop:'spółdzielnia mieszkaniowa',kas:'Szef KAS',mswia:'MSWiA',bank:'bank',preemption:land?'uprawniony z prawa pierwokupu lub nabycia':'uprawniony z prawa pierwokupu',other:'inny / dodatkowy'};copies.push(add('Wypis – '+names[id],qty>1?`${qty} × ${money(rate)} netto`:'',amount));});
- if($('lForeign').checked){extras.push(add('Elektroniczne umieszczenie wypisu do MSWiA','',5));}
- if($('lKasCrewan').checked){extras.push(add('Umieszczenie wypisu w CREWAN','',5));}
+ root.querySelectorAll('.copy-check').forEach(x=>{if(!x.checked || (isLand && x.closest('.copy-option').hidden))return;const id=fieldKey(x).replace('lCopy_','');if(!isBook() && (id==='court'||id==='bank'))return;const qty=Math.max(1,Math.floor(Number($('lQty_'+id).value)||1)),raw=$('lRate_'+id).value.trim(),rate=raw===''?val('lCopyFee'):Math.max(0,Number(raw)||0),amount=qty*rate;const names={parties:'strony czynności',court:'sąd wieczystoksięgowy',starostwo:'starostwo / EGiB',gmina:'gmina',coop:'spółdzielnia mieszkaniowa',kas:'Szef KAS',mswia:'MSWiA',bank:'bank',preemption:land?.conditional()?'uprawniony z prawa pierwokupu':land?'uprawniony z prawa pierwokupu lub nabycia':'uprawniony z prawa pierwokupu',other:'inny / dodatkowy'};copies.push(add('Wypis – '+names[id],qty>1?`${qty} × ${money(rate)} netto`:'',amount));});
+ if(!land?.conditional() && $('lForeign').checked){extras.push(add('Elektroniczne umieszczenie wypisu do MSWiA','',5));}
+ if(!land?.conditional() && $('lKasCrewan').checked){extras.push(add('Umieszczenie wypisu w CREWAN','',5));}
  const manual=isBook()?$('lCourtManual').value.trim():'';
  if(manual!==''){
-  courts.push(add('Łączna kwota wpisana ręcznie','Zastępuje zaznaczone pozycje',val('lCourtManual')));
+  courts.push(add('Łączna kwota wpisana ręcznie',landResult?.warning || 'Zastępuje zaznaczone pozycje',val('lCourtManual')));
  }else if(isBook()){
   if(land) courts.push(...landResult.entries);
   if(ownershipEntry?.checked && !ownershipShare())return incomplete('Podaj udział w prawie w postaci ułamka lub procentu, np. 3/4 albo 75%.');
   $('lCourtOptions').querySelectorAll('.court-check:checked').forEach(check=>{
    const row=check.closest('.court-option');
-   const qty=Math.max(1,Number(row.dataset.quantity)||1);
+   const joint=isLand && fieldKey(check)==='landLien' && $('landJoint').checked;
+   const qty=joint?1:Math.max(1,Number(row.dataset.quantity)||1);
    const base=val(fieldKey(check)+'Fee');
    if(coop && fieldKey(check)==='swOpen' && $('swBook').value!=='new')return;
    const isOwnershipEntry=check===ownershipEntry;
    const fraction=isOwnershipEntry?ownershipShare():1;
    const share=fraction<1;
    const unit=proportionalEntryFee(base,fraction);
-   const title=share?(coop?'Wpis udziału w SWPL':'Wpis udziału w prawie własności'):check.nextSibling.textContent.trim();
-   const basis=share?'art. 42 ust. 2':row.querySelector('small').textContent.trim().replace(/^250 zł · /,'');
+   const title=joint?'Wpis hipoteki łącznej':share?(coop?'Wpis udziału w SWPL':'Wpis udziału w prawie własności'):check.nextSibling.textContent.trim();
+   const basis=joint?'Jedna opłata dla wszystkich KW · art. 45 ust. 3':share?'art. 42 ust. 2':row.querySelector('small').textContent.trim().replace(/^250 zł · /,'');
    const rule=share?' · '+escapeHtml($('ownershipShare').value.trim())+(/[/%]/.test($('ownershipShare').value)?'':'%')+' z '+money(base)+', minimum 100 zł':'';
    const quantity=qty>1?` · ${qty} × ${money(unit)}`:'';
    courts.push(add(escapeHtml(title),escapeHtml(basis)+rule+quantity,qty*unit));
@@ -1778,7 +1964,7 @@ function formatAmountField(el){
 
 // Pola osób i relacji podatkowych mają własną obsługę.
 const localForm=root;
-if(extended)root.addEventListener('paste',e=>{
+if(coop)root.addEventListener('paste',e=>{
  const field=e.target;
  if(!['lValue','lMortgageBase'].includes(fieldKey(field))||!e.clipboardData)return;
  const raw=e.clipboardData.getData('text').trim().replace(/\s/g,'').replace(/zł$/i,'');
@@ -1800,10 +1986,7 @@ localForm.addEventListener('change',e=>{
  if(!field.matches('select,input[type=checkbox]')||$('lGiftTaxSection').contains(field))return;
  if(coop && fieldKey(field)==='swBook')updateBook();
  if(extended && fieldKey(field)==='lPccSaleEnabled')localPccManual=false;
- if(land && fieldKey(field)==='lMortgage'){
-  $('landLien').checked=field.checked;
-  $('lCopy_bank').checked=field.checked;
- }
+ if(land && fieldKey(field)==='lKind')localPccManual=false;
  if(coop && fieldKey(field)==='lMortgage')$('swLien').checked=field.checked;
  if(fieldKey(field)==='lCopy_mswia')$('lForeign').checked=field.checked;
  recalcLocals();
