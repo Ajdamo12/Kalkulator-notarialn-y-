@@ -552,7 +552,7 @@ main{position:relative;margin-top:-30px}
 </div>
 <div class="panel"><div class="print-case-title" id="lPrintTitle"></div><div class="detail-heading"><h2>Szczegółowe rozliczenie</h2><button type="button" class="primary">Podlicz wszystko</button></div><div class="summary"><div class="label">Łączny koszt brutto</div><div class="total" id="lTotal">—</div></div><div id="lBreakdown"></div><div class="actions local-summary-actions"><button type="button" class="primary" id="lReset">Przywróć ustawienia domyślne</button><button type="button" id="lPrint">Drukuj rozliczenie</button></div><div class="note">Taksa maksymalna obliczana jest według § 3 rozporządzenia w sprawie maksymalnych stawek taksy notarialnej w brzmieniu obowiązującym od 5 listopada 2026 r. Sprzedaż lokalu mieszkalnego: połowa stawki na podstawie § 6 pkt 19. Darowizna: zgodnie z przyjętą w kancelarii zasadą pełnej stawki. Opłaty sądowe są poza podstawą VAT.</div></div>
 </section>
-</main><div class="footer">Narzędzie wewnętrzne · wersja 66. Prototyp do testowania. Przed wykorzystaniem w kancelarii należy zweryfikować konkretne czynności, stawki i zasady rozliczania.</div>
+</main><div class="footer">Narzędzie wewnętrzne · wersja 67. Prototyp do testowania. Przed wykorzystaniem w kancelarii należy zweryfikować konkretne czynności, stawki i zasady rozliczania.</div>
 <script>
 /* Nawigacja kategorii działa niezależnie od inicjalizacji kalkulatorów. */
 (function(){
@@ -1148,7 +1148,8 @@ function setupLand(root, field, recalculate, parseShare) {
  const gift = () => kind.value.startsWith('gift');
  const autoChecks = new Set();
  const manualCourt = field('lCourtManual');
- const courtState = () => [books.childElementCount,field('lMortgage').checked,field('landLien').checked].join('/');
+ const openingFee = 100;
+ const courtState = () => [books.childElementCount,books.querySelectorAll('.book-detach:checked').length,field('lMortgage').checked,field('landLien').checked].join('/');
  let manualState = '';
  manualCourt.addEventListener('input',()=>{ manualState = manualCourt.value ? courtState() : ''; });
  let priorCopies = null;
@@ -1263,7 +1264,7 @@ function setupLand(root, field, recalculate, parseShare) {
    </div>
    <div class="book-detachment">
     <label class="switchline"><input class="book-detach" type="checkbox"> Odłączenie działki lub działek z KW</label>
-    <small class="book-detach-hint">Dodaje wyrys z mapy ewidencyjnej do wypisu z rejestru gruntów.</small>
+    <small class="book-detach-hint">Założenie nowej KW przy odłączeniu – ${openingFee} zł. Do dokumentów zostanie dodany wyrys z mapy ewidencyjnej.</small>
    </div>
    <div class="book-fee"></div>`;
   card.querySelector('button').onclick = () => {
@@ -1300,7 +1301,7 @@ function setupLand(root, field, recalculate, parseShare) {
   lien.closest('.court-option').querySelector('.court-qty-controls').hidden = joint.checked && lien.checked;
   const warning=root.querySelector('.land-warning');
   warning.hidden = hide || !manual;
-  warning.textContent = (manualState && manualState!==courtState() ? 'Uwaga! Zmieniono liczbę KW lub ustawienia hipoteki. Kwota pozostała bez zmian. ' : '')+
+  warning.textContent = (manualState && manualState!==courtState() ? 'Uwaga! Zmieniono liczbę KW, odłączeń lub ustawienia hipoteki. Kwota pozostała bez zmian. ' : '')+
    'Ręczna opłata sądowa zastępuje wszystkie wpisy. Liczba KW: '+books.childElementCount+
    (field('lMortgage').checked || lien.checked ? ' · hipoteka' : '')+'. Po zmianach sprawdź kwotę lub wyczyść pole.';
   const seen = new Set();
@@ -1335,8 +1336,19 @@ function setupLand(root, field, recalculate, parseShare) {
    }
    if (key) seen.add(key);
    if (hide) {preview.textContent='';continue;}
-   if (manual || type === 'none') {
-    preview.textContent = manual ? 'Obowiązuje ręczna suma opłat.' : 'Bez opłaty za wpis własności';
+   const opening = card.querySelector('.book-detach').checked;
+   if (manual) {
+    preview.textContent = opening ? 'Sprawdź, czy ręczna suma obejmuje założenie KW (' + money(openingFee) + ').' : 'Obowiązuje ręczna suma opłat.';
+    continue;
+   }
+   const openingLabel = 'Założenie nowej KW · ' + money(openingFee);
+   if (opening) entries.push({
+    name:'Założenie nowej KW po odłączeniu',
+    detail:'Odłączenie z ' + escapeHtml(label) + ' · art. 44 ust. 1 pkt 1 i ust. 2',
+    amount:openingFee
+   });
+   if (type === 'none') {
+    preview.textContent = opening ? openingLabel : 'Bez opłaty za wpis własności';
     continue;
    }
    if (type === 'standard' && !fraction) {
@@ -1349,7 +1361,7 @@ function setupLand(root, field, recalculate, parseShare) {
    const amount = farm ? 150 : proportionalEntryFee(200, fraction);
    const basis = farm ? 'grunt rolny do 5 ha · art. 43 pkt 2' :
     partial ? 'udział ' + raw + (/[/%]/.test(raw) ? '' : '%') + ' · minimum 100 zł · art. 42 ust. 2' : 'art. 42 ust. 1';
-   preview.textContent = 'Wpis własności · ' + money(amount);
+   preview.textContent = 'Wpis własności · ' + money(amount) + (opening ? ' + ' + openingLabel : '');
    entries.push({name:'Wpis własności – ' + escapeHtml(label), detail:escapeHtml(basis), amount});
   }
   const description = [kind.selectedOptions[0].textContent];
