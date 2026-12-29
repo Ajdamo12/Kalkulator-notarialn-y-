@@ -228,13 +228,9 @@ main{position:relative;margin-top:-30px}
 .case-documents,.document-summary{border-top:1px solid #d5dce6;margin-top:18px;padding-top:16px}
 .case-documents h3,.document-summary h3{margin:0;font-size:16px;color:#172b47}
 .case-documents h4,.document-summary h4{font-size:13px;margin:15px 0 4px;color:#24466d}
-.document-row{display:grid;grid-template-columns:minmax(0,1fr) 154px;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #e8edf5;font-size:13px;line-height:1.45}
+.document-row{display:grid;align-items:center;padding:10px 0;border-bottom:1px solid #e8edf5;font-size:13px;line-height:1.45}
 .document-row small{display:block;color:#546781;margin-top:3px;font-size:12px}
-.document-row select{padding:9px 6px;font-size:13px}
-.document-row[data-status="pending"] select{color:#804500;background:#fff7e6;border-color:#e3c48e}
-.document-row[data-status="received"] select{color:#115943;background:#ecf8f2;border-color:#a6d7bf}
-.document-row[data-status="skipped"]{color:#627287}
-.document-row[hidden],.case-documents[hidden],.document-summary[hidden]{display:none!important}
+.case-documents [hidden],.case-documents[hidden],.document-summary[hidden]{display:none!important}
 .document-summary ul{padding-left:19px;margin:5px 0;font-size:13px;line-height:1.45}
 .document-summary li{margin-bottom:5px;break-inside:avoid}
 .document-summary h3,.document-summary h4{break-after:avoid}
@@ -253,31 +249,31 @@ main{position:relative;margin-top:-30px}
 #land .joint-option .switchline small{margin-top:2px}
 #land .joint-option input{align-self:start}
 #land .book-detach-hint{display:block;color:#546781;margin:-4px 0 8px 26px;font-size:12px}
-#land .case-documents{container-type:inline-size}
-#land .doc-chosen{background:#f1f6fc;border:1px solid #bdcfe5;border-radius:12px;padding:12px;margin:12px 0 20px}
-#land .doc-chosen h4,#land .doc-other{display:flex;align-items:center;gap:8px;font-size:14px;margin:0}
-#land .doc-count{display:inline-grid;place-items:center;background:#243a5a;color:#fff;border-radius:20px;min-width:24px;padding:3px 7px;font-size:12px}
-#land .doc-other{padding-bottom:10px;border-bottom:1px solid #cdd9e7}
-#land .doc-chosen .document-row{border:0;border-top:1px solid #d5e0ed;margin-top:10px;padding:10px 0 0}
-#land .doc-chosen .document-row>span{font-weight:600;color:#1b3657}
-#land .doc-chosen small,#land .doc-reminder{display:none}
-#land .doc-chosen [data-status="pending"] .doc-reminder{display:block;grid-column:1/-1;color:#ab202b;font-size:12px;line-height:1.45;font-weight:600;margin-top:-3px}
-@media print{#land .doc-reminder{display:none!important}}
-#land .doc-empty{margin:8px 0 0;font-size:13px;color:#516982}
-#land .document-row{grid-template-columns:minmax(0,1fr) auto;gap:10px}
-#land .doc-status{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
-#land .doc-status label{display:flex;align-items:center;gap:6px;border:1px solid #d8e1eb;background:#fff;border-radius:7px;color:#425875;font-size:12px;line-height:1.35;padding:7px;cursor:pointer}
-#land .doc-status input{margin:0;width:15px;height:15px;flex:0 0 auto}
-#land .doc-status label:hover{border-color:#819dbb}
-#land [data-status="pending"] .doc-pending{background:#fff5df;color:#804500;border-color:#e4c384}
-#land [data-status="received"] .doc-received{background:#e5f6ef;color:#135b45;border-color:#a1d3c0}
-#land .doc-pending input{accent-color:#925807}
-#land .doc-received input{accent-color:#176749}
+:is(#locals,#swpl,#land) .case-documents{container-type:inline-size}
+:is(#locals,#swpl,#land) .doc-chosen{background:#f1f6fc;border:1px solid #bdcfe5;border-radius:12px;padding:12px;margin:12px 0 20px}
+:is(#locals,#swpl,#land) .doc-chosen h4,:is(#locals,#swpl,#land) .doc-other{display:flex;align-items:center;gap:8px;font-size:14px;margin:0}
+:is(#locals,#swpl,#land) .doc-count{display:inline-grid;place-items:center;background:#243a5a;color:#fff;border-radius:20px;min-width:24px;padding:3px 7px;font-size:12px}
+:is(#locals,#swpl,#land) .doc-other{padding-bottom:10px;border-bottom:1px solid #cdd9e7}
+:is(#locals,#swpl,#land) .doc-chosen .document-row{border:0;border-top:1px solid #d5e0ed;margin-top:10px;padding:10px 0 0}
+:is(#locals,#swpl,#land) .doc-chosen .document-row>span{font-weight:600;color:#1b3657}
+:is(#locals,#swpl,#land) .doc-chosen small,:is(#locals,#swpl,#land) .doc-reminder{display:none}
+:is(#locals,#swpl,#land) .doc-chosen [data-status="pending"] .doc-reminder{display:block;grid-column:1/-1;color:#ab202b;font-size:12px;line-height:1.45;font-weight:600;margin-top:-3px}
+@media print{:is(#locals,#swpl,#land) .doc-reminder{display:none!important}}
+:is(#locals,#swpl,#land) .doc-empty{margin:8px 0 0;font-size:13px;color:#516982}
+:is(#locals,#swpl,#land) .document-row{grid-template-columns:minmax(0,1fr) auto;gap:10px}
+:is(#locals,#swpl,#land) .doc-status{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+:is(#locals,#swpl,#land) .doc-status label{display:flex;align-items:center;gap:6px;border:1px solid #d8e1eb;background:#fff;border-radius:7px;color:#425875;font-size:12px;line-height:1.35;padding:7px;cursor:pointer}
+:is(#locals,#swpl,#land) .doc-status input{margin:0;width:15px;height:15px;flex:0 0 auto}
+:is(#locals,#swpl,#land) .doc-status label:hover{border-color:#819dbb}
+:is(#locals,#swpl,#land) [data-status="pending"] .doc-pending{background:#fff5df;color:#804500;border-color:#e4c384}
+:is(#locals,#swpl,#land) [data-status="received"] .doc-received{background:#e5f6ef;color:#135b45;border-color:#a1d3c0}
+:is(#locals,#swpl,#land) .doc-pending input{accent-color:#925807}
+:is(#locals,#swpl,#land) .doc-received input{accent-color:#176749}
 #land .doc-farm{background:#f6f9fc;border:1px solid #dbe5f0;padding:0 12px;border-radius:9px;margin:14px 0}
 #land .doc-farm summary{font-weight:650;font-size:13px;padding:12px 0;cursor:pointer;color:#24466d}
 #land .doc-farm summary::marker{color:#42648b}
-@container (max-width:510px){#land .document-row{grid-template-columns:minmax(0,1fr);gap:7px}#land .doc-status label{min-height:36px}}
-@media(max-width:540px){#land .joint-option{margin-left:8px}#land .doc-status label{font-size:11.5px;padding:6px}#land .doc-status input{width:16px;min-height:16px}#land .doc-chosen{padding:10px}}
+@container (max-width:510px){:is(#locals,#swpl,#land) .document-row{grid-template-columns:minmax(0,1fr);gap:7px}:is(#locals,#swpl,#land) .doc-status label{min-height:36px}}
+@media(max-width:540px){#land .joint-option{margin-left:8px}:is(#locals,#swpl,#land) .doc-status label{font-size:11.5px;padding:6px}:is(#locals,#swpl,#land) .doc-status input{width:16px;min-height:16px}:is(#locals,#swpl,#land) .doc-chosen{padding:10px}}
 #land .land-warning{color:#804200;background:#fff4db;border-left:3px solid #c17419;padding:10px;font-size:13px;font-weight:650}
 #land .gift-party-row .share-percent{grid-column:2/-1;margin:0;overflow-wrap:anywhere}
 #land .share-percent{display:block;color:#345073;font-size:12px;margin:4px 0}
@@ -556,7 +552,7 @@ main{position:relative;margin-top:-30px}
 </div>
 <div class="panel"><div class="print-case-title" id="lPrintTitle"></div><div class="detail-heading"><h2>Szczegółowe rozliczenie</h2><button type="button" class="primary">Podlicz wszystko</button></div><div class="summary"><div class="label">Łączny koszt brutto</div><div class="total" id="lTotal">—</div></div><div id="lBreakdown"></div><div class="actions local-summary-actions"><button type="button" class="primary" id="lReset">Przywróć ustawienia domyślne</button><button type="button" id="lPrint">Drukuj rozliczenie</button></div><div class="note">Taksa maksymalna obliczana jest według § 3 rozporządzenia w sprawie maksymalnych stawek taksy notarialnej w brzmieniu obowiązującym od 5 listopada 2026 r. Sprzedaż lokalu mieszkalnego: połowa stawki na podstawie § 6 pkt 19. Darowizna: zgodnie z przyjętą w kancelarii zasadą pełnej stawki. Opłaty sądowe są poza podstawą VAT.</div></div>
 </section>
-</main><div class="footer">Narzędzie wewnętrzne · wersja 65. Prototyp do testowania. Przed wykorzystaniem w kancelarii należy zweryfikować konkretne czynności, stawki i zasady rozliczania.</div>
+</main><div class="footer">Narzędzie wewnętrzne · wersja 66. Prototyp do testowania. Przed wykorzystaniem w kancelarii należy zweryfikować konkretne czynności, stawki i zasady rozliczania.</div>
 <script>
 /* Nawigacja kategorii działa niezależnie od inicjalizacji kalkulatorów. */
 (function(){
@@ -1388,7 +1384,7 @@ function proportionalEntryFee(base, fraction) {
 function setupPropertyDocuments(root, coop, field, land) {
  const checklist = document.createElement('section');
  checklist.className = 'case-documents';
- checklist.innerHTML = '<h3>Dokumenty do sprawy</h3><p class="hint">Na wydruku pojawią się dokumenty ze statusem „Do otrzymania” lub „Otrzymano”.</p>';
+ checklist.innerHTML = '<h3>Dokumenty do sprawy</h3><p class="hint">Zaznacz jeden status, aby dodać dokument do rozliczenia i wydruku. Odznacz go, aby usunąć dokument z listy.</p>';
  const form = root.querySelector('.panel:first-child');
  form.insertBefore(checklist, form.querySelector(':scope > .note'));
  const summary = document.createElement('section');
@@ -1397,15 +1393,13 @@ function setupPropertyDocuments(root, coop, field, land) {
 
  const sections = [];
  const rows = [];
- const statusNames = {pending:'Do otrzymania', received:'Otrzymano', skipped:'Nie dotyczy'};
+ const statusNames = {pending:'Do otrzymania', received:'Otrzymano'};
  const chosen = document.createElement('div');
- if (land) {
-  checklist.querySelector('.hint').textContent='Zaznacz jeden status, aby dodać dokument do rozliczenia i wydruku. Odznacz go, aby usunąć dokument z listy.';
-  chosen.className='doc-chosen';
-  chosen.innerHTML='<h4>Wybrane dokumenty <span class="doc-count" aria-live="polite"></span></h4><p class="doc-empty">Nie wybrano jeszcze dokumentów.</p>';
-  checklist.append(chosen);
-  checklist.insertAdjacentHTML('beforeend','<h4 class="doc-other">Pozostałe dokumenty</h4>');
- }
+ chosen.className='doc-chosen';
+ chosen.innerHTML='<h4>Wybrane dokumenty <span class="doc-count" aria-live="polite"></span></h4><p class="doc-empty">Nie wybrano jeszcze dokumentów.</p>';
+ checklist.append(chosen);
+ checklist.insertAdjacentHTML('beforeend','<h4 class="doc-other">Pozostałe dokumenty</h4>');
+ const always = () => true;
  function group(name, collapsible=false) {
   const section = document.createElement(collapsible?'details':'div');
   if (collapsible) section.className='doc-farm';
@@ -1417,7 +1411,7 @@ function setupPropertyDocuments(root, coop, field, land) {
   return section;
  }
  function add(section, title, applies = () => true, hint = '', automaticWhen = () => false, reminder = '') {
-  const row = document.createElement(land?'div':'label');
+  const row = document.createElement('div');
   row.className = 'document-row';
   const label = document.createElement('span');
   label.textContent = title;
@@ -1430,14 +1424,6 @@ function setupPropertyDocuments(root, coop, field, land) {
   section.append(row);
   const item = {row, title, applies, automaticWhen, status:'', trigger:false, automatic:false};
   rows.push(item);
-  if (!land) {
-   const select = document.createElement('select');
-   select.add(new Option('Wybierz status', ''));
-   for (const [value, name] of Object.entries(statusNames)) select.add(new Option(name, value));
-   row.append(select);
-   item.select=select;
-   return;
-  }
   // Zachowaj pierwotne miejsce dokumentu także po przeniesieniu do wybranych.
   item.anchor=document.createComment('dokument');
   row.before(item.anchor);
@@ -1470,7 +1456,7 @@ function setupPropertyDocuments(root, coop, field, land) {
   }
   item.boxes=controls.querySelectorAll('input');
  }
- function updateLandDocument(item) {
+ function updateDocument(item) {
   const {row, anchor}=item;
   const trigger=!row.hidden && item.automaticWhen();
   if (trigger!==item.trigger) {
@@ -1509,7 +1495,7 @@ function setupPropertyDocuments(root, coop, field, land) {
   bookLabel.htmlFor = bookNumber.id;
   bookLabel.textContent = 'Numer księgi wieczystej';
   bookRow.append(bookLabel, bookNumber);
-  property.append(bookRow);
+  chosen.before(bookRow);
   const bookSummary = document.createElement('div');
   bookSummary.className = 'book-number-summary';
   field('lTotal').closest('.summary').before(bookSummary);
@@ -1522,9 +1508,9 @@ function setupPropertyDocuments(root, coop, field, land) {
   resetBookNumber = () => {bookNumber.value = '';};
  }
  add(property, 'Dokument potwierdzający podstawę i datę nabycia przez zbywcę', undefined,
-  'Np. akt notarialny, decyzja administracyjna lub postanowienie sądu.');
+  'Np. akt notarialny, decyzja administracyjna lub postanowienie sądu.', always);
  if (coop) {
-  add(property, 'Zaświadczenie spółdzielni mieszkaniowej potwierdzające uprawnienia do lokalu');
+  add(property, 'Zaświadczenie spółdzielni mieszkaniowej potwierdzające uprawnienia do lokalu', undefined, '', always);
   add(property, 'Informacja ze spółdzielni o braku sprzeciwu wobec założenia księgi wieczystej',
    () => field('swBook').value === 'new', 'Może być częścią zaświadczenia spółdzielni.');
  } else {
@@ -1532,14 +1518,13 @@ function setupPropertyDocuments(root, coop, field, land) {
    'Sprawdź, czy prawo pierwokupu gminy jest wyłączone, np. przy sprzedaży osobie bliskiej sprzedawcy (art. 109 ust. 3 pkt 1 w zw. z art. 4 pkt 13 UGN).');
  }
  add(property, 'Świadectwo charakterystyki energetycznej', () => sale() && (!land || land.built()),
-  land ? '' : 'Jeśli w sprawie zachodzi wyjątek, wybierz „Nie dotyczy”.',
+  '',
   () => ['sale','conditional'].includes(field('lKind').value) && field('lKind').value);
  add(property, 'Zaświadczenie lub zgoda naczelnika urzędu skarbowego (art. 19 ustawy o podatku od spadków i darowizn)',
   undefined, 'Sprawdź podstawę i datę nabycia, zwłaszcza przy dziedziczeniu.');
 
  if (land) {
   const survey = group('Grunt, ewidencja i plan miejscowy');
-  const always = () => true;
   add(survey, 'Zaświadczenie o przeznaczeniu w planie miejscowym, wypis z planu lub zaświadczenie o braku planu z informacją o warunkach zabudowy', undefined, 'Urząd miasta lub gminy', always);
   add(survey, 'Wypis z rejestru gruntów', undefined, 'Starostwo powiatowe', always);
   add(survey, 'Wypis z kartoteki budynków', land.built, 'Starostwo powiatowe', land.built);
@@ -1569,11 +1554,12 @@ function setupPropertyDocuments(root, coop, field, land) {
 
  const bank = group('Finansowanie i hipoteka');
  const mortgage = () => !land?.conditional() && (!coop || field('swBook').value !== 'none') && field('lMortgage').checked;
- add(bank, 'Umowa kredytu', mortgage);
+ const loanDocuments = () => !land && mortgage();
+ add(bank, 'Umowa kredytu', mortgage, '', loanDocuments);
  add(bank, 'Umowa pożyczki', mortgage);
  add(bank, 'Umowa dofinansowania', mortgage);
  add(bank, 'Oświadczenie lub zaświadczenie banku do ustanowienia hipoteki', mortgage,
-  'Sprawdź, czy obejmuje roszczenie o przeniesienie hipoteki na opróżnione miejsce hipoteczne.');
+  'Sprawdź, czy obejmuje roszczenie o przeniesienie hipoteki na opróżnione miejsce hipoteczne.', loanDocuments);
  add(bank, 'Promesa banku z aktualnym zadłużeniem i numerem rachunku technicznego do spłaty kredytu', existingBook);
  add(bank, 'Zgoda wierzyciela na wykreślenie hipoteki', existingBook);
 
@@ -1586,16 +1572,13 @@ function setupPropertyDocuments(root, coop, field, land) {
   for (const item of rows) {
    const {row,title,applies}=item;
    row.hidden = !enabled || !applies();
-   if (land) updateLandDocument(item);
-   else item.status=item.select.value;
+   updateDocument(item);
    row.dataset.status = item.status;
    if (!row.hidden && lists[item.status]) lists[item.status].push(title);
   }
-  if (land) {
-   const count=lists.pending.length+lists.received.length;
-   chosen.querySelector('.doc-count').textContent=String(count);
-   chosen.querySelector('.doc-empty').hidden=!!count;
-  }
+  const count=lists.pending.length+lists.received.length;
+  chosen.querySelector('.doc-count').textContent=String(count);
+  chosen.querySelector('.doc-empty').hidden=!!count;
   for (const section of sections) section.hidden = !section.querySelector('.document-row:not([hidden])');
   summary.hidden = !lists.pending.length && !lists.received.length;
   if (summary.hidden) return;
@@ -1618,7 +1601,6 @@ function setupPropertyDocuments(root, coop, field, land) {
  function reset() {
   resetBookNumber();
   for (const item of rows) {
-   if (item.select) item.select.value='';
    item.status='';
    item.automatic=false;
    item.trigger=false;
