@@ -328,6 +328,74 @@ main{position:relative;margin-top:-30px}
  #land .detail-heading button{display:none!important}
  #land .line,#land .summary{break-inside:avoid}
 }
+#openPreferences{position:absolute;z-index:3;top:24px;right:18px;display:flex;align-items:center;gap:8px;color:#fff;border:1px solid #ffffff63;border-radius:10px;background:#102e51e8;font-size:13px;font-weight:600;padding:9px 14px}
+#openPreferences:hover{background:#27517c}
+#openPreferences svg{color:#f5d9a6}
+#settingsDialog{border:0;border-radius:18px;width:min(940px,96vw);max-width:96vw;height:min(800px,92dvh);max-height:96dvh;padding:0;box-shadow:0 20px 70px #07193055;color:#172b47;background:white}
+#settingsDialog::backdrop{background:#0d213c80;backdrop-filter:blur(3px)}
+body:has(#settingsDialog[open]){overflow:hidden}
+.pref-shell{height:100%;display:flex;flex-direction:column}
+.pref-head,.pref-intro,.pref-controls,.pref-controls>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pref-head{padding:20px 24px;color:#fff;background:linear-gradient(112deg,#112c4e,#214f7e)}
+.pref-head h2{color:#fff;font-size:21px;margin:0}
+.pref-head p{margin:4px 0 0;color:#d9e7f6;font-size:13px}
+#prefClose{font:400 25px/1 system-ui;padding:4px 9px;color:white;background:transparent;border:1px solid #ffffff55}
+.pref-body{display:grid;min-height:0;flex:1;grid-template-columns:215px minmax(0,1fr)}
+#prefNav{padding:18px 10px;background:#f3f6fb;border-right:1px solid #e1e7f0;overflow:auto}
+#prefNav button{display:block;width:100%;border:0;background:transparent;text-align:left;border-radius:8px;color:#425777;font-weight:550;padding:12px;margin-bottom:4px;font-size:13px}
+#prefNav button:hover{background:#e8eef7}
+#prefNav button[aria-current=true]{background:#dce9f8;color:#143f71;box-shadow:inset 3px 0 #20568e;font-weight:700}
+#prefCategory{display:none}
+#prefScroll{padding:20px 24px 24px;overflow:auto;overscroll-behavior:contain}
+.pref-intro h3{margin:0;font-size:18px}
+#prefReset,#prefFactory{padding:6px;border:0;background:transparent;color:#345a85;font-size:12px;font-weight:600}
+#prefReset:hover,#prefFactory:hover{text-decoration:underline}
+#prefInfo{font-size:13px;line-height:1.55;color:#596c84;margin:7px 0 14px}
+.pref-group{margin:14px 0 0;padding:14px 16px 16px;border:1px solid #dce5ef;border-radius:12px}
+.pref-group h4{margin:0 0 12px;color:#1c4069;font-size:14px}
+.pref-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;align-items:end}
+.pref-grid label,.pref-grid .pref-number{display:flex;flex-direction:column;gap:5px;font-size:12px;line-height:1.4;font-weight:600;color:#344a65;min-width:0}
+.pref-grid input[type=number]{background:#f9fbfe;color:#162f52;padding:9px 10px;border-radius:8px;font-size:15px;min-width:0}
+.pref-grid .pref-check{flex-direction:row;align-items:center;gap:9px;font-size:13px;cursor:pointer;min-height:40px}
+.pref-check input{flex:none;margin:0}
+.pref-grid .changed{color:#165c94}
+.pref-grid .pref-number{gap:5px}
+.pref-grid .pref-stepper{display:grid;grid-template-columns:37px minmax(0,1fr) 37px;border:1px solid #d5deeb;background:#f9fbfe;border-radius:8px;align-items:stretch}
+.pref-grid .pref-stepper button{border:0;background:#edf3fb;color:#21476d;padding:0;min-height:38px;line-height:1;font-size:19px;border-radius:7px 0 0 7px}
+.pref-grid .pref-stepper button:last-child{border-radius:0 7px 7px 0}
+.pref-grid .pref-stepper button:hover{background:#dce9f8}
+.pref-grid .pref-stepper button:disabled{opacity:.42;cursor:default}
+.pref-grid .pref-stepper input[type=number]{border:0;text-align:center;padding:7px 1px;width:100%;appearance:textfield;border-radius:3px}
+.pref-grid .pref-stepper input::-webkit-inner-spin-button,.pref-grid .pref-stepper input::-webkit-outer-spin-button{appearance:none;margin:0}
+.pref-grid .pref-number.changed .pref-stepper{border-color:#618dbf}
+@media(max-width:420px){.pref-grid .pref-stepper{grid-template-columns:33px minmax(0,1fr) 33px}}
+@media(max-height:500px){#settingsDialog .pref-shell{display:block;overflow-y:auto}#settingsDialog #prefScroll,#settingsDialog #prefNav{overflow:visible}#settingsDialog .pref-foot{position:relative;background:white}}
+.pref-grid .changed input[type=number]{border-color:#618dbf;background:#eef6ff}
+.pref-grid input[aria-invalid=true]{outline:2px solid #ba3535}
+.pref-foot{border-top:1px solid #dfe6ee;padding:12px 20px 16px}
+#prefFeedback{color:#4a627e;font-size:12px;line-height:1.45;margin:0 0 9px}
+#prefFeedback.error{color:#ae2424;font-weight:650}
+.pref-controls button,.save-current{font-size:12px;padding:9px 12px}
+.pref-controls{flex-wrap:wrap}
+#prefToast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);width:max-content;max-width:92vw;z-index:2000;padding:13px 18px;font-size:14px;border-radius:10px;color:white;background:#14395e;box-shadow:0 6px 24px #102f5066}
+@media(max-width:760px){
+ #openPreferences{top:12px;right:12px;padding:8px}
+ #openPreferences span{display:none}
+ #settingsDialog{height:96dvh;border-radius:13px}
+ .pref-head{padding:13px 14px}.pref-head h2{font-size:17px}.pref-head p{font-size:12px}
+ .pref-body{display:flex;flex-direction:column}
+ #prefNav{display:none}#prefCategory{display:block;width:calc(100% - 24px);margin:10px 12px 0;font-weight:650;background:#eff5fc;color:#163f6b;padding:9px;font-size:14px}
+ #prefScroll{padding:12px;flex:1}
+ .pref-intro h3{display:none}#prefReset{padding:0}
+ .pref-group{padding:12px 10px}.pref-grid{gap:10px}
+ .pref-grid input[type=number]{font-size:16px}
+ .pref-foot{padding:9px 12px 12px}
+ .pref-controls{gap:7px}.pref-controls button{padding:7px 9px;font-size:12px;min-height:34px}
+ .pref-controls>div{gap:5px}.pref-controls>div:last-child{width:100%}#prefSave{flex:1}
+ #prefFactory{font-size:11px;padding:4px}
+}
+@media(max-width:380px){.pref-grid .pref-check{font-size:12px}.pref-grid{gap:9px 7px}.pref-controls button{padding-inline:6px}#openPreferences{top:7px;right:8px}}
+@media print{#openPreferences,#settingsDialog,#prefToast,.save-current{display:none!important}}
 </style></head>
 <body><header>
 <svg aria-hidden="true" class="engraving" viewBox="0 0 1440 182" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width=".52"><path d="M-30 50 C200 178 295 194 598 132 S1050 40 1480 160 M-30 53.1 C200 179.35 295 192.75 598 134.7 S1050 36.4 1480 156 M-30 56.2 C200 180.7 295 191.5 598 137.4 S1050 32.8 1480 152 M-30 59.3 C200 182.05 295 190.25 598 140.1 S1050 29.2 1480 148 M-30 62.4 C200 183.4 295 189 598 142.8 S1050 25.6 1480 144 M-30 65.5 C200 184.75 295 187.75 598 145.5 S1050 22 1480 140 M-30 68.6 C200 186.1 295 186.5 598 148.2 S1050 18.4 1480 136 M-30 71.7 C200 187.45 295 185.25 598 150.9 S1050 14.8 1480 132 M-30 74.8 C200 188.8 295 184 598 153.6 S1050 11.2 1480 128 M-30 77.9 C200 190.15 295 182.75 598 156.3 S1050 7.600000000000001 1480 124 M-30 81 C200 191.5 295 181.5 598 159 S1050 4 1480 120 M-30 84.1 C200 192.85 295 180.25 598 161.7 S1050 0.3999999999999986 1480 116 M-30 87.2 C200 194.2 295 179 598 164.4 S1050 -3.200000000000003 1480 112 M-30 90.30000000000001 C200 195.55 295 177.75 598 167.1 S1050 -6.800000000000004 1480 108 M-30 93.4 C200 196.9 295 176.5 598 169.8 S1050 -10.399999999999999 1480 104 M-30 96.5 C200 198.25 295 175.25 598 172.5 S1050 -14 1480 100 M-30 99.6 C200 199.6 295 174 598 175.2 S1050 -17.6 1480 96 M-30 102.7 C200 200.95 295 172.75 598 177.9 S1050 -21.200000000000003 1480 92 M-30 105.80000000000001 C200 202.3 295 171.5 598 180.6 S1050 -24.799999999999997 1480 88 M-30 108.9 C200 203.65 295 170.25 598 183.3 S1050 -28.400000000000006 1480 84 M-30 112 C200 205 295 169 598 186 S1050 -32 1480 80 M-30 115.10000000000001 C200 206.35 295 167.75 598 188.7 S1050 -35.60000000000001 1480 76 M-30 118.2 C200 207.7 295 166.5 598 191.4 S1050 -39.2 1480 72 M-30 121.3 C200 209.05 295 165.25 598 194.1 S1050 -42.8 1480 68 M-30 124.4 C200 210.4 295 164 598 196.8 S1050 -46.400000000000006 1480 64 M-30 127.5 C200 211.75 295 162.75 598 199.5 S1050 -50 1480 60 M-30 130.60000000000002 C200 213.1 295 161.5 598 202.2 S1050 -53.60000000000001 1480 56 M-30 133.7 C200 214.45 295 160.25 598 204.9 S1050 -57.2 1480 52"/></svg>
@@ -347,6 +415,8 @@ main{position:relative;margin-top:-30px}
 <path d="M-19 -14H-9L14 10V-7Q14 -13 8 -13V-14H22V-13Q16 -13 16 -7V20H14L-12 -7V12Q-12 18 -5 18V19H-21V18Q-14 18 -14 12V-9Q-17 -13 -19 -13Z" stroke="none" fill="url(#gold)"/>
 <path d="M-4 26h8M-9 24h18" stroke-width=".7"/>
 </svg>
+<button id="openPreferences" type="button" aria-label="Ustawienia kalkulatora" aria-haspopup="dialog" title="Ustawienia kalkulatora">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" width="19" height="19" aria-hidden="true"><path d="M10 3l.4-1h3.2l.8 2.5 2 .8 2.3-1.1 2.2 2.3-1.1 2.2.9 2 2.3.8v3l-2.5.7-.8 2 1.1 2.3-2.3 2.2-2.3-1.2-2 .8-.7 2.2h-3l-.9-2.5-2-.8-2.2 1-2.3-2.2 1.1-2.4-.8-2L1 14v-3L3.5 10l.9-2-1.1-2.1 2.2-2.2 2.3 1.1 2-.8z" transform="translate(1 0) scale(.91)"/><circle cx="12" cy="11.7" r="3.3"/></svg><span>Ustawienia</span></button>
 <div class="brand-copy"><div class="brand-mark">Notariat<i></i></div><h1>Kalkulator notarialny</h1></div>
 <svg class="portico" viewBox="0 0 760 194" fill="none" stroke="currentColor" stroke-width=".92" stroke-linejoin="round" aria-hidden="true">
 <defs>
@@ -420,15 +490,15 @@ main{position:relative;margin-top:-30px}
 <div class="sectionlabel">Ustawienia czynności i wypisów</div>
 <div class="subpanel" id="nortPanel">
  <h3><label class="switchline"><input type="checkbox" id="nortEnabled" checked aria-controls="nortSettings">Protokół NORT</label></h3>
- <div id="nortSettings"><div class="two"><div class="field"><label for="nortFee">Taksa netto (zł)</label><input id="nortFee" type="number" step="0.01" min="0" value="400"></div><div class="field"><label for="nortPages">Strony jednego wypisu</label><input id="nortPages" type="number" step="1" min="0" value="3"></div></div><div class="hint">Po jednym wypisie dla stawających i jeden dodatkowy.</div></div>
+ <div id="nortSettings"><div class="two"><div class="field"><label for="nortFee">Taksa netto (zł)</label><input id="nortFee" type="number" step="0.01" min="0" value="400"></div><div class="field"><label for="nortPages">Strony jednego wypisu</label><input id="nortPages" type="number" step="1" min="0" value="3"></div></div><div class="hint" id="nortHint">Po jednym wypisie dla stawających i jeden dodatkowy.</div></div>
 </div>
 <div class="subpanel" id="openingPanel">
  <h3><label class="switchline"><input type="checkbox" id="openingEnabled" checked aria-controls="openingSettings">Otwarcie i ogłoszenie testamentu</label></h3>
- <div id="openingSettings"><div class="two"><div class="field"><label for="openingFee">Za testament netto (zł)</label><input id="openingFee" type="number" step="0.01" min="0" value="100"></div><div class="field"><label for="openingPages">Strony jednego wypisu</label><input id="openingPages" type="number" step="1" min="0" value="3"></div></div><div class="hint">Taksa za każdy testament, jeden komplet wypisów dla stawających i sądu. Dodatkowy wypis do protokołu dziedziczenia, jeśli jest sporządzany.</div></div>
+ <div id="openingSettings"><div class="two"><div class="field"><label for="openingFee">Za testament netto (zł)</label><input id="openingFee" type="number" step="0.01" min="0" value="100"></div><div class="field"><label for="openingPages">Strony jednego wypisu</label><input id="openingPages" type="number" step="1" min="0" value="3"></div></div><div class="hint" id="openingHint">Taksa za każdy testament, jeden komplet wypisów dla stawających i sądu. Dodatkowy wypis do protokołu dziedziczenia, jeśli jest sporządzany.</div></div>
 </div>
 <div class="subpanel" id="inheritPanel">
  <h3><label class="switchline"><input type="checkbox" id="inheritEnabled" checked aria-controls="inheritSettings">Protokół dziedziczenia</label></h3>
- <div id="inheritSettings"><div class="two"><div class="field"><label for="inheritFee">Taksa netto (zł)</label><input id="inheritFee" type="number" step="0.01" min="0" value="200"></div><div class="field"><label for="inheritPages">Strony jednego wypisu</label><input id="inheritPages" type="number" step="1" min="0" value="5"></div></div><div class="hint">Po jednym wypisie dla uczestników protokołu.</div></div>
+ <div id="inheritSettings"><div class="two"><div class="field"><label for="inheritFee">Taksa netto (zł)</label><input id="inheritFee" type="number" step="0.01" min="0" value="200"></div><div class="field"><label for="inheritPages">Strony jednego wypisu</label><input id="inheritPages" type="number" step="1" min="0" value="5"></div></div><div class="hint" id="inheritHint">Po jednym wypisie dla uczestników protokołu.</div></div>
 </div>
 <div class="subpanel" id="apdPanel">
  <h3><label class="switchline"><input type="checkbox" id="apdEnabled" checked aria-controls="apdSettings">Akt poświadczenia dziedziczenia (APD)</label></h3>
@@ -468,7 +538,7 @@ main{position:relative;margin-top:-30px}
  <div class="two"><div class="field"><label for="acceptFee">Przyjęcie netto (zł)</label><input id="acceptFee" type="number" step="0.01" min="0" value="150"></div><div class="field"><label for="acceptPages">Strony jednego wypisu</label><input id="acceptPages" type="number" step="1" min="0" value="4"></div></div>
  <div class="two"><div class="field"><label for="rejectFee">Odrzucenie netto (zł)</label><input id="rejectFee" type="number" step="0.01" min="0" value="200"></div><div class="field"><label for="rejectPages">Strony jednego wypisu</label><input id="rejectPages" type="number" step="1" min="0" value="4"></div></div>
  <div class="two"><div class="field"><label for="combinedFee">Art. 1022 KC netto (zł)</label><input id="combinedFee" type="number" step="0.01" min="0" value="150"></div><div class="field"><label for="combinedPages">Strony jednego wypisu</label><input id="combinedPages" type="number" step="1" min="0" value="4"></div></div>
- <div class="hint">Art. 1022 KC – odrzucenie z testamentu i przyjęcie z ustawy. Do każdego odrębnego protokołu doliczane są dwa wypisy.</div>
+ <div class="hint" id="statementsHint">Art. 1022 KC – odrzucenie z testamentu i przyjęcie z ustawy. Do każdego odrębnego protokołu doliczane są dwa wypisy.</div>
 </div>
 <div class="subpanel"><h3>Kopia wierzytelna aktu zgonu</h3>
  <div class="field"><label for="individualCopyPages">Liczba stron jednej kopii</label><input id="individualCopyPages" type="number" step="1" min="0" value="2"></div>
@@ -482,7 +552,7 @@ main{position:relative;margin-top:-30px}
  <div class="summary"><div class="label">Łączny koszt brutto</div><div class="total" id="estateTotal" aria-live="polite">—</div><div class="sub" id="estateNetGross"></div></div>
  <div id="estateWarnings" class="hidden" role="status"></div>
  <div id="estateBreakdown"></div>
- <div class="note">Wypisy i kopie liczone są osobno dla każdego egzemplarza. Pierwsze 10 stron po 12 zł, strony 11–20 po 10 zł, kolejne po 8 zł netto.</div>
+ <div class="note" id="copyPrices">Wypisy i kopie liczone są osobno dla każdego egzemplarza. Pierwsze 10 stron po 12 zł, strony 11–20 po 10 zł, kolejne po 8 zł netto.</div>
 </div>
 </section>
 <section id="reject" class="layout hidden"><div class="panel"><h2>Parametry odrzucenia spadku</h2>
@@ -590,7 +660,28 @@ main{position:relative;margin-top:-30px}
 </div>
 <div class="panel"><div class="print-case-title" id="lPrintTitle"></div><div class="detail-heading"><h2>Szczegółowe rozliczenie</h2><button type="button" class="primary">Podlicz wszystko</button></div><div class="summary"><div class="label">Łączny koszt brutto</div><div class="total" id="lTotal">—</div></div><div id="lBreakdown"></div><div class="actions local-summary-actions"><button type="button" class="primary" id="lReset">Przywróć ustawienia domyślne</button><button type="button" id="lPrint">Drukuj rozliczenie</button></div><div class="note">Taksa maksymalna obliczana jest według § 3 rozporządzenia w sprawie maksymalnych stawek taksy notarialnej w brzmieniu obowiązującym od 5 listopada 2026 r. Sprzedaż lokalu mieszkalnego: połowa stawki na podstawie § 6 pkt 19. Darowizna: zgodnie z przyjętą w kancelarii zasadą pełnej stawki. Opłaty sądowe są poza podstawą VAT.</div></div>
 </section>
-</main><div class="footer">Narzędzie wewnętrzne · wersja 68. Prototyp do testowania. Przed wykorzystaniem w kancelarii należy zweryfikować konkretne czynności, stawki i zasady rozliczania.</div>
+</main><dialog id="settingsDialog" aria-labelledby="prefTitle">
+ <div class="pref-shell">
+  <div class="pref-head"><div><h2 id="prefTitle">Ustawienia kalkulatora</h2><p>Domyślne wartości dla nowych spraw w tej przeglądarce.</p></div><button id="prefClose" type="button" aria-label="Zamknij ustawienia">×</button></div>
+  <div class="pref-body">
+   <nav id="prefNav" aria-label="Kategorie ustawień"></nav>
+   <select id="prefCategory" aria-label="Kategoria ustawień"></select>
+   <div id="prefScroll"><div class="pref-intro"><h3 id="prefHeading"></h3><button type="button" id="prefReset">Przywróć fabryczne w tej sekcji</button></div>
+    <p id="prefInfo"></p><div id="prefFields"></div>
+   </div>
+  </div>
+  <div class="pref-foot">
+   <div id="prefFeedback" role="status"></div>
+   <div class="pref-controls">
+    <div><button type="button" id="prefExport">Eksportuj</button><button type="button" id="prefImport">Importuj</button><input id="prefFile" type="file" accept=".json,application/json" hidden></div>
+    <button type="button" id="prefFactory">Ustawienia fabryczne</button>
+    <div><button type="button" id="prefCancel">Anuluj</button><button type="button" id="prefSave" class="primary">Zapisz ustawienia</button></div>
+   </div>
+  </div>
+ </div>
+</dialog>
+<div id="prefToast" role="status" hidden></div>
+<div class="footer">Narzędzie wewnętrzne · wersja 69. Prototyp do testowania. Przed wykorzystaniem w kancelarii należy zweryfikować konkretne czynności, stawki i zasady rozliczania.</div>
 <script>
 /* Nawigacja kategorii działa niezależnie od inicjalizacji kalkulatorów. */
 (function(){
@@ -618,7 +709,11 @@ main{position:relative;margin-top:-30px}
 })();
 </script>
 <script>
-const $=id=>document.getElementById(id);const money=n=>new Intl.NumberFormat('pl-PL',{style:'currency',currency:'PLN'}).format(Number.isFinite(n)?n:0);const val=id=>Math.max(0,Number((id==='lValue'||id==='lMortgageBase')?String($(id).value).replace(/\./g,'').replace(/\s/g,''):$(id).value)||0);const tier=pages=>{let s=0;for(let i=1;i<=Math.floor(pages);i++)s+=i<=10?12:i<=20?10:8;return s};const line=(name,detail,amount)=>`<div class="line"><div>${name}<span class="detail">${detail}</span></div><strong>${money(amount)}</strong></div>`;
+const $=id=>document.getElementById(id);const money=n=>new Intl.NumberFormat('pl-PL',{style:'currency',currency:'PLN'}).format(Number.isFinite(n)?n:0);const val=id=>Math.max(0,Number((id==='lValue'||id==='lMortgageBase')?String($(id).value).replace(/\./g,'').replace(/\s/g,''):$(id).value)||0);const tier=(pages,area='estate')=>{
+ const n=Math.floor(pages);
+ const cents=id=>Math.round(prefs.get(area,id)*100);
+ return (Math.min(n,10)*cents('first')+Math.min(10,Math.max(0,n-10))*cents('middle')+Math.max(0,n-20)*cents('last'))/100;
+};const line=(name,detail,amount)=>`<div class="line"><div>${name}<span class="detail">${detail}</span></div><strong>${money(amount)}</strong></div>`;
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
 function updatePrintCaseTitle(){const name=$('caseName').value.trim();$('printCaseTitle').textContent=name?'Sprawa spadkowa – '+name:'Sprawa spadkowa'}
@@ -724,10 +819,10 @@ function syncEstateSettings(s,persons){
  $('statementFees').classList.toggle('hidden',s.mode==='none'||s.mode==='past');
  const hasLegacy=persons.some(r=>r.p.role==='windykacyjny');
  const eligible=hasLegacy && s.will!=='no';
- const proposed=eligible?300:200;
+ const proposed=prefs.get('estate',eligible?'legacyFee':'apdFee');
  const offer=eligible||suggestedApdApplied;
  $('apdOffer').classList.toggle('hidden',!offer||val('apdFee')===proposed);
- $('apdMessage').textContent=eligible?'Zapis windykacyjny. Proponowana taksa za APD wynosi 300 zł netto.':'Bez zapisu windykacyjnego możesz wrócić do 200 zł netto.';
+ $('apdMessage').textContent=(eligible?'Zapis windykacyjny. Proponowana taksa za APD wynosi ':'Bez zapisu windykacyjnego możesz wrócić do ')+money(proposed)+' netto.';
  $('applyApd').textContent='Ustaw '+proposed+' zł';
  $('applyApd').onclick=()=>{
   $('apdFee').value=proposed;
@@ -742,7 +837,7 @@ function syncEstateSettings(s,persons){
  for(const [key,label] of Object.entries(apdGroups)){
   const input=$('qty'+key);
   if(key in counts){
-   if(!fixedCounts.has(key))input.value=counts[key];
+   if(!fixedCounts.has(key))input.value=counts[key]*prefs.get('estate','each'+key);
    const button=$('estateForm').querySelector('[data-auto="'+key+'"]');
    button.disabled=!fixedCounts.has(key);
    button.textContent=button.disabled?'Auto':'Przywróć';
@@ -765,8 +860,8 @@ function estateWarnings(s,persons){
  }
  if(s.apd && persons.some(r=>r.pApd)){
   for(const key of fixedCounts){
-   const expected=persons.filter(r=>r.pApd && (r.p.role==='windykacyjny')===(key==='Legatees')).length;
-   if($('apd'+key).checked && val('qty'+key)!==expected)warnings.push(apdGroups[key]+' – ręczna liczba wypisów APD różni się od liczby zaznaczonych osób ('+expected+').');
+   const expected=persons.filter(r=>r.pApd && (r.p.role==='windykacyjny')===(key==='Legatees')).length*prefs.get('estate','each'+key);
+   if($('apd'+key).checked && val('qty'+key)!==expected)warnings.push(apdGroups[key]+' – ręczna liczba wypisów APD różni się od liczby automatycznej ('+expected+').');
   }
  }
  if(s.will==='no'&&s.basis!=='statute')warnings.push('Sprawdź podstawę dziedziczenia. Wybrano brak testamentu.');
@@ -810,12 +905,12 @@ function recalcEstate(){
   const before=net+taxOn(net);
   const unit=feeFor(key);
   const pages=Math.floor(val(key+'Pages'));
-  const rate=tier(pages)*100;
+  const rate=Math.round(tier(pages)*100);
   const copyPages=includeCopy?Math.floor(val('individualCopyPages')):0;
   let html=`<div class="act-block"><div class="act-title">${escapeHtml(title)}</div>`;
   const detail=(key==='opening'?multiplier+' × ':'')+cash(unit)+' netto';
   html+=item('Taksa notarialna',detail,unit*multiplier,'fees');
-  if(copyPages)html+=item('Kopia wierzytelna aktu zgonu',copyPages+' str. · '+money(tier(copyPages))+' netto',tier(copyPages)*100,'copies');
+  if(copyPages)html+=item('Kopia wierzytelna aktu zgonu',copyPages+' str. · '+money(tier(copyPages))+' netto',Math.round(tier(copyPages)*100),'copies');
   if(qty){
    const info=[`${qty} × ${pages} str. · jeden wypis ${cash(rate)} netto`,description,recipientsText].filter(Boolean).join('<br>');
    html+=item('Wypisy',info,rate*qty,'extracts');
@@ -824,9 +919,11 @@ function recalcEstate(){
   rows.push(html+`<div class="line estate-sum"><span>Razem za czynność brutto</span><strong>${cash(gross)}</strong></div></div>`);
  }
  const n=count('n'),o=count('o'),d=count('d'),a=count('pApd');
- if(n)act('Protokół NORT','nort',n+1,n+' dla stawających i 1 dodatkowy');
- if(o)act('Otwarcie i ogłoszenie testamentu','opening',o+1+(d?1:0),
-  o+' dla stawających, 1 dla sądu'+(d?' i 1 do protokołu dziedziczenia':''),
+ const pref=id=>prefs.get('estate',id);
+ const byPerson=(count,key)=>count+' os. × '+pref(key)+' egz.';
+ if(n)act('Protokół NORT','nort',n*pref('nortEach')+pref('nortMore'),byPerson(n,'nortEach')+' · dodatkowe: '+pref('nortMore'));
+ if(o)act('Otwarcie i ogłoszenie testamentu','opening',o*pref('openingEach')+pref('openingCourt')+(d?pref('openingFile'):0),
+  byPerson(o,'openingEach')+' · dla sądu: '+pref('openingCourt')+(d?' · do protokołu dziedziczenia: '+pref('openingFile'):''),
   true,Math.max(1,Math.floor(val('willCount'))));
  const protocols={
   accept:['accept','Przyjęcie spadku'],reject:['reject','Odrzucenie spadku'],
@@ -835,18 +932,18 @@ function recalcEstate(){
  for(const r of persons){
   if(r.method!=='separate'||!protocols[r.action])continue;
   const [key,title]=protocols[r.action];
-  act(title+' – '+(r.p.name.trim()||'Osoba '+r.p.id),key,2,'Dla stawającego i do akt');
+  act(title+' – '+(r.p.name.trim()||'Osoba '+r.p.id),key,pref(key+'Copies'),'Do odrębnego protokołu oświadczenia');
  }
  if(d){
   const included=persons.filter(r=>r.d&&r.method==='included'&&protocols[r.action])
    .map(r=>escapeHtml(r.p.name)+' – '+estateActions[r.action]);
-  act('Protokół dziedziczenia','inherit',d,'Po jednym wypisie dla uczestników',false,1,
+  act('Protokół dziedziczenia','inherit',d*pref('inheritEach')+pref('inheritMore'),byPerson(d,'inheritEach')+' · dodatkowe: '+pref('inheritMore'),false,1,
    included.length?'Oświadczenia w protokole (bez odrębnej taksy i wypisów)<br>'+included.join('<br>'):'');
  }
  if(a)act('Akt poświadczenia dziedziczenia','apd',recipients.reduce((sum,r)=>sum+r.count,0),
   recipients.map(r=>r.label+' × '+r.count).join(' · '),false);
 
- const registry=a && $('registerEnabled').checked?500:0;
+ const registry=a && $('registerEnabled').checked?Math.round(pref('registryRate')*100):0;
  const tax=taxOn(net),gross=net+tax+registry;
  $('estateTotal').textContent=cash(gross);
  $('estateNetGross').textContent=cash(net)+' netto + '+cash(tax)+' VAT'+(registry?' + '+cash(registry)+' za wpis do Rejestru Spadkowego':'');
@@ -882,12 +979,14 @@ function updateEstate(){
  recalcEstate();
 }
 function resetEstate(caseIndex){
+ prefs.activate('estate');
  $('estateForm').reset();
  $('scenarioPicker').open=false;
  people=[];pid=0;
  fixedCounts.clear();
  suggestedApdApplied=false;
  if(caseIndex!==undefined){
+  prefs.mark('estate');
   const [,will,basis,list,mode='now']=estateCases[caseIndex];
   $('hasWill').value=will;
   $('estateBasis').value=basis;
@@ -984,7 +1083,7 @@ function recalcReject(){
  function addProtocol(title,suffix,extraCopy){
   const fee=val('rFee'+suffix);
   const pages=val('rPages'+suffix);
-  const perCopy=tier(pages);
+  const perCopy=tier(pages,'reject');
   const recipients=[
    ['dla stawającego','rParty'+suffix],
    ['dla sądu','rCourt'+suffix]
@@ -1026,13 +1125,14 @@ $('reject').addEventListener('input',event=>{
  if(event.target.matches('input[type="number"],#rCaseName'))recalcReject();
 });
 $('rVariant').onchange=()=>{
- $('rTwoProtocols').checked=$('rVariant').value==='both';
+ $('rTwoProtocols').checked=$('rVariant').value==='both' && prefs.get('reject','second');
  $('rParent').value=$('rParent').defaultValue;
- $('rPages').value=$('rVariant').value==='minor'?5:4;
+ $('rPages').value=prefs.get('reject',$('rVariant').value==='minor'?'minorPages':'rPages');
  recalcReject();
 };
 $('rTwoProtocols').onchange=recalcReject;
 $('rReset').onclick=()=>{
+ prefs.activate('reject');
  $('rCaseName').value='';
  $('rVariant').value='adult';
  $('rTwoProtocols').checked=false;
@@ -1222,8 +1322,9 @@ function setupLand(root, field, recalculate, parseShare) {
    priorCopies = special.map(id => {
     const check = field('lCopy_'+id), qty = field('lQty_'+id), rate = field('lRate_'+id);
     const previous = {check,qty,rate,selected:check.checked,count:qty.value,price:rate.value};
-    check.checked = true;
-    qty.value = id === 'parties' ? '2' : '1';
+    const amount=prefs.get('land',id==='parties'?'conditionalParties':'conditionalPreemption');
+    check.checked = amount>0;
+    qty.value = Math.max(1,amount);
     rate.value = '';
     return previous;
    });
@@ -1237,7 +1338,7 @@ function setupLand(root, field, recalculate, parseShare) {
   }
   if (kind.value === 'transfer') {
    field('lKw').checked = true;
-   field('lCopy_court').checked = true;
+   field('lCopy_court').checked = field('lCopy_court').defaultChecked;
   }
   field('lPccSaleEnabled').checked = true;
   field('lCopy_preemption').nextSibling.textContent = hide ? ' Wypis dla uprawnionego z prawa pierwokupu' :
@@ -1409,7 +1510,7 @@ function setupLand(root, field, recalculate, parseShare) {
   if (gift() && field('lGiftExemptAll').checked) description.push('Zaznaczono zwolnienie z podatku od darowizny');
   root.querySelector('.land-description').textContent = description.join(' · ');
   const notes = [];
-  if (hide) notes.push('½ taksy. Bez wniosku KW i PCC. Domyślnie po jednym wypisie dla sprzedającego, kupującego i uprawnionego z prawa pierwokupu.');
+  if (hide) notes.push('½ taksy. Bez wniosku KW i PCC. Sprawdź liczbę wypisów dla stron i uprawnionego z prawa pierwokupu.');
   else if (staged()) notes.push('½ taksy. Sprawdź wniosek KW oraz PCC od sprzedaży.');
   else notes.push('Pełna taksa. Sprawdź podstawę i datę nabycia oraz '+(gift()?'prawo nabycia':'prawo pierwokupu')+'.');
   if (built()) notes.push('Przy budynku mieszkalnym ustal powierzchnię użytkową i liczbę izb.');
@@ -1449,7 +1550,7 @@ function setupPropertyDocuments(root, coop, field, land) {
  chosen.innerHTML='<h4>Wybrane dokumenty <span class="doc-count" aria-live="polite"></span></h4><p class="doc-empty">Nie wybrano jeszcze dokumentów.</p>';
  checklist.append(chosen);
  checklist.insertAdjacentHTML('beforeend','<h4 class="doc-other">Pozostałe dokumenty</h4>');
- const always = () => true;
+ const autoDoc=(key,rule=()=>true)=>()=>prefs.get(root.id,key) && rule();
  function group(name, collapsible=false) {
   const section = document.createElement(collapsible?'details':'div');
   if (collapsible) section.className='doc-farm';
@@ -1558,29 +1659,29 @@ function setupPropertyDocuments(root, coop, field, land) {
   resetBookNumber = () => {bookNumber.value = '';};
  }
  add(property, 'Dokument potwierdzający podstawę i datę nabycia przez zbywcę', undefined,
-  'Np. akt notarialny, decyzja administracyjna lub postanowienie sądu.', always);
+  'Np. akt notarialny, decyzja administracyjna lub postanowienie sądu.', autoDoc('docBasis'));
  if (coop) {
-  add(property, 'Zaświadczenie spółdzielni mieszkaniowej potwierdzające uprawnienia do lokalu', undefined, '', always);
+  add(property, 'Zaświadczenie spółdzielni mieszkaniowej potwierdzające uprawnienia do lokalu', undefined, '', autoDoc('docCoop'));
   add(property, 'Informacja ze spółdzielni o braku sprzeciwu wobec założenia księgi wieczystej',
    () => field('swBook').value === 'new', 'Może być częścią zaświadczenia spółdzielni.');
  } else {
-  add(property, 'Zaświadczenie z urzędu miasta lub gminy dotyczące rewitalizacji', sale, '', sale,
+  add(property, 'Zaświadczenie z urzędu miasta lub gminy dotyczące rewitalizacji', sale, '', autoDoc('docRev',sale),
    'Sprawdź, czy prawo pierwokupu gminy jest wyłączone, np. przy sprzedaży osobie bliskiej sprzedawcy (art. 109 ust. 3 pkt 1 w zw. z art. 4 pkt 13 UGN).');
  }
  add(property, 'Świadectwo charakterystyki energetycznej', () => sale() && (!land || land.built()),
   '',
-  () => ['sale','conditional'].includes(field('lKind').value) && field('lKind').value);
+  autoDoc('docEnergy',()=>['sale','conditional'].includes(field('lKind').value) && field('lKind').value));
  add(property, 'Zaświadczenie lub zgoda naczelnika urzędu skarbowego (art. 19 ustawy o podatku od spadków i darowizn)',
   undefined, 'Sprawdź podstawę i datę nabycia, zwłaszcza przy dziedziczeniu.');
 
  if (land) {
   const survey = group('Grunt, ewidencja i plan miejscowy');
-  add(survey, 'Zaświadczenie o przeznaczeniu w planie miejscowym, wypis z planu lub zaświadczenie o braku planu z informacją o warunkach zabudowy', undefined, 'Urząd miasta lub gminy', always);
-  add(survey, 'Wypis z rejestru gruntów', undefined, 'Starostwo powiatowe', always);
-  add(survey, 'Wypis z kartoteki budynków', land.built, 'Starostwo powiatowe', land.built);
-  add(survey, 'Wyrys z mapy ewidencyjnej', undefined, 'Przy odłączeniu działki lub podziale geodezyjnym nieujawnionym w KW.', land.detached);
+  add(survey, 'Zaświadczenie o przeznaczeniu w planie miejscowym, wypis z planu lub zaświadczenie o braku planu z informacją o warunkach zabudowy', undefined, 'Urząd miasta lub gminy', autoDoc('docPlan'));
+  add(survey, 'Wypis z rejestru gruntów', undefined, 'Starostwo powiatowe', autoDoc('docLand'));
+  add(survey, 'Wypis z kartoteki budynków', land.built, 'Starostwo powiatowe', autoDoc('docBuilding',land.built));
+  add(survey, 'Wyrys z mapy ewidencyjnej', undefined, 'Przy odłączeniu działki lub podziale geodezyjnym nieujawnionym w KW.', autoDoc('docMap',land.detached));
   add(survey, 'Kopia mapy ewidencyjnej');
-  add(survey, 'Zaświadczenie wydane w trybie ustawy o lasach', undefined, 'Starostwo powiatowe', sale,
+  add(survey, 'Zaświadczenie wydane w trybie ustawy o lasach', undefined, 'Starostwo powiatowe', autoDoc('docForest',sale),
    'Sprawdź wyłączenia z art. 37a ust. 4 ustawy o lasach, np. gdy nabywcą jest małżonek zbywcy, jego krewny lub powinowaty w granicach wskazanych w pkt 1.');
   add(survey, 'Prawomocna decyzja zatwierdzająca projekt podziału nieruchomości', undefined, 'Urząd miasta lub gminy');
   add(survey, 'Mapa do celów projektowych', undefined, 'Podział do korzystania lub ustanowienie służebności gruntowych.');
@@ -1605,11 +1706,11 @@ function setupPropertyDocuments(root, coop, field, land) {
  const bank = group('Finansowanie i hipoteka');
  const mortgage = () => !land?.conditional() && (!coop || field('swBook').value !== 'none') && hasMortgage(field);
  const loanDocuments = () => mortgage() && field('lMortgageBank').checked;
- add(bank, 'Umowa kredytu', mortgage, '', loanDocuments);
+ add(bank, 'Umowa kredytu', mortgage, '', autoDoc('docCredit',loanDocuments));
  add(bank, 'Umowa pożyczki', mortgage);
  add(bank, 'Umowa dofinansowania', mortgage);
  add(bank, 'Oświadczenie lub zaświadczenie banku do ustanowienia hipoteki', mortgage,
-  'Sprawdź, czy obejmuje roszczenie o przeniesienie hipoteki na opróżnione miejsce hipoteczne.', loanDocuments);
+  'Sprawdź, czy obejmuje roszczenie o przeniesienie hipoteki na opróżnione miejsce hipoteczne.', autoDoc('docBank',loanDocuments));
  add(bank, 'Promesa banku z aktualnym zadłużeniem i numerem rachunku technicznego do spłaty kredytu', existingBook);
  add(bank, 'Zgoda wierzyciela na wykreślenie hipoteki', existingBook);
 
@@ -1696,7 +1797,7 @@ function bindPropertyCalculator(root,coop){
    const switching=$(id).checked && other.checked;
    if ($(id).checked) other.checked=false;
    if (lienId && !switching) toggleMortgageCheck(lienId,hasMortgage($));
-   toggleMortgageCheck('lCopy_bank',$('lMortgageBank').checked);
+   toggleMortgageCheck('lCopy_bank',$('lMortgageBank').checked && prefs.get(root.id,'bankCopy'));
   });
  }
  const alternative=$('lMortgageValue');
@@ -1751,7 +1852,7 @@ function bindPropertyCalculator(root,coop){
   $('swOpen').checked=opening;
   $('swRight').checked=on;
   $('lKw').checked=on;
-  $('lCopy_court').checked=on;
+  $('lCopy_court').checked=on && $('lCopy_court').defaultChecked;
   $('lCourtManual').value='';
   if(!on){
    autoMortgageChecks.clear();
@@ -2077,8 +2178,8 @@ function recalcLocals(){
   taxes.push(add('PCC od hipoteki',base>0?'0,1% od kwoty wierzytelności '+money(base)+' · art. 7 ust. 1 pkt 7 lit. a ustawy o PCC':'Wierzytelność o wysokości nieustalonej · art. 7 ust. 1 pkt 7 lit. b ustawy o PCC',pcc));
  }
  root.querySelectorAll('.copy-check').forEach(x=>{if(!x.checked || (isLand && x.closest('.copy-option').hidden))return;const id=fieldKey(x).replace('lCopy_','');if(!isBook() && (id==='court'||id==='bank'))return;const qty=Math.max(1,Math.floor(Number($('lQty_'+id).value)||1)),raw=$('lRate_'+id).value.trim(),rate=raw===''?val('lCopyFee'):Math.max(0,Number(raw)||0),amount=qty*rate;const names={parties:'strony czynności',court:'sąd wieczystoksięgowy',starostwo:'starostwo / EGiB',gmina:'gmina',coop:'spółdzielnia mieszkaniowa',kas:'Szef KAS',mswia:'MSWiA',bank:'bank',preemption:land?.conditional()?'uprawniony z prawa pierwokupu':land?'uprawniony z prawa pierwokupu lub nabycia':'uprawniony z prawa pierwokupu',other:'inny / dodatkowy'};copies.push(add('Wypis – '+names[id],qty>1?`${qty} × ${money(rate)} netto`:'',amount));});
- if(!land?.conditional() && $('lForeign').checked){extras.push(add('Elektroniczne umieszczenie wypisu do MSWiA','',5));}
- if(!land?.conditional() && $('lKasCrewan').checked){extras.push(add('Umieszczenie wypisu w CREWAN','',5));}
+ if(!land?.conditional() && $('lForeign').checked){extras.push(add('Elektroniczne umieszczenie wypisu do MSWiA','',prefs.get(root.id,'foreignRate')));}
+ if(!land?.conditional() && $('lKasCrewan').checked){extras.push(add('Umieszczenie wypisu w CREWAN','',prefs.get(root.id,'crewanRate')));}
  const manual=isBook()?$('lCourtManual').value.trim():'';
  if(manual!==''){
   courts.push(add('Łączna kwota wpisana ręcznie',landResult?.warning || 'Zastępuje zaznaczone pozycje',val('lCourtManual')));
@@ -2237,6 +2338,7 @@ $('lCourtOptions').addEventListener('click',e=>{
 
 
  function resetLocalCalculator(){
+  prefs.activate(root.id);
   documents.reset();
   autoMortgageChecks.clear();
   $('lMortgagePart').value='2';
@@ -2277,10 +2379,388 @@ $('lCourtOptions').addEventListener('click',e=>{
  recalcLocals();
  return recalcLocals;
 }
-updateEstate();
-recalcReject();
+// Wyłącznie jawnie zdefiniowane parametry. Brak pól tekstowych i danych sprawy.
+function createPreferences(){
+ const storageKey='kalkulator-notarialny.preferences.v1';
+ const titles={general:'Ogólne',estate:'Sprawy spadkowe',reject:'Odrzucenie spadku',locals:'Lokale mieszkalne',swpl:'SWPL',land:'Nieruchomości gruntowe'};
+ const areas=Object.keys(titles).slice(1);
+ const prefixes={estate:'',reject:'',locals:'',swpl:'sw-',land:'land-'};
+ const resets={estate:'resetEstate',reject:'rReset',locals:'lReset',swpl:'sw-lReset',land:'land-lReset'};
+ const fields=[],factory={},live={},busy=new Set();
+ const get=(area,key)=>live[area][key];
+ const group=(page,label)=>({page,label});
+ function option(area,category,id,label,initial,kind='money',max){
+  const element=initial===undefined?$(prefixes[area]+id):null;
+  if(initial===undefined){
+   if(!element)throw Error('Brak pola ustawień '+id);
+   if(element.type==='checkbox'){kind='bool';initial=element.defaultChecked}
+   else initial=Number(element.defaultValue);
+  }
+  const key=area+'.'+id;
+  fields.push({area,category,id,key,label,element,kind,min:element?Number(element.min)||0:0,max:max??(kind==='count'?9999:9999999.99)});
+  factory[key]=initial;
+ }
+ const taxes=group('general','VAT w poszczególnych kategoriach (%)');
+ for(const a of areas)option(a,taxes,a==='estate'?'vat':a==='reject'?'rVat':'lVat',titles[a],undefined,'money',100);
+ const shared=group('general','Opłaty poza VAT (zł)');
+ option('estate',shared,'registryRate','Rejestr Spadkowy',5);
+ option('general',shared,'crewanRate','Umieszczenie wypisu w CREWAN',5);
+ option('general',shared,'foreignRate','Wypis elektroniczny do MSWiA',5);
+ const pageRates=group('general','Spadki i odrzucenie spadku · strona wypisu netto (zł)');
+ for(const [key,label,price] of [['first','Strony 1–10',12],['middle','Strony 11–20',10],['last','Od 21. strony',8]])option('general',pageRates,key,label,price);
+ function addArea(area){
+  let current;
+  const section=label=>{current=group(area,label)};
+  const add=(id,label,initial,kind)=>option(area,current,id,label,initial,kind);
+  const number=(id,label,initial)=>add(id,label,initial,'count');
+  const flag=(id,label,initial=true)=>add(id,label,initial,'bool');
+  if(area==='estate'){
+   section('Wypisy protokołów');
+   number('inheritEach','Dziedziczenie · na uczestnika',1);
+   number('inheritMore','Dziedziczenie · dodatkowe',0);
+   number('nortEach','NORT · na stawającego',1);
+   number('nortMore','NORT · dodatkowe',1);
+   number('openingEach','Otwarcie testamentu · na stawającego',1);
+   number('openingCourt','Otwarcie testamentu · dla sądu',1);
+   number('openingFile','Otwarcie · do protokołu dziedziczenia',1);
+   section('Wypisy aktu poświadczenia dziedziczenia (APD)');
+   for(const [key,label] of Object.entries(apdGroups)){
+    add('apd'+key,label);
+    if(['Heirs','Legatees'].includes(key))number('each'+key,'Na osobę z tej grupy',1);
+    else number('qty'+key,'Liczba wypisów');
+   }
+   section('Odrębne protokoły oświadczeń · wypisy na protokół');
+   for(const [key,label] of [['accept','Przyjęcie spadku'],['reject','Odrzucenie spadku'],['combined','Art. 1022 KC']])number(key+'Copies',label,2);
+   section('Kopia wierzytelna aktu zgonu');
+   number('individualCopyPages','Liczba stron kopii');
+   section('Czynności uwzględniane domyślnie');
+   for(const [id,title] of [['nort','Protokół NORT'],['opening','Otwarcie testamentu'],['inherit','Protokół dziedziczenia'],['apd','APD'],['register','Wpis do Rejestru Spadkowego']])add(id+'Enabled',title);
+   section('Taksa netto (zł) i strony jednego wypisu');
+   for(const [id,title] of [['nort','NORT'],['opening','Za testament'],['inherit','Protokół dziedziczenia'],['apd','APD'],['accept','Przyjęcie spadku'],['reject','Odrzucenie spadku'],['combined','Art. 1022 KC']]){
+    add(id+'Fee',title+' · netto');
+    number(id+'Pages',title+' · strony');
+   }
+   add('legacyFee','APD z zapisem windykacyjnym · sugestia',300);
+   return;
+  }
+  if(area==='reject'){
+   section('Pierwszy lub jedyny protokół');
+   add('rFee','Taksa netto (zł)');
+   number('rPages','Strony wypisu · pełnoletni');
+   number('minorPages','Strony wypisu · w imieniu małoletniego',5);
+   number('rParty','Wypisy dla stawającego');
+   number('rCourt','Wypisy dla sądu');
+   section('W imieniu własnym i małoletniego');
+   flag('second','Domyślnie dwa protokoły');
+   number('rParent','Wypisy do drugiego protokołu');
+   add('rFee2','Drugi protokół · taksa netto (zł)');
+   number('rPages2','Drugi protokół · strony wypisu');
+   number('rParty2','Wypisy dla stawającego');
+   number('rCourt2','Wypisy dla sądu');
+   section('Kopia wierzytelna · oba protokoły');
+   number('rCopyPages','Liczba stron kopii');
+   add('rCopyRate','Za stronę netto (zł)');
+   return;
+  }
+  section('Wynagrodzenie netto (zł)');
+  add('lCopyFee','Jeden wypis');
+  add('lKwFee','Wniosek do KW');
+  add('lMortgageFee','Ręczna taksa za hipotekę');
+  section('Wypisy · odbiorcy i liczby egzemplarzy');
+  const targets={parties:'Strony czynności',court:'Sąd wieczystoksięgowy',...(area==='swpl'?{coop:'Spółdzielnia'}:{starostwo:'Starostwo'}),...(area==='land'?{gmina:'Gmina'}:{}),kas:'Szef KAS',mswia:'MSWiA',preemption:'Uprawniony z prawa pierwokupu',other:'Dodatkowy wypis'};
+  for(const [id,name] of Object.entries(targets)){
+   add('lCopy_'+id,name);
+   number('lQty_'+id,'Liczba wypisów');
+  }
+  flag('bankCopy','Wypis przy hipotece bankowej');
+  number('lQty_bank','Wypisy dla banku');
+  add('lKasCrewan','Uwzględniaj CREWAN');
+  if(area==='land'){
+   section('Umowa warunkowa · wypisy');
+   number('conditionalParties','Łącznie dla stron',2);
+   number('conditionalPreemption','Dla uprawnionego',1);
+  }
+  section('Dokumenty automatycznie oznaczane jako „Do otrzymania”');
+  flag('docBasis','Podstawa nabycia');
+  if(area==='swpl')flag('docCoop','Zaświadczenie spółdzielni');
+  else flag('docRev','Rewitalizacja przy sprzedaży');
+  flag('docEnergy','Świadectwo energetyczne przy sprzedaży');
+  flag('docCredit','Umowa kredytu przy hipotece bankowej');
+  flag('docBank','Oświadczenie banku przy hipotece bankowej');
+  if(area==='land'){
+   flag('docPlan','Plan miejscowy');
+   flag('docLand','Wypis z rejestru gruntów');
+   flag('docBuilding','Kartoteka budynków przy zabudowie');
+   flag('docMap','Wyrys przy odłączeniu');
+   flag('docForest','Zaświadczenie o lasach przy sprzedaży');
+  }
+ }
+ for(const a of areas)addArea(a);
+ const dialog=$('settingsDialog');
+ const descriptions={
+  general:'Stawki VAT ustawiasz oddzielnie. CREWAN i MSWiA dotyczą trzech kategorii nieruchomości. W sprawach spadkowych stawki za strony obejmują również kopie wierzytelne.',
+  estate:'Liczba wypisów rośnie wraz z liczbą uczestników. Wpisz 0, aby pominąć dany wypis. Możesz też zmienić liczbę wypisów APD w pojedynczej sprawie.',
+  reject:'Dla każdego protokołu możesz ustalić własne wypisy. Liczba stron kopii aktu zgonu jest wspólna dla obu.',
+  locals:'Ustawienia dotyczą sprzedaży i darowizny lokalu. Dokumenty pojawią się tylko przy odpowiednim rodzaju czynności.',
+  swpl:'Ustawienia dotyczą sprzedaży i darowizny SWPL. Wniosek i wypis do sądu mają zastosowanie przy istniejącej lub zakładanej KW.',
+  land:'W umowie warunkowej obowiązują osobne liczby wypisów. Dokumenty zależą także od zabudowy działki i odłączenia z KW.'
+ };
+ function valid(f,v){
+  if(f.kind==='bool')return typeof v==='boolean';
+  return Number.isFinite(v) && v>=f.min && v<=f.max &&
+   (f.kind==='count'?Number.isInteger(v):Number(v.toFixed(2))===v);
+ }
+ function decode(text){
+  const obj=JSON.parse(text);
+  if(!obj || obj.format!=='kalkulator-notarialny' || obj.version!==1 || !obj.values ||
+     typeof obj.values!=='object' || Array.isArray(obj.values) ||
+     Object.keys(obj).some(k=>!['format','version','values'].includes(k)) ||
+     !Object.keys(obj.values).length || Object.keys(obj.values).some(k=>!Object.hasOwn(factory,k)))throw Error();
+  const values={...factory};
+  for(const f of fields)if(Object.hasOwn(obj.values,f.key)){
+   const v=obj.values[f.key];
+   if(!valid(f,v))throw Error();
+   values[f.key]=v;
+  }
+  return values;
+ }
+ const encode=values=>JSON.stringify({format:'kalkulator-notarialny',version:1,values},null,2);
+ let saved={...factory}, draft, current, storageProblem=false, toastTimer;
+ try{
+  const raw=localStorage.getItem(storageKey);
+  if(raw!==null)saved=decode(raw);
+ }catch{storageProblem=true}
+ function toast(message){
+  clearTimeout(toastTimer);
+  $('prefToast').textContent=message;
+  $('prefToast').hidden=false;
+  toastTimer=setTimeout(()=>$('prefToast').hidden=true,6500);
+ }
+ function feedback(message,error=false){
+  $('prefFeedback').textContent=message;
+  $('prefFeedback').classList.toggle('error',error);
+ }
+ function activate(area){
+  busy.delete(area);
+  const values=live[area]={};
+  for(const f of fields){
+   if(f.area!==area && f.area!=='general')continue;
+   const value=values[f.id]=saved[f.key];
+   if(!f.element)continue;
+   if(f.kind==='bool')f.element.defaultChecked=f.element.checked=value;
+   else f.element.defaultValue=f.element.value=String(value);
+  }
+  const short=n=>String(n).replace('.',',')+' zł';
+  if(area==='estate'){
+   $('registerEnabled').nextSibling.textContent='Wpis do Rejestru Spadkowego · '+short(values.registryRate);
+   $('copyPrices').textContent='Wypisy i kopie liczone są osobno dla każdego egzemplarza. Pierwsze 10 stron po '+short(values.first)+', strony 11–20 po '+short(values.middle)+', kolejne po '+short(values.last)+' netto.';
+   $('nortHint').textContent='Wypisy na stawającego: '+values.nortEach+' · dodatkowe: '+values.nortMore+'.';
+   $('openingHint').textContent='Taksa za każdy testament. Jeden komplet wypisów. Na stawającego: '+values.openingEach+', dla sądu: '+values.openingCourt+', do sporządzanego protokołu dziedziczenia: '+values.openingFile+'.';
+   $('inheritHint').textContent='Wypisy na uczestnika: '+values.inheritEach+' · dodatkowe: '+values.inheritMore+'.';
+   $('statementsHint').textContent='Wypisy do odrębnych protokołów. Przyjęcie: '+values.acceptCopies+', odrzucenie: '+values.rejectCopies+', art. 1022 KC: '+values.combinedCopies+'.';
+  }else if(area!=='reject'){
+   const el=id=>$(prefixes[area]+id);
+   el('lMortgageClear').textContent='Wróć do '+short(values.lMortgageFee);
+   el('lKasCrewan').nextSibling.textContent=' Dolicz '+short(values.crewanRate)+' za umieszczenie wypisu w CREWAN (Szef KAS)';
+   el('lForeign').nextSibling.textContent=' Dolicz '+short(values.foreignRate)+' za elektroniczne umieszczenie wypisu do MSWiA';
+   el('lForeign').defaultChecked=el('lForeign').checked=values.lCopy_mswia;
+  }
+ }
+ function render(page){
+  current=page;
+  $('prefHeading').textContent=titles[page];
+  $('prefInfo').textContent=descriptions[page];
+  $('prefCategory').value=page;
+  for(const btn of $('prefNav').children)btn.setAttribute('aria-current',String(btn.dataset.page===page));
+  const content=$('prefFields');
+  content.replaceChildren();
+  let grid,last;
+  for(const f of fields.filter(f=>f.category.page===page)){
+   if(f.category!==last){
+    const group=document.createElement('section');
+    group.className='pref-group';
+    const title=document.createElement('h4');
+    title.textContent=f.category.label;
+    grid=document.createElement('div');
+    grid.className='pref-grid';
+    group.append(title,grid);
+    content.append(group);
+    last=f.category;
+   }
+   const count=f.kind==='count';
+   const label=document.createElement(count?'div':'label');
+   const input=document.createElement('input');
+   input.dataset.pref=f.key;
+   input.setAttribute('aria-label',f.category.label+' – '+f.label);
+   const bool=f.kind==='bool';
+   if(bool){
+    input.type='checkbox';
+    input.checked=draft[f.key];
+    label.className='pref-check';
+    label.append(input,f.label);
+   }else{
+    input.type='number';input.required=true;
+    input.min=f.min;input.max=f.max;
+    input.step=f.kind==='count'?'1':'0.01';
+    input.inputMode=f.kind==='count'?'numeric':'decimal';
+    input.value=Number.isFinite(draft[f.key])?draft[f.key]:'';
+    if(count){
+     label.className='pref-number';
+     input.id='pref-'+f.key.replace('.','-');
+     const name=document.createElement('label');
+     name.htmlFor=input.id;
+     name.textContent=f.label;
+     const controls=document.createElement('div');
+     controls.className='pref-stepper';
+     function step(delta){
+      const btn=document.createElement('button');
+      btn.type='button';
+      btn.textContent=delta<0?'−':'+';
+      btn.setAttribute('aria-label',(delta<0?'Zmniejsz':'Zwiększ')+' – '+f.label);
+      btn.onclick=()=>{
+       const n=Number.isFinite(input.valueAsNumber)?Math.round(input.valueAsNumber):f.min;
+       input.value=Math.max(f.min,Math.min(f.max,n+delta));
+       input.dispatchEvent(new Event('input',{bubbles:true}));
+      };
+      return btn;
+     }
+     controls.append(step(-1),input,step(1));
+     label.append(name,controls);
+    }else label.append(f.label,input);
+   }
+   function paint(){
+    label.classList.toggle('changed',draft[f.key]!==saved[f.key]);
+    if(count){
+     input.previousElementSibling.disabled=input.valueAsNumber<=f.min;
+     input.nextElementSibling.disabled=input.valueAsNumber>=f.max;
+    }
+    input.setAttribute('aria-invalid',String(!valid(f,draft[f.key])));
+   }
+   input.oninput=()=>{
+    draft[f.key]=bool?input.checked:input.valueAsNumber;
+    paint();
+    feedback('Zmiany zostaną zastosowane po zapisaniu.');
+   };
+   paint();
+   grid.append(label);
+  }
+  $('prefScroll').scrollTop=0;
+ }
+ function validate(){
+  const bad=fields.find(f=>!valid(f,draft[f.key]));
+  if(!bad)return true;
+  render(bad.category.page);
+  feedback(bad.category.label+' · '+bad.label+' — wpisz '+(bad.kind==='count'?'liczbę całkowitą':'liczbę z maksymalnie dwoma miejscami po przecinku')+' od '+bad.min+' do '+bad.max+'.',true);
+  $('prefFields').querySelector('[aria-invalid=true]')?.focus();
+  return false;
+ }
+ function open(area,capture=false){
+  draft={...saved};
+  if(capture){
+   const conditional=area==='land' && $('land-lKind').value==='conditional';
+   for(const f of fields){
+    if(f.area!==area || !f.element)continue;
+    if(area==='swpl' && $('sw-swBook').value==='none' && f.id==='lCopy_court')continue;
+    if(area==='land' && conditional && /^(lQty|lCopy)_/.test(f.id))continue;
+    if(f.id==='rPages' && $('rVariant').value==='minor')continue;
+    if(f.id==='lMortgageFee' && f.element.disabled)continue;
+    if(f.id==='apdFee' && suggestedApdApplied)continue;
+    draft[f.key]=f.kind==='bool'?f.element.checked:f.element.valueAsNumber;
+   }
+   if(area==='reject'){
+    if($('rVariant').value==='minor')draft['reject.minorPages']=$('rPages').valueAsNumber;
+    if($('rVariant').value==='both')draft['reject.second']=$('rTwoProtocols').checked;
+   }
+   if(conditional){
+    for(const [id,key] of [['parties','conditionalParties'],['preemption','conditionalPreemption']])
+     draft['land.'+key]=$('land-lCopy_'+id).checked?$('land-lQty_'+id).valueAsNumber:0;
+   }
+  }
+  feedback(storageProblem?'Nie udało się odczytać ustawień. Użyto wartości fabrycznych.':capture?
+   'Przeniesiono stawki, liczby i opcje z formularza. Sprawdź je przed zapisem. Dane sprawy i statusy dokumentów pominięto.':
+   'Rozpoczęte sprawy pozostaną bez zmian. Eksport obejmuje wartości z panelu, bez danych klientów.',storageProblem);
+  render(area);
+  dialog.showModal();
+ }
+ for(const [page,name] of Object.entries(titles)){
+  const btn=document.createElement('button');
+  btn.type='button';btn.dataset.page=page;btn.textContent=name;btn.onclick=()=>render(page);
+  $('prefNav').append(btn);
+  $('prefCategory').add(new Option(name,page));
+ }
+ $('prefCategory').onchange=e=>render(e.target.value);
+ $('openPreferences').onclick=()=>open(document.querySelector('.tab.active')?.dataset.tab||'estate');
+ $('prefClose').onclick=$('prefCancel').onclick=()=>dialog.close();
+ $('prefReset').onclick=()=>{
+  for(const f of fields)if(f.category.page===current)draft[f.key]=factory[f.key];
+  render(current);
+  feedback('Przywrócono wartości fabryczne tej sekcji w podglądzie. Zapisz, aby je zachować.');
+ };
+ $('prefFactory').onclick=()=>{
+  draft={...factory};
+  render(current);
+  feedback('Wszystkie sekcje mają teraz wartości fabryczne. Zapisz, aby je przywrócić, lub anuluj.');
+ };
+ $('prefExport').onclick=()=>{
+  if(!validate())return;
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([encode(draft)],{type:'application/json'}));
+  link.download='ustawienia-kalkulatora-'+new Date().toISOString().slice(0,10)+'.json';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+  feedback('Przygotowano kopię ustawień z panelu. Na innym urządzeniu wybierz „Importuj”, a następnie „Zapisz ustawienia”.');
+ };
+ $('prefImport').onclick=()=>$('prefFile').click();
+ $('prefFile').onchange=async e=>{
+  const file=e.target.files[0];e.target.value='';
+  if(!file)return;
+  const previous=draft;
+  try{
+   if(file.size>100000)throw Error();
+   const values=decode(await file.text());
+   if(previous!==draft || !dialog.open)return;
+   draft=values;
+   render(current);
+   feedback('Wczytano kopię do podglądu. Sprawdź ustawienia i zapisz je lub anuluj.');
+  }catch{feedback('Nie można wczytać tej kopii. Wybierz poprawny plik JSON wyeksportowany z kalkulatora.',true)}
+ };
+ $('prefSave').onclick=()=>{
+  if(!validate())return;
+  try{
+   localStorage.setItem(storageKey,encode(draft));
+  }catch{feedback('Przeglądarka nie zapisała ustawień. Zezwól na zapis danych tej witryny lub wyeksportuj kopię do pliku.',true);return}
+  const changed=areas.filter(a=>fields.some(f=>(f.area===a||f.area==='general')&&saved[f.key]!==draft[f.key]));
+  saved={...draft};storageProblem=false;
+  dialog.close();
+  let deferred=false;
+  for(const a of changed){
+   if(busy.has(a)){deferred=true;continue}
+   $(resets[a]).click();
+  }
+  toast(deferred?'Zapisano. W rozpoczętej sprawie nowe wartości pojawią się po przywróceniu ustawień domyślnych lub ponownym otwarciu strony.':'Zapisano ustawienia w tej przeglądarce.');
+ };
+ for(const a of areas){
+  const section=$(a);
+  activate(a);
+  for(const event of ['input','change'])section.addEventListener(event,()=>busy.add(a),true);
+  section.addEventListener('click',e=>{
+   const button=e.target.closest('button');
+   if(button && button.id!==resets[a] && !button.classList.contains('save-current'))busy.add(a);
+  },true);
+  const button=document.createElement('button');
+  button.type='button';button.className='save-current';button.textContent='Zapisz jako domyślne';
+  button.onclick=()=>open(a,true);
+  $(resets[a]).parentNode.append(button);
+ }
+ if(storageProblem)toast('Nie udało się odczytać ustawień. Użyto wartości fabrycznych.');
+ return {get,activate,mark:a=>busy.add(a)};
+}
+
 const cooperativeRoot=createCooperativeSection();
 const landRoot=createLandSection();
+const prefs=createPreferences();
+updateEstate();
+recalcReject();
 const recalcLocals=bindPropertyCalculator(document.getElementById('locals'),false);
 const recalcSwpl=bindPropertyCalculator(cooperativeRoot,true);
 const recalcLand=bindPropertyCalculator(landRoot,false);
