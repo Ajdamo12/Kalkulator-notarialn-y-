@@ -679,7 +679,7 @@ body:has(#settingsDialog[open]){overflow:hidden}
 
 <div class="note">Ustanowienie odrębnej własności lokalu jest uwzględnione jako rodzaj czynności, ale jego sposób naliczania taksy i opłat wymaga osobnego dopracowania. Na razie kalkulator nie wylicza automatycznie tej czynności.</div>
 </div>
-<div class="panel"><div class="print-case-title" id="lPrintTitle"></div><div class="detail-heading"><h2>Szczegółowe rozliczenie</h2><button type="button" class="primary">Podlicz wszystko</button></div><div class="summary"><div class="label">Łączny koszt brutto</div><div class="total" id="lTotal">—</div></div><div id="lBreakdown"></div><div class="actions local-summary-actions"><button type="button" class="primary" id="lReset">Przywróć ustawienia domyślne</button><button type="button" id="lPrint">Drukuj rozliczenie</button></div><div class="note">Taksa maksymalna obliczana jest według § 3 rozporządzenia w sprawie maksymalnych stawek taksy notarialnej w brzmieniu obowiązującym od 5 listopada 2026 r. Sprzedaż lokalu mieszkalnego: połowa stawki na podstawie § 6 pkt 19. Darowizna: zgodnie z przyjętą w kancelarii zasadą pełnej stawki. Opłaty sądowe są poza podstawą VAT.</div></div>
+<div class="panel"><div class="print-case-title" id="lPrintTitle"></div><div class="detail-heading"><h2>Szczegółowe rozliczenie</h2><button type="button" class="primary">Podlicz wszystko</button></div><div class="summary"><div class="label">Łączny koszt brutto</div><div class="total" id="lTotal" aria-live="polite">—</div></div><div id="lBreakdown"></div><div class="actions local-summary-actions"><button type="button" class="primary" id="lReset">Przywróć ustawienia domyślne</button><button type="button" id="lPrint">Drukuj rozliczenie</button></div><div class="note">Taksa maksymalna obliczana jest według § 3 rozporządzenia w sprawie maksymalnych stawek taksy notarialnej w brzmieniu obowiązującym od 5 listopada 2026 r. Sprzedaż lokalu mieszkalnego: połowa stawki na podstawie § 6 pkt 19. Darowizna: zgodnie z przyjętą w kancelarii zasadą pełnej stawki. Opłaty sądowe są poza podstawą VAT.</div></div>
 </section>
 </main><dialog id="settingsDialog" aria-labelledby="prefTitle">
  <div class="pref-shell">
@@ -702,7 +702,7 @@ body:has(#settingsDialog[open]){overflow:hidden}
  </div>
 </dialog>
 <div id="prefToast" role="status" hidden></div>
-<div class="footer">Narzędzie wewnętrzne · wersja 70. Prototyp do testowania. Przed wykorzystaniem w kancelarii należy zweryfikować konkretne czynności, stawki i zasady rozliczania.</div>
+<div class="footer">Narzędzie wewnętrzne · wersja 71. Prototyp do testowania. Przed wykorzystaniem w kancelarii należy zweryfikować konkretne czynności, stawki i zasady rozliczania.</div>
 <script>
 /* Nawigacja kategorii działa niezależnie od inicjalizacji kalkulatorów. */
 (function(){
@@ -2186,18 +2186,20 @@ function recalcLocals(){
  if(!isLand) $('ownershipFraction').classList.toggle('hidden',!ownershipEntry.checked || kind==='establish');
  if(kind==='establish'){$('lBreakdown').innerHTML='<div class="note">Ta czynność zostanie dopracowana osobno. Na razie kalkulacja nie jest wykonywana.</div>';$('lTotal').textContent='Do ustalenia';return;}
  const landResult = land?.calculate(value, $('lCourtManual').value !== '');
+ const limitNeeded=maxFee>15000;
  if(extended){
   if(coop) setSwDescription();
-  const limitNeeded=maxFee>15000;
   $('swLimit').classList.toggle('hidden',!limitNeeded);
   $('lCourtOptions').classList.toggle('hidden',$('lCourtManual').value!=='');
   $('lPccSaleDisplay').disabled=!$('lPccSaleEnabled').checked;
-  if(swAmount($('lValue'))===null||!value){
-   if(!localPccManual)$('lPccSaleDisplay').value='';
-   $('lGiftTaxAmount').textContent='—';
-   $('lGiftTaxDetail').textContent='Podaj wartość prawa.';
-   return incomplete('Wpisz wartość prawa większą od zera, np. 500.000 lub 500.000,50.');
-  }
+ }
+ if(!value || (extended && swAmount($('lValue'))===null)){
+  if(!localPccManual)$('lPccSaleDisplay').value='';
+  $('lGiftTaxAmount').textContent='—';
+  $('lGiftTaxDetail').textContent=extended?'Podaj wartość prawa.':'Podaj wartość lokalu.';
+  return incomplete(extended?'Wpisz wartość prawa większą od zera, np. 500.000 lub 500.000,50.':'Wpisz wartość lokalu większą od zera, np. 500.000 zł.');
+ }
+ if(extended){
   if(kind==='sale' && $('lPccSaleEnabled').checked && localPccManual && (!$('lPccSaleDisplay').value||!$('lPccSaleDisplay').validity.valid))
    return incomplete('Wpisz kwotę PCC w pełnych złotych lub wybierz „Przywróć 2%”.');
   if(isBook() && !$('lCourtManual').validity.valid)return incomplete('Sprawdź ręcznie wpisaną opłatę sądową.');
