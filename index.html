@@ -4,33 +4,33 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#17243a"><meta name="description" content="Prywatny kalkulator kosztów czynności notarialnych"><link rel="manifest" href="manifest.webmanifest"><title>Kalkulator notarialny</title>
 <style>
 :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#172033;background:#f3f5f8;font-synthesis:none}*{box-sizing:border-box}body{margin:0}header{background:#17243a;color:white;padding:25px max(20px,calc((100% - 1120px)/2)) 27px}.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#b9c5d7;font-weight:700}h1{font-size:27px;margin:8px 0 5px}header p{margin:0;color:#d4dce8;font-size:14px}main{max-width:1120px;margin:22px auto;padding:0 18px 48px}.tabs{display:flex;gap:8px;margin-bottom:16px}.tab{border:1px solid #d5dce6;background:#fff;border-radius:10px;padding:11px 16px;font-weight:700}.tab.active{background:#243a5a;color:#fff;border-color:#243a5a}.layout{display:grid;grid-template-columns:1.12fr .88fr;gap:18px}.panel{background:white;border:1px solid #e3e8ef;border-radius:16px;padding:20px;box-shadow:0 5px 18px #17243a08;min-width:0}.panel h2{font-size:17px;margin:0 0 17px}.field{margin:0 0 14px}.field label{display:block;font-size:13px;font-weight:650;margin-bottom:6px}.field small,.hint{display:block;color:#697589;font-size:12px;margin-top:5px;line-height:1.45}select,input{width:100%;border:1px solid #d5dce6;border-radius:9px;padding:10px 11px;font:inherit;font-size:14px;background:white;color:#172033;outline:none}input[type=checkbox]{width:16px;height:16px;accent-color:#243a5a}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.switchline{display:flex!important;align-items:center;gap:9px}.switchline input{flex:0 0 auto}.sectionlabel{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:#7a8698;font-weight:750;margin:18px 0 8px}.act-block{border:1px solid #dfe5ed;border-radius:11px;padding:0 12px 5px;margin:12px 0;background:#fbfcfe}.act-title{font-size:13px;font-weight:800;letter-spacing:.01em;color:#172b47;padding:11px 10px;margin:0 -12px 2px;background:#edf2f8;border-left:4px solid #365477;border-radius:10px 10px 0 0}.act-block .line{padding:9px 2px}.act-block .line:last-child{border-bottom:0}.summary{background:#17243a;color:white;border-radius:13px;padding:18px;margin-bottom:15px}.summary .label{font-size:12px;color:#c1cada}.total{font-size:34px;font-weight:750;letter-spacing:-.04em;margin-top:5px}.summary .sub{font-size:12px;color:#c1cada;margin-top:4px}.line{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid #edf0f4;font-size:13px}.line strong{white-space:nowrap;font-variant-numeric:tabular-nums}.line .detail{display:block;color:#748094;font-size:11px;margin-top:3px}.note{background:#f5f7fa;border-radius:10px;padding:12px;color:#5e6b7e;font-size:12px;line-height:1.5;margin-top:14px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.scenario-picker{position:relative}.scenario-picker summary{list-style:none;border:1px solid #d5dce6;background:#fff;border-radius:9px;padding:9px 12px;font-weight:650;font-size:13px;color:#24334a;cursor:pointer}.scenario-picker summary::-webkit-details-marker{display:none}.scenario-list{position:absolute;z-index:10;top:calc(100% + 6px);left:0;min-width:290px;max-width:min(360px,calc(100vw - 48px));padding:7px;background:#fff;border:1px solid #dfe5ed;border-radius:12px;box-shadow:0 12px 30px #17243a20}.scenario-list button{display:block;width:100%;text-align:left;border:0;border-radius:8px;padding:10px;white-space:normal;line-height:1.35}.scenario-list button:hover{background:#f3f6fa}.scenario-caption{padding:7px 10px 5px;color:#788496;font-size:11px;line-height:1.4}button{border:1px solid #d5dce6;background:white;border-radius:9px;padding:9px 12px;font-weight:650;font-size:13px;color:#24334a;cursor:pointer}button.primary{background:#243a5a;color:white;border-color:#243a5a}button.danger{color:#a52a2a}.person{border:1px solid #e3e8ef;border-radius:12px;padding:13px;margin:10px 0}.personhead{display:grid;grid-template-columns:1fr 170px auto;gap:9px;align-items:center}.personhead input,.personhead select{min-width:0}.flags{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-top:11px}.flag{font-size:11px;color:#536075;display:flex;align-items:center;gap:5px;min-width:0}.flag input{width:14px;height:14px;flex:0 0 auto}.person .mini{font-size:11px;color:#748094;margin-top:8px}.hidden{display:none!important}.subpanel{background:#fafbfd;border:1px solid #e8edf3;border-radius:12px;padding:13px;margin:12px 0}.subpanel h3{font-size:13px;margin:0 0 12px}.empty{font-size:13px;color:#788496;padding:12px 0}.footer{max-width:1120px;margin:-28px auto 28px;padding:0 18px;color:#8993a2;font-size:11px}@media(max-width:850px){.layout{grid-template-columns:1fr}}
-:is(#locals,#swpl,#land).layout{align-items:start;grid-template-columns:minmax(0,1.12fr) minmax(330px,.88fr)}
-:is(#locals,#swpl,#land).layout>.panel:first-child{grid-column:1;grid-row:1;min-width:0}
-:is(#locals,#swpl,#land).layout>.panel:last-child{grid-column:2;grid-row:1;min-width:0;position:sticky;top:14px;align-self:start}
-:is(#locals,#swpl,#land) :is(#lCopyRecipients,#sw-lCopyRecipients,#land-lCopyRecipients),:is(#locals,#swpl,#land) .subpanel{min-width:0}
-:is(#locals,#swpl,#land) .copy-option{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
-:is(#locals,#swpl,#land) .copy-option>.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-:is(#locals,#swpl,#land) .copy-option>*{min-width:0}
+:is(#locals,#swpl,#land,#life).layout{align-items:start;grid-template-columns:minmax(0,1.12fr) minmax(330px,.88fr)}
+:is(#locals,#swpl,#land,#life).layout>.panel:first-child{grid-column:1;grid-row:1;min-width:0}
+:is(#locals,#swpl,#land,#life).layout>.panel:last-child{grid-column:2;grid-row:1;min-width:0;position:sticky;top:14px;align-self:start}
+:is(#locals,#swpl,#land,#life) :is(#lCopyRecipients,#sw-lCopyRecipients,#land-lCopyRecipients,#life-lCopyRecipients),:is(#locals,#swpl,#land,#life) .subpanel{min-width:0}
+:is(#locals,#swpl,#land,#life) .copy-option{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+:is(#locals,#swpl,#land,#life) .copy-option>.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+:is(#locals,#swpl,#land,#life) .copy-option>*{min-width:0}
 
-:is(#locals,#swpl,#land).layout>.panel{min-width:0}
-:is(#locals,#swpl,#land).layout>.panel:first-child{grid-column:1;grid-row:1}
-:is(#locals,#swpl,#land).layout>.panel:last-child{grid-column:2;grid-row:1;align-self:start;position:sticky;top:14px}
-:is(#locals,#swpl,#land) .court-option{display:grid;grid-template-columns:minmax(0,1fr) 90px 145px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #edf0f4}
-:is(#locals,#swpl,#land) .court-option .field{margin:0}
-:is(#locals,#swpl,#land) .court-option .switchline{display:grid!important;grid-template-columns:18px minmax(0,1fr);align-items:start;column-gap:8px;line-height:1.4}:is(#locals,#swpl,#land) .court-option .switchline input{grid-column:1;grid-row:1;width:16px;margin:2px 0 0}:is(#locals,#swpl,#land) .court-option .switchline small{grid-column:2;grid-row:2;margin:5px 0 0}
-:is(#locals,#swpl,#land) .court-option small{display:block;color:#697589;font-size:11px;font-weight:400;margin-top:3px}
-:is(#locals,#swpl,#land) .court-option-share{grid-template-columns:minmax(0,1fr) 90px 145px}
-:is(#locals,#swpl,#land) .court-qty-controls{grid-column:2;grid-row:1;justify-content:center;margin:0}
-:is(#locals,#swpl,#land) .court-option>.field{grid-column:3;grid-row:1}
-:is(#locals,#swpl,#land) .actions{gap:8px}
-:is(#locals,#swpl,#land) .local-summary-actions{margin-top:18px;padding-top:14px;border-top:1px solid #e8ebf0;display:flex;gap:8px;flex-wrap:wrap}
-:is(#locals,#swpl,#land) .local-summary-actions button{flex:0 0 auto;min-height:36px;padding:7px 11px;font-size:12px}
-:is(#locals,#swpl,#land) .pcc-edit-row{align-items:center;gap:8px}
-:is(#locals,#swpl,#land) .pcc-edit-row input{min-width:0;flex:1}
-:is(#locals,#swpl,#land) .pcc-edit-row button{white-space:nowrap;flex:0 0 auto}
+:is(#locals,#swpl,#land,#life).layout>.panel{min-width:0}
+:is(#locals,#swpl,#land,#life).layout>.panel:first-child{grid-column:1;grid-row:1}
+:is(#locals,#swpl,#land,#life).layout>.panel:last-child{grid-column:2;grid-row:1;align-self:start;position:sticky;top:14px}
+:is(#locals,#swpl,#land,#life) .court-option{display:grid;grid-template-columns:minmax(0,1fr) 90px 145px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #edf0f4}
+:is(#locals,#swpl,#land,#life) .court-option .field{margin:0}
+:is(#locals,#swpl,#land,#life) .court-option .switchline{display:grid!important;grid-template-columns:18px minmax(0,1fr);align-items:start;column-gap:8px;line-height:1.4}:is(#locals,#swpl,#land,#life) .court-option .switchline input{grid-column:1;grid-row:1;width:16px;margin:2px 0 0}:is(#locals,#swpl,#land,#life) .court-option .switchline small{grid-column:2;grid-row:2;margin:5px 0 0}
+:is(#locals,#swpl,#land,#life) .court-option small{display:block;color:#697589;font-size:11px;font-weight:400;margin-top:3px}
+:is(#locals,#swpl,#land,#life) .court-option-share{grid-template-columns:minmax(0,1fr) 90px 145px}
+:is(#locals,#swpl,#land,#life) .court-qty-controls{grid-column:2;grid-row:1;justify-content:center;margin:0}
+:is(#locals,#swpl,#land,#life) .court-option>.field{grid-column:3;grid-row:1}
+:is(#locals,#swpl,#land,#life) .actions{gap:8px}
+:is(#locals,#swpl,#land,#life) .local-summary-actions{margin-top:18px;padding-top:14px;border-top:1px solid #e8ebf0;display:flex;gap:8px;flex-wrap:wrap}
+:is(#locals,#swpl,#land,#life) .local-summary-actions button{flex:0 0 auto;min-height:36px;padding:7px 11px;font-size:12px}
+:is(#locals,#swpl,#land,#life) .pcc-edit-row{align-items:center;gap:8px}
+:is(#locals,#swpl,#land,#life) .pcc-edit-row input{min-width:0;flex:1}
+:is(#locals,#swpl,#land,#life) .pcc-edit-row button{white-space:nowrap;flex:0 0 auto}
 
-:is(#locals,#swpl,#land) .actions button{flex:0 0 auto;min-height:36px;padding:7px 11px;font-size:12px}
-@media(max-width:850px){:is(#locals,#swpl,#land).layout{grid-template-columns:minmax(0,1fr)}:is(#locals,#swpl,#land).layout>.panel:first-child,:is(#locals,#swpl,#land).layout>.panel:last-child{grid-column:1;grid-row:auto}:is(#locals,#swpl,#land).layout>.panel:last-child{position:static}}
+:is(#locals,#swpl,#land,#life) .actions button{flex:0 0 auto;min-height:36px;padding:7px 11px;font-size:12px}
+@media(max-width:850px){:is(#locals,#swpl,#land,#life).layout{grid-template-columns:minmax(0,1fr)}:is(#locals,#swpl,#land,#life).layout>.panel:first-child,:is(#locals,#swpl,#land,#life).layout>.panel:last-child{grid-column:1;grid-row:auto}:is(#locals,#swpl,#land,#life).layout>.panel:last-child{position:static}}
 @media(max-width:600px){
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{font-size:15px;padding-bottom:env(safe-area-inset-bottom)}
@@ -84,18 +84,18 @@ main{margin:14px auto;padding:0 12px 34px}
 @media print{
   .print-case-title{display:block!important;font-size:18pt!important;font-weight:750!important;margin:0 0 7mm!important;color:#172033!important}
 }
-.tax-table-wrap{margin-top:8px;padding:9px 10px;border:1px solid #e1e6ee;border-radius:9px;background:#fff}.tax-table-title{font-size:11px;font-weight:750;color:#35445a;margin-bottom:6px}.tax-table-scroll{overflow-x:auto}.tax-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:10px;line-height:1.3;color:#465367}.tax-table th,.tax-table td{border:1px solid #e2e7ee;padding:5px 4px;vertical-align:middle;text-align:center}.tax-table th{background:#f3f6fa;font-weight:750;color:#344258}.tax-table th:first-child,.tax-table td:first-child{width:22%;text-align:left;font-weight:650}.tax-table-foot{font-size:9px;line-height:1.35;color:#788496;margin-top:5px}@media(max-width:600px){.tax-table{min-width:500px}.tax-table-wrap{padding:7px}.tax-table th,.tax-table td{padding:4px 3px}}@media print{.tax-table-wrap{break-inside:avoid;page-break-inside:avoid}.tax-table{font-size:8pt}}.relationship-info{margin-top:7px;padding:8px 10px;border-radius:8px;background:#f5f7fa;border:1px solid #e5e9f0;color:#526176;font-size:11px;line-height:1.45}.relationship-info strong{display:block;color:#344258;font-size:11px;margin-bottom:3px}.relationship-info span{display:block;margin-top:5px;color:#7a5a32}.group-relationship{margin-top:7px}.gift-parties-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.gift-party-panel{border:1px solid #e1e7ef;border-radius:10px;padding:10px;background:#fff;min-width:0}.gift-party-heading,.gift-relations-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:750;color:#35445a;margin-bottom:8px}.detail-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.detail-heading h2{margin:0}.detail-heading button{flex:0 0 auto}.court-qty-controls{display:flex;align-items:center;gap:5px;margin-left:auto;white-space:nowrap}.court-qty-controls button{padding:4px 9px;min-width:30px;min-height:30px;font-size:15px}.court-qty-count{min-width:18px;text-align:center;font-size:12px;font-weight:750}.court-option{grid-template-columns:minmax(0,1fr) 145px 90px;gap:10px}@media(max-width:600px){:is(#locals,#swpl,#land) .court-option{grid-template-columns:minmax(0,1fr) 78px 105px}:is(#locals,#swpl,#land) .court-option-share{grid-template-columns:minmax(0,1fr) 78px 105px}:is(#locals,#swpl,#land) .court-qty-controls{grid-column:2}:is(#locals,#swpl,#land) .court-option>.field{grid-column:3}.detail-heading{align-items:flex-start}.detail-heading h2{font-size:16px}.detail-heading button{font-size:12px;padding:8px 9px;min-height:38px}.court-qty-controls button{min-height:36px}}
+.tax-table-wrap{margin-top:8px;padding:9px 10px;border:1px solid #e1e6ee;border-radius:9px;background:#fff}.tax-table-title{font-size:11px;font-weight:750;color:#35445a;margin-bottom:6px}.tax-table-scroll{overflow-x:auto}.tax-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:10px;line-height:1.3;color:#465367}.tax-table th,.tax-table td{border:1px solid #e2e7ee;padding:5px 4px;vertical-align:middle;text-align:center}.tax-table th{background:#f3f6fa;font-weight:750;color:#344258}.tax-table th:first-child,.tax-table td:first-child{width:22%;text-align:left;font-weight:650}.tax-table-foot{font-size:9px;line-height:1.35;color:#788496;margin-top:5px}@media(max-width:600px){.tax-table{min-width:500px}.tax-table-wrap{padding:7px}.tax-table th,.tax-table td{padding:4px 3px}}@media print{.tax-table-wrap{break-inside:avoid;page-break-inside:avoid}.tax-table{font-size:8pt}}.relationship-info{margin-top:7px;padding:8px 10px;border-radius:8px;background:#f5f7fa;border:1px solid #e5e9f0;color:#526176;font-size:11px;line-height:1.45}.relationship-info strong{display:block;color:#344258;font-size:11px;margin-bottom:3px}.relationship-info span{display:block;margin-top:5px;color:#7a5a32}.group-relationship{margin-top:7px}.gift-parties-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.gift-party-panel{border:1px solid #e1e7ef;border-radius:10px;padding:10px;background:#fff;min-width:0}.gift-party-heading,.gift-relations-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:750;color:#35445a;margin-bottom:8px}.detail-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.detail-heading h2{margin:0}.detail-heading button{flex:0 0 auto}.court-qty-controls{display:flex;align-items:center;gap:5px;margin-left:auto;white-space:nowrap}.court-qty-controls button{padding:4px 9px;min-width:30px;min-height:30px;font-size:15px}.court-qty-count{min-width:18px;text-align:center;font-size:12px;font-weight:750}.court-option{grid-template-columns:minmax(0,1fr) 145px 90px;gap:10px}@media(max-width:600px){:is(#locals,#swpl,#land,#life) .court-option{grid-template-columns:minmax(0,1fr) 78px 105px}:is(#locals,#swpl,#land,#life) .court-option-share{grid-template-columns:minmax(0,1fr) 78px 105px}:is(#locals,#swpl,#land,#life) .court-qty-controls{grid-column:2}:is(#locals,#swpl,#land,#life) .court-option>.field{grid-column:3}.detail-heading{align-items:flex-start}.detail-heading h2{font-size:16px}.detail-heading button{font-size:12px;padding:8px 9px;min-height:38px}.court-qty-controls button{min-height:36px}}
 .gift-party-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.gift-party-actions button{font-size:11px;padding:6px 8px;white-space:nowrap}.gift-party-row{display:grid;grid-template-columns:minmax(0,1fr) 62px 28px;gap:6px;align-items:center;margin:6px 0}.gift-party-row input{min-width:0;padding:7px;font-size:12px}.gift-party-row button{padding:5px;font-size:11px}.gift-share-total{font-size:10px;color:#718096;margin-top:8px}.gift-share-total.invalid{color:#b45309;font-weight:700}.gift-relation{border:1px solid #e1e7ef;border-radius:10px;padding:11px;margin:9px 0;background:#fff}.gift-relation-title{font-size:12px;font-weight:750;color:#344258;margin-bottom:8px}.gift-relation .two{grid-template-columns:minmax(0,1.55fr) minmax(190px,.8fr);gap:8px}.gift-relation [data-gift-group]{min-width:0;width:100%}.gift-refresh-row{display:flex;justify-content:flex-end;margin:10px 0}.gift-refresh-row button{min-width:190px}.gift-refresh-row.bottom{justify-content:stretch;margin-top:14px}.gift-refresh-row.bottom button{width:100%}.gift-relation label{font-size:11px}.gift-relation select,.gift-relation input{font-size:12px;padding:7px}.gift-relation .relationship-info{margin-top:7px;padding:7px;font-size:10px}.gift-relation .gift-prior{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.gift-prior.hidden{display:none}@media(min-width:851px) and (max-width:1080px),(max-width:600px){.gift-parties-grid{grid-template-columns:1fr}.gift-party-row{grid-template-columns:minmax(0,1fr) 75px 26px}}
-:is(#lBreakdown,#sw-lBreakdown,#land-lBreakdown) .cost-heading{margin:11px 2px 0;color:#526176;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
-:is(#lBreakdown,#sw-lBreakdown,#land-lBreakdown) .line>div{min-width:0;overflow-wrap:anywhere}
-:is(#lBreakdown,#sw-lBreakdown,#land-lBreakdown) .detail:empty{display:none}
-:is(#lBreakdown,#sw-lBreakdown,#land-lBreakdown) .local-subtotal{font-weight:750;color:#172b47;border-top:1px solid #d5dce6}
-:is(#lBreakdown,#sw-lBreakdown,#land-lBreakdown)>.local-subtotal{font-size:16px;border-top:2px solid #243a5a;border-bottom:0;padding:14px 0 4px}
-:is(#lBreakdown,#sw-lBreakdown,#land-lBreakdown)>.local-subtotal strong{font-size:inherit}
+:is(#lBreakdown,#sw-lBreakdown,#land-lBreakdown,#life-lBreakdown) .cost-heading{margin:11px 2px 0;color:#526176;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+:is(#lBreakdown,#sw-lBreakdown,#land-lBreakdown,#life-lBreakdown) .line>div{min-width:0;overflow-wrap:anywhere}
+:is(#lBreakdown,#sw-lBreakdown,#land-lBreakdown,#life-lBreakdown) .detail:empty{display:none}
+:is(#lBreakdown,#sw-lBreakdown,#land-lBreakdown,#life-lBreakdown) .local-subtotal{font-weight:750;color:#172b47;border-top:1px solid #d5dce6}
+:is(#lBreakdown,#sw-lBreakdown,#land-lBreakdown,#life-lBreakdown)>.local-subtotal{font-size:16px;border-top:2px solid #243a5a;border-bottom:0;padding:14px 0 4px}
+:is(#lBreakdown,#sw-lBreakdown,#land-lBreakdown,#life-lBreakdown)>.local-subtotal strong{font-size:inherit}
 @media print{
- :is(#lBreakdown,#sw-lBreakdown,#land-lBreakdown) .line{break-inside:avoid!important}
- :is(#lBreakdown,#sw-lBreakdown,#land-lBreakdown) .cost-heading{break-after:avoid}
- :is(#lBreakdown,#sw-lBreakdown,#land-lBreakdown) .local-subtotal{break-before:avoid}
+ :is(#lBreakdown,#sw-lBreakdown,#land-lBreakdown,#life-lBreakdown) .line{break-inside:avoid!important}
+ :is(#lBreakdown,#sw-lBreakdown,#land-lBreakdown,#life-lBreakdown) .cost-heading{break-after:avoid}
+ :is(#lBreakdown,#sw-lBreakdown,#land-lBreakdown,#life-lBreakdown) .local-subtotal{break-before:avoid}
 }
 #reject .r-people{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;background:#f1f6fc;border:1px solid #d5e1ef;border-radius:11px;margin:0 0 15px}
 #reject .r-people label{display:block;color:#19395d;font-weight:650;font-size:14px}
@@ -119,7 +119,7 @@ main{margin:14px auto;padding:0 12px 34px}
 #reject .r-extracts .hint{margin:0}
 #reject #rSecond .r-extracts{margin-bottom:0}
 #reject .r-subtotal{border-top:1px solid #c9d5e4;color:#172b47;font-weight:750}
-:is(#reject,#locals,#swpl) .print-case-title{overflow-wrap:anywhere;break-after:avoid}
+:is(#reject,#locals,#swpl,#life) .print-case-title{overflow-wrap:anywhere;break-after:avoid}
 @media print{
  #reject .act-block,#reject .line,#reject .summary{break-inside:avoid!important;page-break-inside:avoid!important}
  #reject .detail-heading button{display:none}
@@ -255,8 +255,8 @@ main{position:relative;margin-top:-30px}
 .property-pay-total .detail{font-weight:400}
 @media print{.property-pay-total{break-inside:avoid;break-before:avoid}}
 
-#land .land-description{margin:0 0 12px;color:#425875;font-size:13px;font-weight:650;line-height:1.55;overflow-wrap:anywhere}
-#land .land-reminder{padding:10px 12px;background:#edf3fa;border-left:3px solid #42648b;margin:0 0 14px;color:#345073}
+:is(#land,#life) .land-description{margin:0 0 12px;color:#425875;font-size:13px;font-weight:650;line-height:1.55;overflow-wrap:anywhere}
+:is(#land,#life) .land-reminder{padding:10px 12px;background:#edf3fa;border-left:3px solid #42648b;margin:0 0 14px;color:#345073}
 [data-mortgage] [hidden]{display:none!important}
 .mortgage-options .switchline{align-items:flex-start;line-height:1.4;cursor:pointer}
 .mortgage-options input{margin:2px 0 0}
@@ -272,74 +272,74 @@ main{position:relative;margin-top:-30px}
 .mortgage-calculated output{display:block;padding:11px 12px;border:1px solid #b2c8e3;border-radius:10px;color:#153962;background:#eaf3ff;font-weight:700;overflow-wrap:anywhere}
 .mortgage-alternative [aria-invalid=true]{border-color:#b64339}
 @media(max-width:540px){.mortgage-options,.mortgage-prices,.mortgage-alternative .two{grid-template-columns:minmax(0,1fr);gap:8px}.mortgage-options .field{margin-bottom:4px}.mortgage-options{margin-bottom:12px}}
-#land .joint-option{grid-column:1/-1;margin-left:25px;padding:8px 10px;background:#eef3fa;border-left:2px solid #9aafca;border-radius:0 6px 6px 0}
-#land .joint-option .switchline{row-gap:0;color:#233c5f;cursor:pointer}
-#land .joint-option .switchline small{margin-top:2px}
-#land .joint-option input{align-self:start}
-#land .book-detach-hint{display:block;color:#546781;margin:-4px 0 8px 26px;font-size:12px}
-:is(#locals,#swpl,#land) .case-documents{container-type:inline-size}
-:is(#locals,#swpl,#land) .doc-chosen{background:#f1f6fc;border:1px solid #bdcfe5;border-radius:12px;padding:12px;margin:12px 0 20px}
-:is(#locals,#swpl,#land) .doc-chosen h4,:is(#locals,#swpl,#land) .doc-other{display:flex;align-items:center;gap:8px;font-size:14px;margin:0}
-:is(#locals,#swpl,#land) .doc-count{display:inline-grid;place-items:center;background:#243a5a;color:#fff;border-radius:20px;min-width:24px;padding:3px 7px;font-size:12px}
-:is(#locals,#swpl,#land) .doc-other{padding-bottom:10px;border-bottom:1px solid #cdd9e7}
-:is(#locals,#swpl,#land) .doc-chosen .document-row{border:0;border-top:1px solid #d5e0ed;margin-top:10px;padding:10px 0 0}
-:is(#locals,#swpl,#land) .doc-chosen .document-row>span{font-weight:600;color:#1b3657}
-:is(#locals,#swpl,#land) .doc-chosen small,:is(#locals,#swpl,#land) .doc-reminder{display:none}
-:is(#locals,#swpl,#land) .doc-chosen [data-status="pending"] .doc-reminder{display:block;grid-column:1/-1;color:#ab202b;font-size:12px;line-height:1.45;font-weight:600;margin-top:-3px}
-@media print{:is(#locals,#swpl,#land) .doc-reminder{display:none!important}}
-:is(#locals,#swpl,#land) .doc-empty{margin:8px 0 0;font-size:13px;color:#516982}
-:is(#locals,#swpl,#land) .document-row{grid-template-columns:minmax(0,1fr) auto;gap:10px}
-:is(#locals,#swpl,#land) .doc-status{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
-:is(#locals,#swpl,#land) .doc-status label{display:flex;align-items:center;gap:6px;border:1px solid #d8e1eb;background:#fff;border-radius:7px;color:#425875;font-size:12px;line-height:1.35;padding:7px;cursor:pointer}
-:is(#locals,#swpl,#land) .doc-status input{margin:0;width:15px;height:15px;flex:0 0 auto}
-:is(#locals,#swpl,#land) .doc-status label:hover{border-color:#819dbb}
-:is(#locals,#swpl,#land) [data-status="pending"] .doc-pending{background:#fff5df;color:#804500;border-color:#e4c384}
-:is(#locals,#swpl,#land) [data-status="received"] .doc-received{background:#e5f6ef;color:#135b45;border-color:#a1d3c0}
-:is(#locals,#swpl,#land) .doc-pending input{accent-color:#925807}
-:is(#locals,#swpl,#land) .doc-received input{accent-color:#176749}
-#land .doc-farm{background:#f6f9fc;border:1px solid #dbe5f0;padding:0 12px;border-radius:9px;margin:14px 0}
-#land .doc-farm summary{font-weight:650;font-size:13px;padding:12px 0;cursor:pointer;color:#24466d}
-#land .doc-farm summary::marker{color:#42648b}
-@container (max-width:510px){:is(#locals,#swpl,#land) .document-row{grid-template-columns:minmax(0,1fr);gap:7px}:is(#locals,#swpl,#land) .doc-status label{min-height:36px}}
-@media(max-width:540px){#land .joint-option{margin-left:8px}:is(#locals,#swpl,#land) .doc-status label{font-size:11.5px;padding:6px}:is(#locals,#swpl,#land) .doc-status input{width:16px;min-height:16px}:is(#locals,#swpl,#land) .doc-chosen{padding:10px}}
-#land .land-warning{color:#804200;background:#fff4db;border-left:3px solid #c17419;padding:10px;font-size:13px;font-weight:650}
-#land .gift-party-row .share-percent{grid-column:2/-1;margin:0;overflow-wrap:anywhere}
-#land .share-percent{display:block;color:#345073;font-size:12px;margin:4px 0}
-#land .land-book .switchline input{width:auto;margin:0 6px 0 0}
-#land .land-books{margin:14px 0}
-#land .land-books-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;color:#243a5a}
-#land .land-book{padding:12px;border:1px solid #d5e0ed;background:white;border-radius:10px;margin:9px 0}
-#land .land-book label{display:block;font-size:13px;font-weight:600;margin:8px 0}
-#land .land-book :is(input,select){margin-top:5px;font-weight:400}
-#land .land-book-fields{display:grid;grid-template-columns: minmax(0,2fr) minmax(85px,1fr);gap:10px}
-#land [hidden],#land .hidden{display:none!important}
-#land .book-fee{font-size:13px;font-weight:650;color:#234f7c}
-#land .court-option{grid-template-columns:minmax(0,1fr) 92px 100px}
-#land .court-option small{grid-column:2}
-#land .court-option .switchline{font-size:13px}
-#land .gift-relation .two{grid-template-columns:minmax(0,1fr)}
-#land .gift-party-heading,#land .detail-heading{flex-wrap:wrap}
-#land .gift-relation-title{overflow-wrap:anywhere}
+:is(#land,#life) .joint-option{grid-column:1/-1;margin-left:25px;padding:8px 10px;background:#eef3fa;border-left:2px solid #9aafca;border-radius:0 6px 6px 0}
+:is(#land,#life) .joint-option .switchline{row-gap:0;color:#233c5f;cursor:pointer}
+:is(#land,#life) .joint-option .switchline small{margin-top:2px}
+:is(#land,#life) .joint-option input{align-self:start}
+:is(#land,#life) .book-detach-hint{display:block;color:#546781;margin:-4px 0 8px 26px;font-size:12px}
+:is(#locals,#swpl,#land,#life) .case-documents{container-type:inline-size}
+:is(#locals,#swpl,#land,#life) .doc-chosen{background:#f1f6fc;border:1px solid #bdcfe5;border-radius:12px;padding:12px;margin:12px 0 20px}
+:is(#locals,#swpl,#land,#life) .doc-chosen h4,:is(#locals,#swpl,#land,#life) .doc-other{display:flex;align-items:center;gap:8px;font-size:14px;margin:0}
+:is(#locals,#swpl,#land,#life) .doc-count{display:inline-grid;place-items:center;background:#243a5a;color:#fff;border-radius:20px;min-width:24px;padding:3px 7px;font-size:12px}
+:is(#locals,#swpl,#land,#life) .doc-other{padding-bottom:10px;border-bottom:1px solid #cdd9e7}
+:is(#locals,#swpl,#land,#life) .doc-chosen .document-row{border:0;border-top:1px solid #d5e0ed;margin-top:10px;padding:10px 0 0}
+:is(#locals,#swpl,#land,#life) .doc-chosen .document-row>span{font-weight:600;color:#1b3657}
+:is(#locals,#swpl,#land,#life) .doc-chosen small,:is(#locals,#swpl,#land,#life) .doc-reminder{display:none}
+:is(#locals,#swpl,#land,#life) .doc-chosen [data-status="pending"] .doc-reminder{display:block;grid-column:1/-1;color:#ab202b;font-size:12px;line-height:1.45;font-weight:600;margin-top:-3px}
+@media print{:is(#locals,#swpl,#land,#life) .doc-reminder{display:none!important}}
+:is(#locals,#swpl,#land,#life) .doc-empty{margin:8px 0 0;font-size:13px;color:#516982}
+:is(#locals,#swpl,#land,#life) .document-row{grid-template-columns:minmax(0,1fr) auto;gap:10px}
+:is(#locals,#swpl,#land,#life) .doc-status{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+:is(#locals,#swpl,#land,#life) .doc-status label{display:flex;align-items:center;gap:6px;border:1px solid #d8e1eb;background:#fff;border-radius:7px;color:#425875;font-size:12px;line-height:1.35;padding:7px;cursor:pointer}
+:is(#locals,#swpl,#land,#life) .doc-status input{margin:0;width:15px;height:15px;flex:0 0 auto}
+:is(#locals,#swpl,#land,#life) .doc-status label:hover{border-color:#819dbb}
+:is(#locals,#swpl,#land,#life) [data-status="pending"] .doc-pending{background:#fff5df;color:#804500;border-color:#e4c384}
+:is(#locals,#swpl,#land,#life) [data-status="received"] .doc-received{background:#e5f6ef;color:#135b45;border-color:#a1d3c0}
+:is(#locals,#swpl,#land,#life) .doc-pending input{accent-color:#925807}
+:is(#locals,#swpl,#land,#life) .doc-received input{accent-color:#176749}
+:is(#land,#life) .doc-farm{background:#f6f9fc;border:1px solid #dbe5f0;padding:0 12px;border-radius:9px;margin:14px 0}
+:is(#land,#life) .doc-farm summary{font-weight:650;font-size:13px;padding:12px 0;cursor:pointer;color:#24466d}
+:is(#land,#life) .doc-farm summary::marker{color:#42648b}
+@container (max-width:510px){:is(#locals,#swpl,#land,#life) .document-row{grid-template-columns:minmax(0,1fr);gap:7px}:is(#locals,#swpl,#land,#life) .doc-status label{min-height:36px}}
+@media(max-width:540px){:is(#land,#life) .joint-option{margin-left:8px}:is(#locals,#swpl,#land,#life) .doc-status label{font-size:11.5px;padding:6px}:is(#locals,#swpl,#land,#life) .doc-status input{width:16px;min-height:16px}:is(#locals,#swpl,#land,#life) .doc-chosen{padding:10px}}
+:is(#land,#life) .land-warning{color:#804200;background:#fff4db;border-left:3px solid #c17419;padding:10px;font-size:13px;font-weight:650}
+:is(#land,#life) .gift-party-row .share-percent{grid-column:2/-1;margin:0;overflow-wrap:anywhere}
+:is(#land,#life) .share-percent{display:block;color:#345073;font-size:12px;margin:4px 0}
+:is(#land,#life) .land-book .switchline input{width:auto;margin:0 6px 0 0}
+:is(#land,#life) .land-books{margin:14px 0}
+:is(#land,#life) .land-books-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;color:#243a5a}
+:is(#land,#life) .land-book{padding:12px;border:1px solid #d5e0ed;background:white;border-radius:10px;margin:9px 0}
+:is(#land,#life) .land-book label{display:block;font-size:13px;font-weight:600;margin:8px 0}
+:is(#land,#life) .land-book :is(input,select){margin-top:5px;font-weight:400}
+:is(#land,#life) .land-book-fields{display:grid;grid-template-columns: minmax(0,2fr) minmax(85px,1fr);gap:10px}
+:is(#land,#life) [hidden],:is(#land,#life) .hidden{display:none!important}
+:is(#land,#life) .book-fee{font-size:13px;font-weight:650;color:#234f7c}
+:is(#land,#life) .court-option{grid-template-columns:minmax(0,1fr) 92px 100px}
+:is(#land,#life) .court-option small{grid-column:2}
+:is(#land,#life) .court-option .switchline{font-size:13px}
+:is(#land,#life) .gift-relation .two{grid-template-columns:minmax(0,1fr)}
+:is(#land,#life) .gift-party-heading,:is(#land,#life) .detail-heading{flex-wrap:wrap}
+:is(#land,#life) .gift-relation-title{overflow-wrap:anywhere}
 @media screen and (min-width:751px){
- .tabs{grid-template-columns:1.06fr 1.14fr 1.13fr .62fr 1.25fr}
+ .tabs{grid-template-columns:1fr 1.06fr 1.06fr .67fr 1.14fr 1fr}
  .tabs .tab{white-space:normal;line-height:1.3}
 }
 @media screen and (max-width:750px){
- .tab[data-tab="land"]{grid-column:1/-1;border-top:1px solid #e4ebf3}
+ .tab[data-tab="land"],.tab[data-tab="life"]{border-top:1px solid #e4ebf3}
 }
 @media(max-width:600px){
- #land .court-option{grid-template-columns:1fr minmax(100px,40%)}
- #land .court-option .switchline{grid-column:1/-1}
- #land .court-option>.field{grid-column:2;grid-row:2}
- #land .court-option .court-qty-controls{grid-column:1;grid-row:2;justify-content:start}
- #land .copy-option,#land .land-book-fields{grid-template-columns:minmax(0,1fr);gap:4px}
- #land .copy-option{margin:14px 0}
- #land .copy-option .field{margin-bottom:0}
+ :is(#land,#life) .court-option{grid-template-columns:1fr minmax(100px,40%)}
+ :is(#land,#life) .court-option .switchline{grid-column:1/-1}
+ :is(#land,#life) .court-option>.field{grid-column:2;grid-row:2}
+ :is(#land,#life) .court-option .court-qty-controls{grid-column:1;grid-row:2;justify-content:start}
+ :is(#land,#life) .copy-option,:is(#land,#life) .land-book-fields{grid-template-columns:minmax(0,1fr);gap:4px}
+ :is(#land,#life) .copy-option{margin:14px 0}
+ :is(#land,#life) .copy-option .field{margin-bottom:0}
 }
 @media print{
- #land.layout>.panel:last-child{position:static!important}
- #land .detail-heading button{display:none!important}
- #land .line,#land .summary{break-inside:avoid}
+ :is(#land,#life).layout>.panel:last-child{position:static!important}
+ :is(#land,#life) .detail-heading button{display:none!important}
+ :is(#land,#life) .line,:is(#land,#life) .summary{break-inside:avoid}
 }
 #openPreferences{position:absolute;z-index:3;top:24px;right:18px;display:flex;align-items:center;gap:8px;color:#fff;border:1px solid #ffffff63;border-radius:10px;background:#102e51e8;font-size:13px;font-weight:600;padding:9px 14px}
 #openPreferences:hover{background:#27517c}
@@ -409,6 +409,33 @@ body:has(#settingsDialog[open]){overflow:hidden}
 }
 @media(max-width:380px){.pref-grid .pref-check{font-size:12px}.pref-grid{gap:9px 7px}.pref-controls button{padding-inline:6px}#openPreferences{top:7px;right:8px}}
 @media print{#openPreferences,#settingsDialog,#prefToast,.save-current{display:none!important}}
+
+@media screen and (min-width:751px) and (max-width:970px){
+ .tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .tab:nth-child(n+4){border-top:1px solid #e4ebf3}
+}
+#life .life-rates,#life .life-book-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+#life .life-rates>div,#life .life-estimate{padding:12px 14px;border-radius:10px;background:#edf3fa;color:#385371;font-size:13px}
+#life .life-rates strong{display:block;color:#182f50;font-size:18px;margin-top:5px}
+#life .life-service{margin-bottom:14px}
+#life .life-service .field{margin:14px 0 8px}
+#life .life-estimate{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;margin:12px 0}
+#life .life-estimate strong{text-align:right;font-size:15px;color:#192f4e}
+#life-serviceStatus{font-size:13px;margin:8px 0 0;color:#315581}
+#life .land-book .switchline{display:flex!important;align-items:center;gap:6px;padding:8px 0;margin:0;border-top:1px solid #e0e8f1;cursor:pointer}
+#life .land-book .switchline b{margin-left:auto;white-space:nowrap}
+#life .land-book .switchline[hidden]{display:none!important}
+#life .book-fee{text-align:right;margin-top:5px}
+#life .life-error{color:#a12727}
+#life .land-description{overflow-wrap:anywhere}
+@media(max-width:540px){
+ #life .life-rates>div{padding:10px}
+ #life .life-rates strong{font-size:15px}
+ #life .life-book-inputs{grid-template-columns:1fr}
+ #life .life-estimate{grid-template-columns:1fr;gap:3px}
+ #life .life-estimate strong{text-align:left}
+ #life .life-estimate strong:first-of-type{margin-bottom:6px}
+}
 </style></head>
 <body><header>
 <svg aria-hidden="true" class="engraving" viewBox="0 0 1440 182" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width=".52"><path d="M-30 50 C200 178 295 194 598 132 S1050 40 1480 160 M-30 53.1 C200 179.35 295 192.75 598 134.7 S1050 36.4 1480 156 M-30 56.2 C200 180.7 295 191.5 598 137.4 S1050 32.8 1480 152 M-30 59.3 C200 182.05 295 190.25 598 140.1 S1050 29.2 1480 148 M-30 62.4 C200 183.4 295 189 598 142.8 S1050 25.6 1480 144 M-30 65.5 C200 184.75 295 187.75 598 145.5 S1050 22 1480 140 M-30 68.6 C200 186.1 295 186.5 598 148.2 S1050 18.4 1480 136 M-30 71.7 C200 187.45 295 185.25 598 150.9 S1050 14.8 1480 132 M-30 74.8 C200 188.8 295 184 598 153.6 S1050 11.2 1480 128 M-30 77.9 C200 190.15 295 182.75 598 156.3 S1050 7.600000000000001 1480 124 M-30 81 C200 191.5 295 181.5 598 159 S1050 4 1480 120 M-30 84.1 C200 192.85 295 180.25 598 161.7 S1050 0.3999999999999986 1480 116 M-30 87.2 C200 194.2 295 179 598 164.4 S1050 -3.200000000000003 1480 112 M-30 90.30000000000001 C200 195.55 295 177.75 598 167.1 S1050 -6.800000000000004 1480 108 M-30 93.4 C200 196.9 295 176.5 598 169.8 S1050 -10.399999999999999 1480 104 M-30 96.5 C200 198.25 295 175.25 598 172.5 S1050 -14 1480 100 M-30 99.6 C200 199.6 295 174 598 175.2 S1050 -17.6 1480 96 M-30 102.7 C200 200.95 295 172.75 598 177.9 S1050 -21.200000000000003 1480 92 M-30 105.80000000000001 C200 202.3 295 171.5 598 180.6 S1050 -24.799999999999997 1480 88 M-30 108.9 C200 203.65 295 170.25 598 183.3 S1050 -28.400000000000006 1480 84 M-30 112 C200 205 295 169 598 186 S1050 -32 1480 80 M-30 115.10000000000001 C200 206.35 295 167.75 598 188.7 S1050 -35.60000000000001 1480 76 M-30 118.2 C200 207.7 295 166.5 598 191.4 S1050 -39.2 1480 72 M-30 121.3 C200 209.05 295 165.25 598 194.1 S1050 -42.8 1480 68 M-30 124.4 C200 210.4 295 164 598 196.8 S1050 -46.400000000000006 1480 64 M-30 127.5 C200 211.75 295 162.75 598 199.5 S1050 -50 1480 60 M-30 130.60000000000002 C200 213.1 295 161.5 598 202.2 S1050 -53.60000000000001 1480 56 M-30 133.7 C200 214.45 295 160.25 598 204.9 S1050 -57.2 1480 52"/></svg>
@@ -471,7 +498,7 @@ body:has(#settingsDialog[open]){overflow:hidden}
 </g></svg></div>
 </header>
 <main>
-<div class="tabs"><button class="tab active" data-tab="estate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21h14M6 17h3L20 6c2.6-2.6-.4-5.7-3-3L6 14l-1 4M14.4 5.6l4 4M10 15l-1 2M4 4h6M4 8h3"/></svg>Sprawa spadkowa</button><button class="tab" data-tab="reject"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21H5a1 1 0 0 1-1-1V4a2 2 0 0 1 2-2h8l5 5v4M14 2v6h5M8 8h2m-2 4h5m-5 4h2M15 15l6 6m0-6-6 6"/></svg>Odrzucenie spadku</button><button class="tab" data-tab="locals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11 11 3q1-1 2 0l9 8M4.6 9v10.5q0 1.5 1.5 1.5h3.4v-7h5v7h3.4q1.5 0 1.5-1.5V9"/></svg>Lokale mieszkalne</button><button class="tab" data-tab="swpl" title="Spółdzielcze własnościowe prawo do lokalu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21h20M4 21V4a1 1 0 0 1 1-1h10v18m0-12h5v12M8 7h.5m3 0h.5m-4 4h.5m3 0h.5M8 15h.5m3 0h.5M9 21v-3h2v3"/></svg>SWPL</button><button class="tab" data-tab="land"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15m6-12v15"/></svg>Nieruchomości gruntowe</button></div>
+<div class="tabs"><button class="tab active" data-tab="estate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21h14M6 17h3L20 6c2.6-2.6-.4-5.7-3-3L6 14l-1 4M14.4 5.6l4 4M10 15l-1 2M4 4h6M4 8h3"/></svg>Sprawa spadkowa</button><button class="tab" data-tab="reject"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21H5a1 1 0 0 1-1-1V4a2 2 0 0 1 2-2h8l5 5v4M14 2v6h5M8 8h2m-2 4h5m-5 4h2M15 15l6 6m0-6-6 6"/></svg>Odrzucenie spadku</button><button class="tab" data-tab="locals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11 11 3q1-1 2 0l9 8M4.6 9v10.5q0 1.5 1.5 1.5h3.4v-7h5v7h3.4q1.5 0 1.5-1.5V9"/></svg>Lokale mieszkalne</button><button class="tab" data-tab="swpl" title="Spółdzielcze własnościowe prawo do lokalu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21h20M4 21V4a1 1 0 0 1 1-1h10v18m0-12h5v12M8 7h.5m3 0h.5m-4 4h.5m3 0h.5M8 15h.5m3 0h.5M9 21v-3h2v3"/></svg>SWPL</button><button class="tab" data-tab="land"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15m6-12v15"/></svg>Nieruchomości gruntowe</button><button class="tab" data-tab="life"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10 12 2l10 8M5 8v13h14V8"/><path d="M12 17l-3.1-3.2c-2-2.5 1.1-5.3 3.1-3 2-2.3 5.1.5 3.1 3Z"/></svg>Umowa dożywocia</button></div>
 <section id="estate" class="layout">
 <form class="panel" id="estateForm" autocomplete="off">
 <h2>Parametry sprawy spadkowej</h2>
@@ -702,7 +729,7 @@ body:has(#settingsDialog[open]){overflow:hidden}
  </div>
 </dialog>
 <div id="prefToast" role="status" hidden></div>
-<div class="footer">Narzędzie wewnętrzne · wersja 71. Prototyp do testowania. Przed wykorzystaniem w kancelarii należy zweryfikować konkretne czynności, stawki i zasady rozliczania.</div>
+<div class="footer">Narzędzie wewnętrzne · wersja 72. Prototyp do testowania. Przed wykorzystaniem w kancelarii należy zweryfikować konkretne czynności, stawki i zasady rozliczania.</div>
 <script>
 /* Nawigacja kategorii działa niezależnie od inicjalizacji kalkulatorów. */
 (function(){
@@ -719,7 +746,7 @@ body:has(#settingsDialog[open]){overflow:hidden}
       tab.classList.toggle('active',active);
       tab.setAttribute('aria-selected',active?'true':'false');
     });
-    ['estate','reject','locals','swpl','land'].forEach(function(id){
+    ['estate','reject','locals','swpl','land','life'].forEach(function(id){
       const panel=document.getElementById(id);
       if(panel) panel.classList.toggle('hidden',id!==target);
     });
@@ -739,7 +766,7 @@ function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':
 
 function updatePrintCaseTitle(){const name=$('caseName').value.trim();$('printCaseTitle').textContent=name?'Sprawa spadkowa – '+name:'Sprawa spadkowa'}
 
-function recalculateAll(){recalcEstate();recalcReject();recalcLocals();recalcSwpl();recalcLand();}
+function recalculateAll(){recalcEstate();recalcReject();recalcLocals();recalcSwpl();recalcLand();recalcLife();}
 
 const estateRoles={
  heir:['Spadkobierca ustawowy','nodp','accept'],
@@ -1403,12 +1430,6 @@ function setupLand(root, field, recalculate, parseShare) {
  }
  kind.addEventListener('change',switchKind);
  field('landLien').addEventListener('change',()=>{field('landJoint').checked=false;});
- function normalizeBook(raw) {
-  const compact=raw.toUpperCase().replace(/[\s-]/g,'');
-  if (/^.{4}\/\d{1,8}$/.test(compact)) return '';
-  const match=compact.match(/^([A-Z]{2}\d[A-Z])\/?(\d{1,8})\/?(\d)$/);
-  return match ? match[1]+'/'+match[2].padStart(8,'0')+'/'+match[3] : '';
- }
  books.addEventListener('focusout',e=>{
   if (e.target.matches('.book-id')) e.target.value=normalizeBook(e.target.value)||e.target.value.trim().toUpperCase();
  });
@@ -1616,6 +1637,7 @@ function setupPropertyDocuments(root, coop, field, land) {
   return section;
  }
  function add(section, title, applies = () => true, hint = '', automaticWhen = () => false, reminder = '') {
+  if(section.dataset.plots){const active=applies; applies=()=>land.built()&&active();}
   const row = document.createElement('div');
   row.className = 'document-row';
   const label = document.createElement('span');
@@ -1684,7 +1706,7 @@ function setupPropertyDocuments(root, coop, field, land) {
  }
 
  const property = group(land ? 'Nieruchomość i podstawa nabycia' : coop ? 'Prawo do lokalu' : 'Lokal i podstawa nabycia');
- const sale = () => land ? !field('lKind').value.startsWith('gift') : field('lKind').value.startsWith('sale');
+ const sale = () => land?.life ? false : land ? !field('lKind').value.startsWith('gift') : field('lKind').value.startsWith('sale');
  const existingBook = () => !coop || field('swBook').value === 'existing';
  let updateBookNumber = () => {};
  let resetBookNumber = () => {};
@@ -1730,6 +1752,7 @@ function setupPropertyDocuments(root, coop, field, land) {
 
  if (land) {
   const survey = group('Grunt, ewidencja i plan miejscowy');
+  if(land.life)survey.dataset.plots='1';
   add(survey, 'Zaświadczenie o przeznaczeniu w planie miejscowym, wypis z planu lub zaświadczenie o braku planu z informacją o warunkach zabudowy', undefined, 'Urząd miasta lub gminy', autoDoc('docPlan'));
   add(survey, 'Wypis z rejestru gruntów', undefined, 'Starostwo powiatowe', autoDoc('docLand'));
   add(survey, 'Wypis z kartoteki budynków', land.built, 'Starostwo powiatowe', autoDoc('docBuilding',land.built));
@@ -1742,6 +1765,7 @@ function setupPropertyDocuments(root, coop, field, land) {
   add(survey, 'Mapa zasadnicza', land.built, 'Gdy brak kartoteki budynków.');
   add(survey, 'Zrzeczenie się służebności z podpisem notarialnie poświadczonym albo akt zgonu');
   const farm = group('Grunty rolne i rolnik indywidualny', true);
+  if(land.life)farm.dataset.plots='1';
   add(farm, 'Decyzja KOWR ze zgodą na nabycie nieruchomości');
   add(farm, 'Decyzja KOWR ze zgodą na zbycie przed upływem 5 lat', undefined,
    'Sprawdź datę nabycia, zastosowanie art. 2b UKUR i wyjątki.');
@@ -1758,7 +1782,7 @@ function setupPropertyDocuments(root, coop, field, land) {
   'Przy dokumencie zagranicznym sprawdź potrzebę tłumaczenia przysięgłego, apostille lub legalizacji.');
 
  const bank = group('Finansowanie i hipoteka');
- const mortgage = () => !land?.conditional() && (!coop || field('swBook').value !== 'none') && hasMortgage(field);
+ const mortgage = () => !land?.life && !land?.conditional() && (!coop || field('swBook').value !== 'none') && hasMortgage(field);
  const loanDocuments = () => mortgage() && field('lMortgageBank').checked;
  add(bank, 'Umowa kredytu', mortgage, '', autoDoc('docCredit',loanDocuments));
  add(bank, 'Umowa pożyczki', mortgage);
@@ -1813,6 +1837,120 @@ function setupPropertyDocuments(root, coop, field, land) {
   for (const section of sections) if (section.tagName==='DETAILS') section.open=false;
  }
  return {update, reset};
+}
+
+ function normalizeBook(raw) {
+  const compact=raw.toUpperCase().replace(/[\s-]/g,'');
+  if (/^.{4}\/\d{1,8}$/.test(compact)) return '';
+  const match=compact.match(/^([A-Z]{2}\d[A-Z])\/?(\d{1,8})\/?(\d)$/);
+  return match ? match[1]+'/'+match[2].padStart(8,'0')+'/'+match[3] : '';
+ }
+ function parsePropertyShare(input){
+  const raw=input.trim().replace(/\s/g,'').replace(',','.');
+  if(/^\d+\/\d+$/.test(raw)){
+   const [a,b]=raw.split('/').map(Number);
+   return a>0&&a<=b&&Number.isSafeInteger(b)?a/b:0;
+  }
+  if(!/^\d+(\.\d+)?%?$/.test(raw))return 0;
+  const n=Number(raw.replace('%',''));
+  return n>0&&n<=100?n/100:0;
+ }
+ // Grupowanie tysięcy nie może zmieniać kwoty podczas edycji groszy.
+ function landAmount(raw) {
+  raw=raw.trim().replace(/\s*zł$/i,'').trim();
+  if (!raw) return '';
+  const match=raw.match(/^(\d+|\d{1,3}(?:\.\d{3})+|\d{1,3}(?:\s\d{3})+)(?:([,.])(\d{0,2}))?$/);
+  if (!match) return null;
+  const digits=match[1].replace(/\D/g,'');
+  if (digits.length>12) return null;
+  return digits.replace(/\B(?=(\d{3})+(?!\d))/g,'.')+(match[2]?match[2]+match[3]:'');
+ }
+ function decimalComma(amount) {
+  return amount.replace(/\.(\d{0,2})$/,',$1');
+ }
+ function bindGroupedAmount(box) {
+  box.addEventListener('beforeinput',e=>{
+   if (e.isComposing || !box.value.includes('.') || landAmount(box.value)===null) return;
+   if (box.selectionStart===box.value.length && e.inputType==='insertText' &&
+       (/^[.,]$/.test(e.data) || /[.,]\d{0,2}$/.test(box.value))) return;
+   const withoutGroups=s=>s.replace(/\.(?=\d{3})/g,'');
+   const start=box.selectionStart,end=box.selectionEnd,old=box.value;
+   box.value=withoutGroups(old);
+   const offset=n=>n-Array.from(old.matchAll(/\.(?=\d{3})/g)).filter(m=>m.index<n).length;
+   box.setSelectionRange(offset(start),offset(end));
+  });
+  box.addEventListener('blur',()=>{
+   const value=landAmount(box.value);
+   if(value!==null) box.value=decimalComma(value).replace(/,$/,'');
+  });
+ }
+function formatGroupedAmount(el,next=landAmount(el.value)){
+  if(next===null||next===el.value)return;
+  const position=el.selectionStart??el.value.length;
+   const boundary=(s,n)=>Array.from(s.matchAll(/[\d,]|\.(?!\d{3})/g)).filter(m=>m.index<n).length;
+   const left=boundary(el.value,position);
+   el.value=next;
+   let pos=0;
+   while(pos<next.length && boundary(next,pos)<left) pos++;
+   el.setSelectionRange(pos,pos);
+   return;
+  }
+
+function propertyBreakdown($,val,fees,copies,taxes,courts,extras){
+ const vat=val('lVat')/100;
+ // Kwoty w podsumowaniu wynikają z tych samych pozycji, które widać w rozliczeniu.
+ const sum=items=>items.reduce((total,item)=>total+item.amount,0);
+ const currency=n=>Math.round((n+1e-9)*100)/100;
+ const charges = [...fees, ...copies];
+ const net = currency(charges.reduce((amount,item) => amount + currency(item.amount), 0));
+ const vatAmount=currency(net*vat);
+ const gross=currency(net+vatAmount);
+ // Rozdziel grosze z zaokrąglenia VAT tak, żeby pozycje sumowały się do wynagrodzenia.
+ let assignedCents = 0;
+ for (const item of charges) {
+  const exact = currency(item.amount) * (1 + vat) * 100;
+  item.grossCents = Math.floor(exact + 1e-7);
+  item.remainder = exact - item.grossCents;
+  assignedCents += item.grossCents;
+ }
+ const difference = Math.round(gross * 100) - assignedCents;
+ const byRemainder = charges.slice().sort((a,b) => b.remainder - a.remainder);
+ for (const item of byRemainder.slice(0, Math.max(0, difference))) item.grossCents++;
+ function grossLines(items) {
+  return items.map(item => {
+   const detail = [money(item.amount)+' netto', item.detail].filter(Boolean).join(' · ');
+   return line(item.name, detail, item.grossCents / 100);
+  }).join('');
+ }
+ const total=gross+(sum(taxes)+sum(extras)+sum(courts));
+ const lines=items=>items.map(item=>line(item.name,item.detail,item.amount)).join('');
+ const subtotal=(label,amount)=>`<div class="line local-subtotal"><span>${label}</span><strong>${money(amount)}</strong></div>`;
+ const block=(title,content)=>`<section class="act-block"><h3 class="act-title">${title}</h3>${content}</section>`;
+ function costGroup(title,items,label){
+  if(!items.length)return '';
+  return block(title,lines(items)+(items.length>1?subtotal(label,sum(items)):''));
+ }
+ const copyLines=copies.length?'<h4 class="cost-heading">Wypisy brutto</h4>'+grossLines(copies):'';
+ const payTotal = `<div class="line property-pay-total"><div>Wynagrodzenie brutto
+  <span class="detail">${money(net)} netto + ${money(vatAmount)} VAT (${val('lVat')}%)</span>
+  </div><strong>${money(gross)}</strong></div>`;
+ $('lTotal').textContent=money(total);
+ $('lBreakdown').innerHTML=[
+  block('Wynagrodzenie notariusza', '<h4 class="cost-heading">Czynności brutto</h4>'+grossLines(fees)+copyLines+payTotal),
+  costGroup('Podatki',taxes,'Suma podatków'),
+  costGroup('Opłaty sądowe',courts,'Suma opłat sądowych'),
+  costGroup('Opłaty dodatkowe',extras,'Suma opłat dodatkowych'),
+  subtotal('Łączny koszt brutto',total)
+ ].join('');
+}
+
+
+function propertyCopies(root,$,val,add,copies,extras,land,book){
+ const fieldKey=el=>el.id.slice(el.id.indexOf('lCopy_'));
+ root.querySelectorAll('.copy-check').forEach(x=>{if(!x.checked || (x.closest('.copy-option').hidden))return;const id=fieldKey(x).replace('lCopy_','');if(!book && (id==='court'||id==='bank'))return;const qty=Math.max(1,Math.floor(Number($('lQty_'+id).value)||1)),raw=$('lRate_'+id).value.trim(),rate=raw===''?val('lCopyFee'):Math.max(0,Number(raw)||0),amount=qty*rate;const names={parties:'strony czynności',court:'sąd wieczystoksięgowy',starostwo:'starostwo / EGiB',gmina:'gmina',coop:'spółdzielnia mieszkaniowa',kas:'Szef KAS',mswia:'MSWiA',bank:'bank',preemption:land?.conditional()?'uprawniony z prawa pierwokupu':land?'uprawniony z prawa pierwokupu lub nabycia':'uprawniony z prawa pierwokupu',other:'inny / dodatkowy'};copies.push(add('Wypis – '+names[id],qty>1?`${qty} × ${money(rate)} netto`:'',amount));});
+ if(!land?.conditional() && $('lForeign').checked){extras.push(add('Elektroniczne umieszczenie wypisu do MSWiA','',prefs.get(root.id,'foreignRate')));}
+ if(!land?.conditional() && $('lKasCrewan').checked){extras.push(add('Umieszczenie wypisu w CREWAN','',prefs.get(root.id,'crewanRate')));}
+
 }
 
 function bindPropertyCalculator(root,coop){
@@ -1930,46 +2068,8 @@ function bindPropertyCalculator(root,coop){
   $('lTotal').textContent='Do uzupełnienia';
   $('lBreakdown').innerHTML='<div class="note" role="status">'+escapeHtml(message)+'</div>';
  }
- function ownershipShare(input = $('ownershipShare').value){
-  const raw=input.trim().replace(/\s/g,'').replace(',','.');
-  if(/^\d+\/\d+$/.test(raw)){
-   const [a,b]=raw.split('/').map(Number);
-   return a>0&&a<=b&&Number.isSafeInteger(b)?a/b:0;
-  }
-  if(!/^\d+(\.\d+)?%?$/.test(raw))return 0;
-  const n=Number(raw.replace('%',''));
-  return n>0&&n<=100?n/100:0;
- }
- // Grupowanie tysięcy nie może zmieniać kwoty podczas edycji groszy.
- function landAmount(raw) {
-  raw=raw.trim().replace(/\s*zł$/i,'').trim();
-  if (!raw) return '';
-  const match=raw.match(/^(\d+|\d{1,3}(?:\.\d{3})+|\d{1,3}(?:\s\d{3})+)(?:([,.])(\d{0,2}))?$/);
-  if (!match) return null;
-  const digits=match[1].replace(/\D/g,'');
-  if (digits.length>12) return null;
-  return digits.replace(/\B(?=(\d{3})+(?!\d))/g,'.')+(match[2]?match[2]+match[3]:'');
- }
- function decimalComma(amount) {
-  return amount.replace(/\.(\d{0,2})$/,',$1');
- }
- for (const id of (isLand ? ['lValue','lMortgageBase','lMortgageValue'] : ['lMortgageValue'])) {
-  const box=$(id);
-  box.addEventListener('beforeinput',e=>{
-   if (e.isComposing || !box.value.includes('.') || landAmount(box.value)===null) return;
-   if (box.selectionStart===box.value.length && e.inputType==='insertText' &&
-       (/^[.,]$/.test(e.data) || /[.,]\d{0,2}$/.test(box.value))) return;
-   const withoutGroups=s=>s.replace(/\.(?=\d{3})/g,'');
-   const start=box.selectionStart,end=box.selectionEnd,old=box.value;
-   box.value=withoutGroups(old);
-   const offset=n=>n-Array.from(old.matchAll(/\.(?=\d{3})/g)).filter(m=>m.index<n).length;
-   box.setSelectionRange(offset(start),offset(end));
-  });
-  box.addEventListener('blur',()=>{
-   const value=landAmount(box.value);
-   if(value!==null) box.value=decimalComma(value).replace(/,$/,'');
-  });
- }
+ function ownershipShare(input = $('ownershipShare').value){return parsePropertyShare(input)}
+ for (const id of (isLand ? ['lValue','lMortgageBase','lMortgageValue'] : ['lMortgageValue'])) bindGroupedAmount($(id));
  function swAmount(input){
   if (isLand || input===alternative) return landAmount(input.value);
   const raw=input.value.trim().replace(/\s/g,'').replace(/zł$/i,'');
@@ -1984,15 +2084,7 @@ function bindPropertyCalculator(root,coop){
   const next=swAmount(el);
   if(next===null||next===el.value)return;
   const position=el.selectionStart??el.value.length;
-  if (isLand || el===alternative) {
-   const boundary=(s,n)=>Array.from(s.matchAll(/[\d,]|\.(?!\d{3})/g)).filter(m=>m.index<n).length;
-   const left=boundary(el.value,position);
-   el.value=next;
-   let pos=0;
-   while(pos<next.length && boundary(next,pos)<left) pos++;
-   el.setSelectionRange(pos,pos);
-   return;
-  }
+  if (isLand || el===alternative) return formatGroupedAmount(el,next);
   const left=el.value.slice(0,position).replace(/[^\d,]/g,'').length;
   el.value=next;
   let pos=0,seen=0;
@@ -2233,9 +2325,7 @@ function recalcLocals(){
   fees.push(add(title,quote.detail,quote.fee));
   taxes.push(add('PCC od hipoteki',base>0?'0,1% od kwoty wierzytelności '+money(base)+' · art. 7 ust. 1 pkt 7 lit. a ustawy o PCC':'Wierzytelność o wysokości nieustalonej · art. 7 ust. 1 pkt 7 lit. b ustawy o PCC',pcc));
  }
- root.querySelectorAll('.copy-check').forEach(x=>{if(!x.checked || (isLand && x.closest('.copy-option').hidden))return;const id=fieldKey(x).replace('lCopy_','');if(!isBook() && (id==='court'||id==='bank'))return;const qty=Math.max(1,Math.floor(Number($('lQty_'+id).value)||1)),raw=$('lRate_'+id).value.trim(),rate=raw===''?val('lCopyFee'):Math.max(0,Number(raw)||0),amount=qty*rate;const names={parties:'strony czynności',court:'sąd wieczystoksięgowy',starostwo:'starostwo / EGiB',gmina:'gmina',coop:'spółdzielnia mieszkaniowa',kas:'Szef KAS',mswia:'MSWiA',bank:'bank',preemption:land?.conditional()?'uprawniony z prawa pierwokupu':land?'uprawniony z prawa pierwokupu lub nabycia':'uprawniony z prawa pierwokupu',other:'inny / dodatkowy'};copies.push(add('Wypis – '+names[id],qty>1?`${qty} × ${money(rate)} netto`:'',amount));});
- if(!land?.conditional() && $('lForeign').checked){extras.push(add('Elektroniczne umieszczenie wypisu do MSWiA','',prefs.get(root.id,'foreignRate')));}
- if(!land?.conditional() && $('lKasCrewan').checked){extras.push(add('Umieszczenie wypisu w CREWAN','',prefs.get(root.id,'crewanRate')));}
+ propertyCopies(root,$,val,add,copies,extras,land,isBook());
  const manual=isBook()?$('lCourtManual').value.trim():'';
  if(manual!==''){
   courts.push(add('Łączna kwota wpisana ręcznie',landResult?.warning || 'Zastępuje zaznaczone pozycje',val('lCourtManual')));
@@ -2260,50 +2350,7 @@ function recalcLocals(){
   });
  }
 
- // Kwoty w podsumowaniu wynikają z tych samych pozycji, które widać w rozliczeniu.
- const sum=items=>items.reduce((total,item)=>total+item.amount,0);
- const currency=n=>Math.round((n+1e-9)*100)/100;
- const charges = [...fees, ...copies];
- const net = currency(charges.reduce((amount,item) => amount + currency(item.amount), 0));
- const vatAmount=currency(net*vat);
- const gross=currency(net+vatAmount);
- // Rozdziel grosze z zaokrąglenia VAT tak, żeby pozycje sumowały się do wynagrodzenia.
- let assignedCents = 0;
- for (const item of charges) {
-  const exact = currency(item.amount) * (1 + vat) * 100;
-  item.grossCents = Math.floor(exact + 1e-7);
-  item.remainder = exact - item.grossCents;
-  assignedCents += item.grossCents;
- }
- const difference = Math.round(gross * 100) - assignedCents;
- const byRemainder = charges.slice().sort((a,b) => b.remainder - a.remainder);
- for (const item of byRemainder.slice(0, Math.max(0, difference))) item.grossCents++;
- function grossLines(items) {
-  return items.map(item => {
-   const detail = [money(item.amount)+' netto', item.detail].filter(Boolean).join(' · ');
-   return line(item.name, detail, item.grossCents / 100);
-  }).join('');
- }
- const total=gross+(sum(taxes)+sum(extras)+sum(courts));
- const lines=items=>items.map(item=>line(item.name,item.detail,item.amount)).join('');
- const subtotal=(label,amount)=>`<div class="line local-subtotal"><span>${label}</span><strong>${money(amount)}</strong></div>`;
- const block=(title,content)=>`<section class="act-block"><h3 class="act-title">${title}</h3>${content}</section>`;
- function costGroup(title,items,label){
-  if(!items.length)return '';
-  return block(title,lines(items)+(items.length>1?subtotal(label,sum(items)):''));
- }
- const copyLines=copies.length?'<h4 class="cost-heading">Wypisy brutto</h4>'+grossLines(copies):'';
- const payTotal = `<div class="line property-pay-total"><div>Wynagrodzenie brutto
-  <span class="detail">${money(net)} netto + ${money(vatAmount)} VAT (${val('lVat')}%)</span>
-  </div><strong>${money(gross)}</strong></div>`;
- $('lTotal').textContent=money(total);
- $('lBreakdown').innerHTML=[
-  block('Wynagrodzenie notariusza', '<h4 class="cost-heading">Czynności brutto</h4>'+grossLines(fees)+copyLines+payTotal),
-  costGroup('Podatki',taxes,'Suma podatków'),
-  costGroup('Opłaty sądowe',courts,'Suma opłat sądowych'),
-  costGroup('Opłaty dodatkowe',extras,'Suma opłat dodatkowych'),
-  subtotal('Łączny koszt brutto',total)
- ].join('');
+ propertyBreakdown($,val,fees,copies,taxes,courts,extras);
 }
 
 $('lPccSaleDefault').onclick=()=>{localPccManual=false;recalcLocals()};
@@ -2436,12 +2483,243 @@ $('lCourtOptions').addEventListener('click',e=>{
  return recalcLocals;
 }
 // Wyłącznie jawnie zdefiniowane parametry. Brak pól tekstowych i danych sprawy.
+function createLifeSection(template) {
+ const root=template.cloneNode(true);
+ root.id='life';
+ const field=id=>root.querySelector('#land-'+id);
+ root.querySelector('h2').textContent='Umowa dożywocia';
+ root.querySelector('[for="land-lKind"]').textContent='Przedmiot umowy';
+ field('lKind').innerHTML='<option value="flat">Lokal mieszkalny</option><option value="plots">Działki zabudowane</option>';
+ field('landStage').remove();
+ field('landReminder').remove();
+ for(const id of ['lSalePccSection','lGiftExemptionToggle','lGiftTaxSection'])field(id).remove();
+ root.querySelector('[data-mortgage]').remove();
+ root.querySelector('[data-kw] .subpanel').remove();
+ root.querySelector('[for="land-lValue"]').textContent='Łączna wartość rynkowa przenoszonej własności (zł)';
+ field('lValue').nextElementSibling.textContent='Przy udziale wpisz wartość nabywanego udziału. Przy kilku działkach podaj ich łączną wartość. Udziały w KW wpływają tylko na opłatę sądową.';
+ field('lVat').closest('.field').insertAdjacentHTML('beforebegin',`
+  <div class="life-rates">
+   <div>Taksa netto<strong id="land-mainFee">—</strong></div>
+   <div>PCC 2%<strong id="land-pcc">—</strong></div>
+  </div>
+  <div class="subpanel life-service">
+   <label class="switchline"><input type="checkbox" id="land-service">Ustanowienie służebności mieszkania</label>
+   <div id="land-serviceBox" hidden>
+    <div class="field"><label for="land-serviceBase">Wartość obciążonej nieruchomości (zł)</label>
+     <input id="land-serviceBase" type="text" inputmode="decimal" autocomplete="off" placeholder="Domyślnie wartość z umowy">
+     <small>Puste pole przyjmuje wartość z umowy. Jeśli służebność obejmuje inny zakres, wpisz wartość obciążonej nieruchomości.</small>
+    </div>
+    <div class="life-estimate">
+     <span>Wartość służebności · 4% × 10 lat</span><strong id="land-serviceValue">—</strong>
+     <span>Taksa z § 3 · netto</span><strong id="land-serviceFee">—</strong>
+    </div>
+    <label class="switchline"><input type="checkbox" id="land-useServiceFee">Dolicz wyliczoną taksę</label>
+    <div class="field"><label for="land-serviceFixed">Stała taksa za służebność netto (zł)</label>
+     <input id="land-serviceFixed" type="number" step="0.01" min="0" placeholder="Opcjonalna kwota ręczna" autocomplete="off">
+    </div>
+    <p id="land-serviceStatus" role="status"></p>
+   </div>
+  </div>`);
+ root.querySelector('.land-books-heading b').textContent='Księgi wieczyste i opłaty sądowe';
+ root.querySelector('.land-books .hint').textContent='Dodaj jedną pozycję na księgę. Numer KW możesz uzupełnić później. Wpisz udział jako ułamek lub procent, np. 3/4 albo 75%. Pełna własność to 1/1.';
+ root.querySelector('.book-tip').textContent='Liczbę wniosków KW i wypisów do sądu ustaw osobno.';
+ const summary=root.querySelector('.panel:last-child');
+ summary.querySelector('.note').textContent='Kalkulacja przyjmuje pełną stawkę z § 3. Przy domu jednorodzinnym sprawdź zastosowanie § 6 pkt 18. Wartość służebności obliczana jest według art. 12 ust. 1 pkt 1 i ust. 2 ustawy o podatku od spadków i darowizn.';
+ for(const el of root.querySelectorAll('[id]'))el.id=el.id.replace(/^land-/,'life-');
+ for(const el of root.querySelectorAll('[for]'))el.htmlFor=el.htmlFor.replace(/^land-/,'life-');
+ template.after(root);
+ return root;
+}
+function bindLifeCalculator(root) {
+ const $=key=>document.getElementById('life-'+key);
+ const plots=()=>$('lKind').value==='plots';
+ const documents=setupPropertyDocuments(root,false,$,{life:true,built:plots,detached:()=>false,conditional:()=>false});
+ const books=$('landBooks');
+ const shown=root.querySelector('.land-description');
+ const refs=['lValue','serviceBase'];
+ for(const key of refs)bindGroupedAmount($(key));
+ const val=key=>Number($(key).value)||0;
+ const round=n=>Math.round((n+1e-9)*100)/100;
+ const amount=key=>{
+  const raw=landAmount($(key).value);
+  return raw?Number(decimalComma(raw).replace(/\./g,'').replace(',','.')):0;
+ };
+ function switchProperty(){
+  const profile=plots()?'land':'locals';
+  const defaults=prefs.get('life',profile);
+  for(const box of root.querySelectorAll('.copy-check')){
+   const id=box.id.slice('life-lCopy_'.length);
+   const hidden=id==='gmina'&&!plots();
+   box.closest('.copy-option').hidden=hidden;
+   box.checked=!hidden && !!defaults['lCopy_'+id];
+   $('lQty_'+id).value=defaults['lQty_'+id]??1;
+   $('lRate_'+id).value='';
+  }
+  $('lCopyFee').value=defaults.lCopyFee;
+  $('lKasCrewan').checked=defaults.lKasCrewan;
+  $('lForeign').checked=defaults.lCopy_mswia;
+ }
+ function addBook(){
+  const card=document.createElement('div');
+  card.className='land-book';
+  card.innerHTML=`
+   <div class="land-books-heading"><strong></strong><button class="small" type="button">Usuń KW</button></div>
+   <div class="life-book-inputs">
+    <label>Numer KW<input type="text" class="book-id" autocomplete="off" placeholder="np. WA1M/12345/6"></label>
+    <label>Udział w prawie<input class="book-share" type="text" value="1/1" placeholder="1/2 lub 50%"></label>
+   </div>
+   <label class="switchline"><input class="life-owner" type="checkbox" checked>Wpis własności <b></b></label>
+   <label class="switchline"><input class="life-right" type="checkbox" checked>Wpis prawa dożywocia <b>150 zł</b></label>
+   <label class="switchline life-extra" hidden><input class="life-separate" type="checkbox">Osobny wpis służebności mieszkania <b>200 zł</b></label>
+   <div class="book-fee"></div>`;
+  card.querySelector('button').onclick=()=>{
+   if(books.childElementCount>1){card.remove();recalc()}
+  };
+  books.append(card);
+  return card;
+ }
+ function calculateBooks(servitude,entries){
+  const seen=new Set(),labels=[];
+  let message='';
+  for(const [i,card] of Array.from(books.children).entries()){
+   const q=selector=>card.querySelector(selector);
+   const num=q('.book-id').value.trim(),normalized=normalizeBook(num);
+   const label=normalized?'KW '+normalized:'KW nr '+(i+1);
+   const owner=q('.life-owner').checked;
+   const share=q('.book-share');
+   share.disabled=!owner;
+   const fraction=parsePropertyShare(share.value);
+   q('strong').textContent='Księga '+(i+1);
+   q('button').hidden=books.childElementCount===1;
+   q('.life-extra').hidden=!servitude;
+   if(!servitude)q('.life-separate').checked=false;
+   const cost=owner && fraction ? proportionalEntryFee(200,fraction) : 0;
+   q('.life-owner').closest('label').querySelector('b').textContent=owner?(fraction?money(cost):'—'):'';
+   const right=q('.life-right').checked, separate=servitude&&q('.life-separate').checked;
+   let problem='';
+   if(num&&!normalized)problem='Sprawdź numer księgi '+(i+1)+' lub pozostaw puste pole.';
+   else if(normalized&&seen.has(normalized))problem='Powtórzony numer KW w pozycji '+(i+1)+'.';
+   else if(owner&&!fraction)problem='Podaj udział w księdze '+(i+1)+', np. 3/4 albo 75%.';
+   if(normalized)seen.add(normalized);
+   labels.push(label);
+   const preview=q('.book-fee');
+   preview.classList.toggle('life-error',!!problem);
+   if(problem){preview.textContent=problem;message=message||problem;continue}
+   const total=cost+(right?150:0)+(separate?200:0);
+   preview.textContent=(owner?'Udział '+percentage(fraction*100)+' · ':'')+'Opłaty w tej KW: '+money(total);
+   if(owner)entries.push({name:'Wpis własności – '+label,detail:fraction<1?'Udział '+escapeHtml(share.value.trim())+' ('+percentage(fraction*100)+') · minimum 100 zł · art. 42 ust. 2':'art. 42 ust. 1',amount:cost});
+   if(right)entries.push({name:'Wpis prawa dożywocia – '+label,detail:'art. 43 pkt 3',amount:150});
+   if(separate)entries.push({name:'Odrębny wpis służebności mieszkania – '+label,detail:'art. 42 ust. 1',amount:200});
+  }
+  return {message,labels};
+ }
+ function recalc(){
+  documents.update();
+  const who=$('lCaseName').value.trim();
+  $('lPrintTitle').textContent='Umowa dożywocia'+(who?' – '+who:'');
+  const value=amount('lValue'),enabled=$('service').checked;
+  const override=$('serviceBase').value.trim();
+  const base=enabled?(override?amount('serviceBase'):value):0;
+  const serviceValue=round(base*0.4);
+  const max=value>0?maximumFee(value):0;
+  const maxService=serviceValue>0?maximumFee(serviceValue):0;
+  const needsLimit=Math.max(max,maxService)>15000;
+  $('swLimit').classList.toggle('hidden',!needsLimit);
+  const noLimit=needsLimit&&!$('swGroup').value;
+  const limit=val('swGroup')||25000;
+  const fee=round(Math.min(limit,max)),serviceFee=round(Math.min(limit,maxService));
+  const tax=Math.round(Math.round(value)*0.02);
+  $('pcc').textContent=value?money(tax):'—';
+  $('mainFee').textContent=value&&(!noLimit||max<=15000)?money(fee):'—';
+  $('serviceBox').hidden=!enabled;
+  $('serviceValue').textContent=serviceValue?money(serviceValue):'—';
+  $('serviceFee').textContent=serviceValue&&(!noLimit||maxService<=15000)?money(serviceFee):'—';
+  const fixed=$('serviceFixed'),choice=$('useServiceFee');
+  const manual=fixed.value!==''||fixed.validity.badInput;
+  if(manual)choice.checked=false;
+  choice.disabled=manual;
+  const charge=enabled&&(manual||choice.checked);
+  const amountDue=manual?val('serviceFixed'):serviceFee;
+  const invalid=el=>!el.value||!el.validity.valid||el.valueAsNumber>999999999999;
+  const status=$('serviceStatus');
+  status.textContent=manual&&invalid(fixed)?'Sprawdź stałą kwotę netto.':
+   !serviceValue?'Podaj wartość nieruchomości, aby zobaczyć wyliczenie.':
+   noLimit&&maxService>15000&&!manual?'Wybierz limit taksy, aby zobaczyć wyliczenie.':
+   charge?(manual?'Doliczono kwotę ręczną. Wyczyść ją, aby wrócić do podglądu.':'Wybrano taksę z § 3.'):'Tylko podgląd. Taksa za służebność nie została doliczona.';
+  const courts=[],fees=[],copies=[],extras=[],taxes=[];
+  const book=calculateBooks(enabled,courts);
+  const requests=$('lKw').checked;
+  $('landRequests').disabled=$('lKwFee').disabled=!requests;
+  const context=[plots()?'Działki zabudowane':'Lokal mieszkalny',value?money(value):'',book.labels.join(', ')];
+  if(enabled)context.push('Służebność mieszkania'+(serviceValue?' · wartość '+money(serviceValue):'')+(charge?'':' · bez dodatkowej taksy'));
+  shown.textContent=context.filter(Boolean).join(' · ');
+  function incomplete(message){
+   $('lTotal').textContent='Do uzupełnienia';
+   $('lBreakdown').innerHTML='<div class="note" role="status">'+escapeHtml(message)+'</div>';
+  }
+  if(!value)return incomplete('Podaj wartość rynkową nieruchomości lub przenoszonego udziału, np. 500.000 zł.');
+  if(noLimit&&(max>15000||choice.checked))return incomplete('Wybierz limit taksy dla stron czynności.');
+  if(enabled&&!serviceValue)return incomplete('Sprawdź wartość obciążonej nieruchomości.');
+  if(enabled&&manual&&invalid(fixed))return incomplete('Sprawdź stałą taksę za służebność.');
+  if(book.message)return incomplete(book.message);
+  if(invalid($('lVat'))||val('lVat')>100)return incomplete('Podaj stawkę VAT od 0 do 100%.');
+  if(requests&&(invalid($('lKwFee'))||invalid($('landRequests'))))return incomplete('Sprawdź liczbę wniosków KW i wynagrodzenie netto za wniosek.');
+  for(const box of root.querySelectorAll('.copy-check:checked')){
+   if(box.closest('.copy-option').hidden)continue;
+   const id=box.id.slice('life-lCopy_'.length),rate=$('lRate_'+id);
+   if(invalid($('lQty_'+id))||rate.validity.badInput||invalid(rate.value?rate:$('lCopyFee')))return incomplete('Sprawdź liczbę wypisów oraz stawkę netto – '+box.nextSibling.textContent.trim()+'.');
+  }
+  const add=(name,detail,amount)=>({name,detail,amount:round(amount)});
+  fees.push(add('Taksa za umowę dożywocia','Pełna stawka z § 3',fee));
+  if(charge)fees.push(add('Ustanowienie służebności mieszkania',manual?'Stała taksa wpisana ręcznie':'§ 3 · '+money(base)+' × 4% × 10 lat = '+money(serviceValue),amountDue));
+  if(requests)fees.push(add('Wniosek wieczystoksięgowy',val('landRequests')+' × '+money(val('lKwFee'))+' netto',val('lKwFee')*val('landRequests')));
+  taxes.push(add('PCC od umowy dożywocia','2% wartości · art. 7 ust. 1 pkt 2 lit. a ustawy o PCC',tax));
+  propertyCopies(root,$,val,add,copies,extras,null,true);
+  propertyBreakdown($,val,fees,copies,taxes,courts,extras);
+ }
+ $('landAdd').onclick=()=>{const card=addBook();recalc();card.querySelector('input').focus()};
+ books.addEventListener('focusout',e=>{
+  if(e.target.matches('.book-id'))e.target.value=normalizeBook(e.target.value)||e.target.value.trim().toUpperCase();
+ });
+ root.addEventListener('input',e=>{
+  if(!e.target.matches('input:not([type=checkbox])'))return;
+  if(refs.some(key=>$(key)===e.target))formatGroupedAmount(e.target);
+  recalc();
+ });
+ root.addEventListener('change',e=>{
+  if(e.target===$('lKind'))switchProperty();
+  if(e.target===$('lCopy_mswia'))$('lForeign').checked=e.target.checked;
+  if(e.target===$('service')&&!e.target.checked){
+   $('useServiceFee').checked=false;$('serviceFixed').value='';$('serviceBase').value='';
+  }
+  recalc();
+ });
+ function reset(){
+  prefs.activate('life');
+  documents.reset();
+  for(const el of root.querySelectorAll('input[id]')){
+   if(el.type==='checkbox')el.checked=el.defaultChecked;
+   else el.value=el.defaultValue;
+  }
+  $('lKind').value='flat';
+  $('swGroup').value='';
+  books.replaceChildren();
+  addBook();
+  switchProperty();
+  recalc();
+ }
+ root.querySelector('.detail-heading button').onclick=recalc;
+ $('lPrint').onclick=()=>window.print();
+ $('lReset').onclick=reset;
+ reset();
+ return recalc;
+}
 function createPreferences(){
  const storageKey='kalkulator-notarialny.preferences.v1';
- const titles={general:'Ogólne',estate:'Sprawy spadkowe',reject:'Odrzucenie spadku',locals:'Lokale mieszkalne',swpl:'SWPL',land:'Nieruchomości gruntowe'};
+ const titles={general:'Ogólne',estate:'Sprawy spadkowe',reject:'Odrzucenie spadku',locals:'Lokale mieszkalne',swpl:'SWPL',land:'Nieruchomości gruntowe',life:'Umowa dożywocia'};
  const areas=Object.keys(titles).slice(1);
- const prefixes={estate:'',reject:'',locals:'',swpl:'sw-',land:'land-'};
- const resets={estate:'resetEstate',reject:'rReset',locals:'lReset',swpl:'sw-lReset',land:'land-lReset'};
+ const prefixes={estate:'',reject:'',locals:'',swpl:'sw-',land:'land-',life:'life-'};
+ const resets={estate:'resetEstate',reject:'rReset',locals:'lReset',swpl:'sw-lReset',land:'land-lReset',life:'life-lReset'};
  const fields=[],factory={},live={},busy=new Set();
  const get=(area,key)=>live[area][key];
  const group=(page,label)=>({page,label});
@@ -2518,6 +2796,17 @@ function createPreferences(){
    add('rCopyRate','Za stronę netto (zł)');
    return;
   }
+  if(area==='life'){
+   section('Wnioski wieczystoksięgowe');
+   add('lKwFee','Wniosek netto (zł)');
+   number('landRequests','Liczba wniosków');
+   section('Dokumenty automatycznie oznaczane jako „Do otrzymania”');
+   flag('docBasis','Podstawa nabycia');
+   flag('docPlan','Plan miejscowy · działki');
+   flag('docLand','Wypis z rejestru gruntów · działki');
+   flag('docBuilding','Wypis z kartoteki budynków · działki');
+   return;
+  }
   section('Wynagrodzenie netto (zł)');
   add('lCopyFee','Jeden wypis');
   add('lKwFee','Wniosek do KW');
@@ -2559,6 +2848,7 @@ function createPreferences(){
   reject:'Dla każdego protokołu możesz ustalić własne wypisy. Liczba stron kopii aktu zgonu jest wspólna dla obu.',
   locals:'Ustawienia dotyczą sprzedaży i darowizny lokalu. Dokumenty pojawią się tylko przy odpowiednim rodzaju czynności.',
   swpl:'Ustawienia dotyczą sprzedaży i darowizny SWPL. Wniosek i wypis do sądu mają zastosowanie przy istniejącej lub zakładanej KW.',
+  life:'Wypisy i ich stawki są pobierane z ustawień lokali lub gruntów zależnie od przedmiotu umowy.',
   land:'W umowie warunkowej obowiązują osobne liczby wypisów. Dokumenty zależą także od zabudowy działki i odłączenia z KW.'
  };
  function valid(f,v){
@@ -2616,10 +2906,15 @@ function createPreferences(){
    $('statementsHint').textContent='Wypisy do odrębnych protokołów. Przyjęcie: '+values.acceptCopies+', odrzucenie: '+values.rejectCopies+', art. 1022 KC: '+values.combinedCopies+'.';
   }else if(area!=='reject'){
    const el=id=>$(prefixes[area]+id);
-   el('lMortgageClear').textContent='Wróć do '+short(values.lMortgageFee);
+   if(area==='life'){
+    // Zapamiętaj stawki wypisów dla bieżącej sprawy, także po zmianie ustawień.
+    for(const profile of ['locals','land']){
+     values[profile]=Object.fromEntries(fields.filter(f=>f.area===profile).map(f=>[f.id,saved[f.key]]));
+    }
+   }else el('lMortgageClear').textContent='Wróć do '+short(values.lMortgageFee);
    el('lKasCrewan').nextSibling.textContent=' Dolicz '+short(values.crewanRate)+' za umieszczenie wypisu w CREWAN (Szef KAS)';
    el('lForeign').nextSibling.textContent=' Dolicz '+short(values.foreignRate)+' za elektroniczne umieszczenie wypisu do MSWiA';
-   el('lForeign').defaultChecked=el('lForeign').checked=values.lCopy_mswia;
+   el('lForeign').defaultChecked=el('lForeign').checked=!!values.lCopy_mswia;
   }
  }
  function render(page){
@@ -2786,6 +3081,7 @@ function createPreferences(){
    localStorage.setItem(storageKey,encode(draft));
   }catch{feedback('Przeglądarka nie zapisała ustawień. Zezwól na zapis danych tej witryny lub wyeksportuj kopię do pliku.',true);return}
   const changed=areas.filter(a=>fields.some(f=>(f.area===a||f.area==='general')&&saved[f.key]!==draft[f.key]));
+  if(!changed.includes('life')&&changed.some(a=>a==='locals'||a==='land'))changed.push('life');
   saved={...draft};storageProblem=false;
   dialog.close();
   let deferred=false;
@@ -2814,11 +3110,13 @@ function createPreferences(){
 
 const cooperativeRoot=createCooperativeSection();
 const landRoot=createLandSection();
+const lifeRoot=createLifeSection(landRoot);
 const prefs=createPreferences();
 updateEstate();
 recalcReject();
 const recalcLocals=bindPropertyCalculator(document.getElementById('locals'),false);
 const recalcSwpl=bindPropertyCalculator(cooperativeRoot,true);
 const recalcLand=bindPropertyCalculator(landRoot,false);
+const recalcLife=bindLifeCalculator(lifeRoot);
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script></body></html>
