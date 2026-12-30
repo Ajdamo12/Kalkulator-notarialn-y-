@@ -459,6 +459,51 @@ body:has(#settingsDialog[open]){overflow:hidden}
 @media(max-width:540px),(min-width:851px) and (max-width:975px){
  .deed-fee{grid-template-columns:1fr}
 }
+
+@media screen and (min-width:971px){
+ .tabs{grid-template-columns:1fr 1.06fr 1.03fr .62fr 1.12fr .99fr .76fr}
+ .tabs .tab{font-size:13px;gap:7px;line-height:1.28;padding-inline:5px}
+ .tabs .tab svg{width:19px;height:19px}
+}
+@media screen and (min-width:751px) and (max-width:970px){
+ .tabs{grid-template-columns:repeat(12,minmax(0,1fr))}
+ .tabs .tab{grid-column:span 3}
+ .tabs .tab:nth-child(4){border-top:0}
+ .tabs .tab:nth-child(n+5){grid-column:span 4}
+}
+@media screen and (max-width:750px){
+ .tab[data-tab="taxes"]{grid-column:1/-1;border-top:1px solid #e4ebf3}
+}
+#life .book-detachment .book-detach-hint{margin:0 0 10px 24px}
+#taxes{align-items:start}
+#taxes .panel{min-width:0}
+#taxes [hidden]{display:none!important}
+#taxes .tax-modes{display:grid;grid-template-columns:1.6fr 1fr;gap:4px;background:#edf2f8;padding:4px;border-radius:12px;margin:6px 0 18px}
+#taxes .tax-modes button{min-height:40px;padding:7px;border:0;border-radius:9px;color:#425875;background:transparent;font-size:14px;font-weight:650}
+#taxes .tax-modes [aria-pressed=true]{color:white;background:#233c5f;box-shadow:0 2px 6px #19345621}
+#taxes .tax-card{padding:14px 16px;margin:12px 0;background:#f8fafd;border:1px solid #d5e0ed;border-radius:12px}
+#taxes .tax-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;color:#23436d;font-size:14px}
+#taxes .tax-head .small{background:white;border:1px solid #cfdae7;font-size:12px;padding:5px 10px}
+#taxes .field{display:block;min-width:0;margin:0 0 12px}
+#taxes label.field>span{display:block;color:#182f50;margin-bottom:6px;font-size:13px;font-weight:650}
+#taxes :is(input:not([type=checkbox]),select){width:100%;min-width:0;font-size:14px;font-weight:400;background:white}
+#taxes .switchline{display:flex;align-items:center;gap:9px;margin:12px 0 3px;color:#1c375b;font-size:14px;cursor:pointer}
+#taxes .switchline input{margin:0;width:17px;height:17px;flex-shrink:0;accent-color:#233c5f}
+#taxes :is(small,.hint,.tax-guide p){display:block;font-size:12.5px;line-height:1.5;color:#516982}
+#taxes .sd-calculation{margin-top:14px;padding-top:12px;border-top:1px solid #dee5ee}
+#taxes .tax-add{border:1px solid #b8cbe1;color:#204b77;background:#f3f7fc;min-height:39px;font-size:14px;font-weight:650;padding:8px 14px}
+#taxes .tax-guide{border-top:1px solid #dce5ef;margin-top:18px;padding:14px 0 0}
+#taxes .tax-guide summary{color:#304f75;font-weight:650;cursor:pointer;font-size:14px}
+#tax-description{margin:0 0 12px;color:#425875;font-size:14px;font-weight:650;overflow-wrap:anywhere}
+#taxes .act-title,#taxes .line>div{min-width:0;overflow-wrap:anywhere}
+#taxes .tax-due{font-weight:750;color:#172b47}
+#taxes .actions{margin-top:16px;flex-wrap:wrap}
+#taxes .actions button{font-size:13px;min-height:38px}
+#taxes button:disabled{opacity:.52;cursor:not-allowed}
+#taxes .total{font-size:clamp(23px,3vw,32px);overflow-wrap:anywhere}
+@media screen and (min-width:851px){#taxes.layout{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)}#taxes .panel:last-child{position:sticky;top:14px}}
+@media(max-width:540px){#taxes .two{grid-template-columns:minmax(0,1fr);gap:0}#taxes .tax-card{padding:12px}#taxes .line{flex-wrap:wrap}#taxes .tax-modes button{font-size:13px}}
+@media print{#taxes .line{break-inside:avoid!important}#taxes .act-title{break-after:avoid}#taxes .tax-due{break-before:avoid}}
 </style></head>
 <body><header>
 <svg aria-hidden="true" class="engraving" viewBox="0 0 1440 182" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width=".52"><path d="M-30 50 C200 178 295 194 598 132 S1050 40 1480 160 M-30 53.1 C200 179.35 295 192.75 598 134.7 S1050 36.4 1480 156 M-30 56.2 C200 180.7 295 191.5 598 137.4 S1050 32.8 1480 152 M-30 59.3 C200 182.05 295 190.25 598 140.1 S1050 29.2 1480 148 M-30 62.4 C200 183.4 295 189 598 142.8 S1050 25.6 1480 144 M-30 65.5 C200 184.75 295 187.75 598 145.5 S1050 22 1480 140 M-30 68.6 C200 186.1 295 186.5 598 148.2 S1050 18.4 1480 136 M-30 71.7 C200 187.45 295 185.25 598 150.9 S1050 14.8 1480 132 M-30 74.8 C200 188.8 295 184 598 153.6 S1050 11.2 1480 128 M-30 77.9 C200 190.15 295 182.75 598 156.3 S1050 7.600000000000001 1480 124 M-30 81 C200 191.5 295 181.5 598 159 S1050 4 1480 120 M-30 84.1 C200 192.85 295 180.25 598 161.7 S1050 0.3999999999999986 1480 116 M-30 87.2 C200 194.2 295 179 598 164.4 S1050 -3.200000000000003 1480 112 M-30 90.30000000000001 C200 195.55 295 177.75 598 167.1 S1050 -6.800000000000004 1480 108 M-30 93.4 C200 196.9 295 176.5 598 169.8 S1050 -10.399999999999999 1480 104 M-30 96.5 C200 198.25 295 175.25 598 172.5 S1050 -14 1480 100 M-30 99.6 C200 199.6 295 174 598 175.2 S1050 -17.6 1480 96 M-30 102.7 C200 200.95 295 172.75 598 177.9 S1050 -21.200000000000003 1480 92 M-30 105.80000000000001 C200 202.3 295 171.5 598 180.6 S1050 -24.799999999999997 1480 88 M-30 108.9 C200 203.65 295 170.25 598 183.3 S1050 -28.400000000000006 1480 84 M-30 112 C200 205 295 169 598 186 S1050 -32 1480 80 M-30 115.10000000000001 C200 206.35 295 167.75 598 188.7 S1050 -35.60000000000001 1480 76 M-30 118.2 C200 207.7 295 166.5 598 191.4 S1050 -39.2 1480 72 M-30 121.3 C200 209.05 295 165.25 598 194.1 S1050 -42.8 1480 68 M-30 124.4 C200 210.4 295 164 598 196.8 S1050 -46.400000000000006 1480 64 M-30 127.5 C200 211.75 295 162.75 598 199.5 S1050 -50 1480 60 M-30 130.60000000000002 C200 213.1 295 161.5 598 202.2 S1050 -53.60000000000001 1480 56 M-30 133.7 C200 214.45 295 160.25 598 204.9 S1050 -57.2 1480 52"/></svg>
@@ -521,7 +566,7 @@ body:has(#settingsDialog[open]){overflow:hidden}
 </g></svg></div>
 </header>
 <main>
-<div class="tabs"><button class="tab active" data-tab="estate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21h14M6 17h3L20 6c2.6-2.6-.4-5.7-3-3L6 14l-1 4M14.4 5.6l4 4M10 15l-1 2M4 4h6M4 8h3"/></svg>Sprawa spadkowa</button><button class="tab" data-tab="reject"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21H5a1 1 0 0 1-1-1V4a2 2 0 0 1 2-2h8l5 5v4M14 2v6h5M8 8h2m-2 4h5m-5 4h2M15 15l6 6m0-6-6 6"/></svg>Odrzucenie spadku</button><button class="tab" data-tab="locals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11 11 3q1-1 2 0l9 8M4.6 9v10.5q0 1.5 1.5 1.5h3.4v-7h5v7h3.4q1.5 0 1.5-1.5V9"/></svg>Lokale mieszkalne</button><button class="tab" data-tab="swpl" title="Spółdzielcze własnościowe prawo do lokalu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21h20M4 21V4a1 1 0 0 1 1-1h10v18m0-12h5v12M8 7h.5m3 0h.5m-4 4h.5m3 0h.5M8 15h.5m3 0h.5M9 21v-3h2v3"/></svg>SWPL</button><button class="tab" data-tab="land"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15m6-12v15"/></svg>Nieruchomości gruntowe</button><button class="tab" data-tab="life"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10 12 2l10 8M5 8v13h14V8"/><path d="M12 17l-3.1-3.2c-2-2.5 1.1-5.3 3.1-3 2-2.3 5.1.5 3.1 3Z"/></svg>Umowa dożywocia</button></div>
+<div class="tabs"><button class="tab active" data-tab="estate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21h14M6 17h3L20 6c2.6-2.6-.4-5.7-3-3L6 14l-1 4M14.4 5.6l4 4M10 15l-1 2M4 4h6M4 8h3"/></svg>Sprawa spadkowa</button><button class="tab" data-tab="reject"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21H5a1 1 0 0 1-1-1V4a2 2 0 0 1 2-2h8l5 5v4M14 2v6h5M8 8h2m-2 4h5m-5 4h2M15 15l6 6m0-6-6 6"/></svg>Odrzucenie spadku</button><button class="tab" data-tab="locals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11 11 3q1-1 2 0l9 8M4.6 9v10.5q0 1.5 1.5 1.5h3.4v-7h5v7h3.4q1.5 0 1.5-1.5V9"/></svg>Lokale mieszkalne</button><button class="tab" data-tab="swpl" title="Spółdzielcze własnościowe prawo do lokalu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21h20M4 21V4a1 1 0 0 1 1-1h10v18m0-12h5v12M8 7h.5m3 0h.5m-4 4h.5m3 0h.5M8 15h.5m3 0h.5M9 21v-3h2v3"/></svg>SWPL</button><button class="tab" data-tab="land"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15m6-12v15"/></svg>Nieruchomości gruntowe</button><button class="tab" data-tab="life"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10 12 2l10 8M5 8v13h14V8"/><path d="M12 17l-3.1-3.2c-2-2.5 1.1-5.3 3.1-3 2-2.3 5.1.5 3.1 3Z"/></svg>Umowa dożywocia</button><button class="tab" data-tab="taxes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 16l8-8"/><circle cx="9" cy="8" r="1.35"/><circle cx="15" cy="16" r="1.35"/></svg>Podatki</button></div>
 <section id="estate" class="layout">
 <form class="panel" id="estateForm" autocomplete="off">
 <h2>Parametry sprawy spadkowej</h2>
@@ -731,6 +776,43 @@ body:has(#settingsDialog[open]){overflow:hidden}
 </div>
 <div class="panel"><div class="print-case-title" id="lPrintTitle"></div><div class="detail-heading"><h2>Szczegółowe rozliczenie</h2><button type="button" class="primary">Podlicz wszystko</button></div><div class="summary"><div class="label">Łączny koszt brutto</div><div class="total" id="lTotal" aria-live="polite">—</div></div><div id="lBreakdown"></div><div class="actions local-summary-actions"><button type="button" class="primary" id="lReset">Przywróć ustawienia domyślne</button><button type="button" id="lPrint">Drukuj rozliczenie</button></div><div class="note">Taksa maksymalna obliczana jest według § 3 rozporządzenia w sprawie maksymalnych stawek taksy notarialnej w brzmieniu obowiązującym od 5 listopada 2026 r. Sprzedaż lokalu mieszkalnego: połowa stawki na podstawie § 6 pkt 19. Darowizna: zgodnie z przyjętą w kancelarii zasadą pełnej stawki. Opłaty sądowe są poza podstawą VAT.</div></div>
 </section>
+<section class="layout hidden" id="taxes">
+ <div class="panel">
+  <h2>Kalkulator podatków</h2>
+  <div class="tax-modes" role="group" aria-label="Rodzaj podatku">
+   <button type="button" data-mode="sd" aria-pressed="true">Spadki i darowizny</button>
+   <button type="button" data-mode="pcc" aria-pressed="false">PCC</button>
+  </div>
+  <div id="tax-sd">
+   <div class="field"><label for="sd-case">Nazwisko / oznaczenie sprawy</label><input id="sd-case" type="text" autocomplete="off" placeholder="Opcjonalnie"></div>
+   <div class="field"><label for="sd-kind">Rodzaj nabycia</label><select id="sd-kind"><option value="gift">Darowizna</option><option value="inheritance">Spadek</option></select></div>
+   <p class="hint">Dla każdej pary osób podaj jedną łączną wartość nabycia. Udział uwzględnij już w kwocie.</p>
+   <div class="tax-rows"></div>
+   <button class="tax-add" type="button">+ Dodaj kolejne nabycie</button>
+   <details class="tax-guide"><summary>Grupy podatkowe i kwoty wolne</summary>
+    <p><b>I grupa · 36 120 zł</b><br>Małżonek, zstępni, wstępni, pasierb, zięć, synowa, rodzeństwo, ojczym, macocha i teściowie.</p>
+    <p><b>II grupa · 27 090 zł</b><br>M.in. dzieci rodzeństwa, rodzeństwo rodziców i małżonkowie rodzeństwa.</p>
+    <p><b>III grupa · 5 733 zł</b><br>Pozostali nabywcy.</p>
+    <p>Przynależność do I grupy sama w sobie nie przesądza o zwolnieniu. Zaznacz zwolnienie dopiero po sprawdzeniu warunków.</p>
+   </details>
+  </div>
+  <div id="tax-pcc" hidden>
+   <div class="field"><label for="pcc-case">Nazwisko / oznaczenie sprawy</label><input id="pcc-case" type="text" autocomplete="off" placeholder="Opcjonalnie"></div>
+   <p class="hint">Każdą czynność rozlicz oddzielnie. Możesz połączyć np. sprzedaż i ustanowienie hipoteki.</p>
+   <div class="tax-rows"></div>
+   <button class="tax-add" type="button">+ Dodaj czynność</button>
+  </div>
+ </div>
+ <div class="panel">
+  <div class="print-case-title" id="tax-print-title"></div>
+  <h2>Rozliczenie podatku</h2>
+  <div id="tax-description"></div>
+  <div class="summary"><div class="label">Podatek do zapłaty</div><div id="tax-total" class="total" aria-live="polite">Do uzupełnienia</div></div>
+  <div id="tax-result"></div>
+  <div class="actions"><button type="button" id="tax-reset">Wyczyść kalkulator</button><button type="button" id="tax-print" class="primary">Drukuj rozliczenie</button></div>
+  <div id="tax-note" class="note"></div>
+ </div>
+</section>
 </main><dialog id="settingsDialog" aria-labelledby="prefTitle">
  <div class="pref-shell">
   <div class="pref-head"><div><h2 id="prefTitle">Ustawienia kalkulatora</h2><p>Domyślne wartości dla nowych spraw w tej przeglądarce.</p></div><button id="prefClose" type="button" aria-label="Zamknij ustawienia">×</button></div>
@@ -752,7 +834,7 @@ body:has(#settingsDialog[open]){overflow:hidden}
  </div>
 </dialog>
 <div id="prefToast" role="status" hidden></div>
-<div class="footer">Narzędzie wewnętrzne · wersja 73. Prototyp do testowania. Przed wykorzystaniem w kancelarii należy zweryfikować konkretne czynności, stawki i zasady rozliczania.</div>
+<div class="footer">Narzędzie wewnętrzne · wersja 74. Prototyp do testowania. Przed wykorzystaniem w kancelarii należy zweryfikować konkretne czynności, stawki i zasady rozliczania.</div>
 <script>
 /* Nawigacja kategorii działa niezależnie od inicjalizacji kalkulatorów. */
 (function(){
@@ -769,7 +851,7 @@ body:has(#settingsDialog[open]){overflow:hidden}
       tab.classList.toggle('active',active);
       tab.setAttribute('aria-selected',active?'true':'false');
     });
-    ['estate','reject','locals','swpl','land','life'].forEach(function(id){
+    ['estate','reject','locals','swpl','land','life','taxes'].forEach(function(id){
       const panel=document.getElementById(id);
       if(panel) panel.classList.toggle('hidden',id!==target);
     });
@@ -789,7 +871,7 @@ function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':
 
 function updatePrintCaseTitle(){const name=$('caseName').value.trim();$('printCaseTitle').textContent=name?'Sprawa spadkowa – '+name:'Sprawa spadkowa'}
 
-function recalculateAll(){recalcEstate();recalcReject();recalcLocals();recalcSwpl();recalcLand();recalcLife();}
+function recalculateAll(){recalcEstate();recalcReject();recalcLocals();recalcSwpl();recalcLand();recalcLife();recalcTaxes();}
 
 const estateRoles={
  heir:['Spadkobierca ustawowy','nodp','accept'],
@@ -2072,6 +2154,200 @@ function propertyCopies(root,$,val,add,copies,extras,land,book){
 
 }
 
+function sdScale(group,amount,prior=0,previousTax=0,whole=true){
+ const limits={'1':36120,'2':27090,'3':5733};
+ const bands={
+  '1':[[0,3],[355,5],[946.60,7]],
+  '2':[[0,7],[828.40,9],[1893.30,12]],
+  '3':[[0,12],[1420,16],[3313.20,20]]
+ };
+ const base=whole?Math.round(amount+prior+1e-8):amount+prior;
+ const limit=limits[group], excess=Math.max(0,base-limit);
+ const band=excess<=11833?0:excess<=23665?1:2;
+ const threshold=[0,11833,23665][band];
+ const [fixed,rate]=bands[group][band];
+ const gross=fixed+(excess-threshold)*rate/100;
+ const net=Math.round((gross-previousTax)*100)/100;
+ const due=Math.max(0,whole?Math.round(net):net);
+ return {limit,base,excess,threshold,fixed,rate,gross,due};
+}
+function bindTaxes(root){
+ const $=id=>root.querySelector('#'+id);
+ const modes={sd:$('tax-sd'),pcc:$('tax-pcc')};
+ const title={sd:'Podatek od spadków i darowizn',pcc:'Podatek od czynności cywilnoprawnych'};
+ let mode='sd';
+ // Stawka w promilach. Ryczałt ma odrębną podstawę.
+ const rates={
+  sale:['Sprzedaż nieruchomości, SWPL lub rzeczy',20,'Wartość rynkowa (zł)'],
+  life:['Dożywocie',20,'Wartość rynkowa nabywanej nieruchomości lub udziału (zł)'],
+  mortgage:['Hipoteka · wierzytelność o nieustalonej wysokości',null],
+  secured:['Hipoteka · istniejąca wierzytelność',1,'Kwota zabezpieczonej wierzytelności (zł)'],
+  gift:['Darowizna nieruchomości z przejęciem zobowiązań',20,'Wartość przejętych długów, ciężarów lub zobowiązań (zł)'],
+  division:['Odpłatny dział spadku lub zniesienie współwłasności · nieruchomość',20,'Wartość rynkowa nabyta ponad udział (zł)'],
+  right:['Sprzedaż innych praw majątkowych',10,'Wartość rynkowa prawa (zł)'],
+  service:['Odpłatne użytkowanie lub służebność',10,'Wartość świadczeń stanowiąca podstawę PCC (zł)'],
+  loan:['Pożyczka lub depozyt nieprawidłowy',5,'Kwota lub wartość pożyczki albo depozytu (zł)'],
+  company:['Umowa spółki',5,'Podstawa PCC po odliczeniach (zł)'],
+  sixth:['Szósty i kolejny lokal · art. 7a',60,'Wartość lokalu lub udziału objęta stawką 6% (zł)']
+ };
+ const rateText=r=>r===null?'19 zł':String(r/10).replace('.',',')+'%';
+ const person=(name,caption)=>`<label class="field"><span>${caption}</span><input type="text" class="${name}" autocomplete="off" placeholder="Opcjonalnie"></label>`;
+ const amount=(name,caption,example='np. 100.000')=>`<label class="field"><span>${caption}</span><input type="text" class="tax-money ${name}" autocomplete="off" inputmode="decimal" placeholder="${example}"></label>`;
+ const check=(name,label)=>`<label class="switchline"><input class="${name}" type="checkbox">${label}</label>`;
+ const sdFields=`
+  <div class="two">${person('source','Darczyńca')}${person('buyer','Obdarowany')}</div>
+  ${amount('principal','Czysta wartość nabycia (zł)')}
+  <small>Wartość po potrąceniu długów i ciężarów, przed odjęciem kwoty wolnej.</small>
+  ${check('exempt','Uwzględnij pełne zwolnienie z podatku')}
+  <div class="sd-calculation">
+   <label class="field"><span>Grupa podatkowa nabywcy</span>
+    <select class="group"><option value="">Wybierz grupę</option><option value="1">I grupa · kwota wolna 36 120 zł</option><option value="2">II grupa · kwota wolna 27 090 zł</option><option value="3">III grupa · kwota wolna 5 733 zł</option></select>
+   </label>
+   ${check('earlier','Wcześniejsze nabycia od tej samej osoby')}
+   <div class="prior" hidden>
+    <p class="hint">Uwzględnij rok ostatniego nabycia i pięć poprzednich lat. Gdy wcześniejszy podatek nie wystąpił, wpisz 0.</p>
+    <div class="two">${amount('prior-sum','Wcześniejsze nabycia (zł)')}${amount('prior-paid','Wcześniejszy podatek (zł)','np. 0')}</div>
+   </div>
+  </div>`;
+ const pccFields=`
+  <label class="field"><span>Rodzaj czynności</span><select class="pcc-kind">${Object.entries(rates).map(([id,[label,r]])=>`<option value="${id}">${rateText(r)} · ${label}</option>`).join('')}</select></label>
+  ${amount('principal','Wartość rynkowa (zł)')}
+  <small class="pcc-selection"></small>
+  <small class="special" hidden>Stosuj tylko po potwierdzeniu przesłanek z art. 7a ustawy o PCC, w tym opodatkowania sprzedaży VAT.</small>
+  ${check('exempt','Zwolnienie lub wyłączenie z PCC')}`;
+ function addRow(key){
+  const row=document.createElement('div');
+  row.className='tax-card';
+  row.innerHTML=`<div class="tax-head"><b></b><button type="button" class="small">Usuń</button></div>`+(key==='sd'?sdFields:pccFields);
+  modes[key].querySelector('.tax-rows').append(row);
+  row.querySelectorAll('.tax-money').forEach(bindGroupedAmount);
+  row.querySelector('button').onclick=()=>{row.remove();calculate()};
+  if(key==='pcc'){
+   const kind=row.querySelector('.pcc-kind');
+   let active=kind.value;
+   const byKind=new Map();
+   kind.onchange=()=>{
+    const exempt=row.querySelector('.exempt'),input=row.querySelector('.principal');
+    byKind.set(active,{exempt:exempt.checked,value:input.value});
+    active=kind.value;
+    const saved=byKind.get(active);
+    exempt.checked=saved?.exempt??false;
+    input.value=saved?.value??'';
+   };
+  }
+  return row;
+ }
+ const read=input=>{
+  const raw=landAmount(input.value);
+  if(!raw)return null;
+  const n=Number(decimalComma(raw).replace(/\./g,'').replace(',','.'));
+  return Number.isFinite(n)?n:null;
+ };
+ const block=(heading,rows)=>`<section class="act-block"><h3 class="act-title">${escapeHtml(heading)}</h3>${rows}</section>`;
+ const finalLine=n=>`<div class="line tax-due"><span>Podatek do zapłaty</span><strong>${money(n)}</strong></div>`;
+ function sdResult(q,i,seen){
+  const inheritance=$('sd-kind').value==='inheritance';
+  const from=inheritance?'Spadkodawca':'Darczyńca',to=inheritance?'Spadkobierca':'Obdarowany';
+  q('.source').previousElementSibling.textContent=from;
+  q('.buyer').previousElementSibling.textContent=to;
+  const source=q('.source').value.trim(),buyer=q('.buyer').value.trim();
+  const heading='Nabycie '+i+(source||buyer?' · '+(source||from)+' → '+(buyer||to):'');
+  const exempt=q('.exempt').checked,previous=q('.earlier').checked;
+  q('.sd-calculation').hidden=exempt;
+  q('.prior').hidden=!previous;
+  const current=read(q('.principal'));
+  if(source&&buyer){
+   const key=JSON.stringify([source,buyer]).replace(/\s+/g,' ').toLocaleLowerCase('pl');
+   if(seen.has(key))return {error:'Ta para osób już występuje. Połącz kwoty w jednej pozycji lub rozróżnij oznaczenia osób.'};
+   seen.add(key);
+  }
+  if(!(current>0))return {error:'Podaj dodatnią czystą wartość nabycia.'};
+  let detail=line('Czysta wartość nabycia','',current);
+  if(exempt)return {due:0,html:block(heading,detail+line('Podatek po zwolnieniu','Pełne zwolnienie zaznaczone w formularzu',0))};
+  const group=q('.group').value;
+  if(!group)return {error:'Wybierz grupę podatkową lub zaznacz zwolnienie.'};
+  const prior=previous?read(q('.prior-sum')):0,paid=previous?read(q('.prior-paid')):0;
+  if(previous&&(!(prior>0)||paid===null||paid>prior))return {error:'Sprawdź kwotę wcześniejszych nabyć i podatek. Gdy nie było podatku, wpisz 0.'};
+  const t=sdScale(group,current,prior,paid);
+  if(previous)detail+=line('Wcześniejsze nabycia','',prior);
+  detail+=line('Podstawa po zaokrągleniu','',t.base)+line('Kwota wolna','Grupa '+['','I','II','III'][group],t.limit)+line('Nadwyżka ponad kwotę wolną','',t.excess);
+  if(t.excess){
+   const formula=t.threshold?money(t.fixed)+' + '+t.rate+'% × ('+money(t.excess)+' − '+money(t.threshold)+')':t.rate+'% × '+money(t.excess);
+   detail+=line('Podatek według skali',formula,t.gross);
+  }
+  if(previous)detail+=line('Podatek od wcześniejszych nabyć','Do odliczenia w granicach podatku',paid);
+  return {due:t.due,html:block(heading,detail+finalLine(t.due))};
+ }
+ function pccResult(q,i){
+  const kind=q('.pcc-kind').value;
+  const [label,rate,caption]=rates[kind],input=q('.principal');
+  const heading='Czynność '+i+' · '+label;
+  const exempt=q('.exempt').checked;
+  input.parentElement.hidden=rate===null;
+  input.previousElementSibling.textContent=caption||'';
+  q('.special').hidden=kind!=='sixth';
+  const selection=q('.pcc-selection');
+  selection.textContent=label+' · '+rateText(rate);
+  selection.hidden=label.length<38&&rate!==null;
+  const value=read(input);
+  if(rate!==null&&!(value>0))return {error:'Podaj dodatnią kwotę dla wybranej czynności.'};
+  const base=Math.round(value||0);
+  const due=exempt?0:rate===null?19:Math.floor((base*rate+500)/1000);
+  let rows=rate===null?'':line('Podstawa PCC',base===value?'':'Przed zaokrągleniem '+money(value),base);
+  rows+=line(exempt?'Zwolnienie lub wyłączenie':'Podatek do zapłaty',exempt?'Zaznaczono w formularzu':rate===null?'Ryczałt':money(base)+' × '+rateText(rate),due);
+  return {due,html:block(heading,rows)};
+ }
+ function calculate(){
+  const sd=mode==='sd',rows=modes[mode].querySelectorAll('.tax-card'),seen=new Set();
+  const name=$(mode+'-case').value.trim();
+  const kind=sd?$('sd-kind').selectedOptions[0].textContent:'PCC';
+  $('tax-description').textContent=kind+(name?' · '+name:'');
+  $('tax-print-title').textContent=title[mode];
+  $('tax-note').textContent=sd?'Skala ogólna. Kwota wolna i wcześniejsze nabycia są rozliczane dla każdej pary osób osobno. Sprawdź warunki zwolnienia i datę powstania obowiązku podatkowego.':'Każda pozycja jest liczona i zaokrąglana oddzielnie. Zwolnienia i wyłączenia zaznacz po sprawdzeniu warunków dla danej czynności.';
+  let total=0,incomplete=false,html='';
+  rows.forEach((row,index)=>{
+   const q=selector=>row.querySelector(selector);
+   const id=index+1,heading=(sd?'Nabycie ':'Czynność ')+id;
+   q('.tax-head b').textContent=heading;
+   q('.tax-head button').hidden=rows.length===1;
+   const result=sd?sdResult(q,id,seen):pccResult(q,id);
+   if(result.error){
+    incomplete=true;
+    html+=`<div class="note"><b>${heading}</b><br>${escapeHtml(result.error)}</div>`;
+   }else{html+=result.html;total+=result.due}
+  });
+  $('tax-result').innerHTML=html;
+  $('tax-total').textContent=incomplete?'Do uzupełnienia':money(total);
+  $('tax-print').disabled=incomplete;
+ }
+ for(const [key,panel] of Object.entries(modes)){
+  addRow(key);
+  panel.querySelector('.tax-add').onclick=()=>{
+   const row=addRow(key);
+   calculate();
+   row.querySelector(key==='sd'?'.source':'.pcc-kind').focus();
+  };
+  panel.addEventListener('input',calculate);
+  panel.addEventListener('change',calculate);
+ }
+ root.querySelectorAll('[data-mode]').forEach(button=>button.onclick=()=>{
+  mode=button.dataset.mode;
+  for(const [key,panel] of Object.entries(modes))panel.hidden=key!==mode;
+  root.querySelectorAll('[data-mode]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn===button)));
+  calculate();
+ });
+ $('tax-reset').onclick=()=>{
+  $(mode+'-case').value='';
+  if(mode==='sd')$('sd-kind').value='gift';
+  modes[mode].querySelector('.tax-rows').replaceChildren();
+  addRow(mode);
+  calculate();
+ };
+ $('tax-print').onclick=()=>window.print();
+ calculate();
+ return calculate;
+}
+
 function bindPropertyCalculator(root,coop){
  const isLand = root.id === 'land';
  const extended = coop || isLand;
@@ -2308,15 +2584,7 @@ function handleGiftRelationInput(e){
  recalcLocals();
 }
 function giftTaxFor(group,amount,priorValue,priorTax){
- const limits={'1':36120,'2':27090,'3':5733};
- const base=amount+priorValue;
- const excess=Math.max(0,(extended?Math.round(base+1e-8):base)-limits[group]);
- let gross=0;
- if(excess>0&&excess<=11833)gross=excess*({'1':.03,'2':.07,'3':.12}[group]);
- else if(excess>11833&&excess<=23665)gross=({'1':355,'2':828.40,'3':1420}[group])+(excess-11833)*({'1':.05,'2':.09,'3':.16}[group]);
- else if(excess>23665)gross=({'1':946.60,'2':1893.30,'3':3313.20}[group])+(excess-23665)*({'1':.07,'2':.12,'3':.20}[group]);
- const due=Math.round((gross-priorTax)*100)/100;
- return Math.max(0,extended?Math.round(due):due);
+ return sdScale(group,amount,priorValue,priorTax,extended).due;
 }
 function calculateGiftTax(value){
  if (isLand) {
@@ -2626,8 +2894,9 @@ function createLifeSection(template) {
 function bindLifeCalculator(root) {
  const $=key=>document.getElementById('life-'+key);
  const plots=()=>$('lKind').value==='plots';
- const documents=setupPropertyDocuments(root,false,$,{life:true,built:plots,detached:()=>false,conditional:()=>false});
  const books=$('landBooks');
+ const detached=()=>plots()&&!!books.querySelector('.book-detach:checked');
+ const documents=setupPropertyDocuments(root,false,$,{life:true,built:plots,detached,conditional:()=>false});
  const shown=root.querySelector('.land-description');
  const refs=['lValue','serviceBase'];
  for(const key of refs)bindGroupedAmount($(key));
@@ -2675,6 +2944,10 @@ function bindLifeCalculator(root) {
     <label hidden>Kwota za wpis (zł)<input class="book-custom" type="number" step="1" min="0"></label>
     <label>Udział w prawie<input class="book-share" type="text" value="1/1" placeholder="1/2 lub 50%"></label>
    </div>
+   <div class="book-detachment" hidden>
+    <label class="switchline"><input class="book-detach" type="checkbox">Odłączenie działki lub działek do nowej KW <b>100 zł</b></label>
+    <small class="book-detach-hint">Założenie jednej nowej księgi. Do dokumentów zostanie dodany wyrys z mapy ewidencyjnej.</small>
+   </div>
    <label class="switchline"><input class="life-owner" type="checkbox" checked>Wpis własności <b></b></label>
    <label class="switchline"><input class="life-right" type="checkbox" checked>Wpis prawa dożywocia <b>150 zł</b></label>
    <label class="switchline life-extra" hidden><input class="life-separate" type="checkbox">Osobny wpis służebności mieszkania <b>200 zł</b></label>
@@ -2698,6 +2971,9 @@ function bindLifeCalculator(root) {
    const q=selector=>card.querySelector(selector);
    const num=q('.book-id').value.trim(),normalized=normalizeBook(num);
    const label=normalized?'KW '+normalized:'KW nr '+(i+1);
+   q('.book-detachment').hidden=!plots();
+   const opening=plots()&&q('.book-detach').checked;
+   const destination=opening?'nowa KW (z '+label+')':label;
    const owner=q('.life-owner').checked;
    const type=q('.book-type');
    type.parentElement.hidden=!plots()||!owner;
@@ -2731,15 +3007,16 @@ function bindLifeCalculator(root) {
    const shared=separate&&groups.has(number);
    if(separate){
     if(!shared)groups.set(number,[]);
-    groups.get(number).push(label);
+    groups.get(number).push(destination);
     if(shared)badge.textContent='Wliczono';
    }
-   const total=cost+(right?150:0)+(separate&&!shared?200:0);
+   if(opening)entries.push({name:'Założenie nowej KW po odłączeniu',detail:'Odłączenie z '+label+' · art. 44 ust. 1 pkt 1 i ust. 2',amount:100});
+   const total=cost+(right?150:0)+(separate&&!shared?200:0)+(opening?100:0);
    preview.textContent=(owner&&mode==='standard'?'Udział '+percentage(fraction*100)+' · ':'')+'Do sumy: '+money(total)+(shared?' · wspólna opłata ujęta przy '+groups.get(number)[0]:'');
    const detail=mode==='farm'?'Nieruchomość rolna do 5 ha · art. 43 pkt 2':mode==='custom'?'Kwota indywidualna':
     fraction<1?'Udział '+escapeHtml(share.value.trim())+' ('+percentage(fraction*100)+') · minimum 100 zł · art. 42 ust. 2':'art. 42 ust. 1';
-   if(owner)entries.push({name:'Wpis własności – '+label,detail,amount:cost});
-   if(right)entries.push({name:'Wpis prawa dożywocia – '+label,detail:'art. 43 pkt 3',amount:150});
+   if(owner)entries.push({name:'Wpis własności – '+destination,detail,amount:cost});
+   if(right)entries.push({name:'Wpis prawa dożywocia – '+destination,detail:'art. 43 pkt 3',amount:150});
   }
   for(const [number,covered] of groups){
    entries.push({name:'Odrębny wpis służebności mieszkania'+(groups.size>1?' nr '+number:''),detail:covered.join(', ')+(covered.length>1?' · jedna opłata · art. 45 ust. 3':' · art. 42 ust. 1'),amount:200});
@@ -2965,6 +3242,7 @@ function createPreferences(){
    flag('docPlan','Plan miejscowy · działki');
    flag('docLand','Wypis z rejestru gruntów · działki');
    flag('docBuilding','Wypis z kartoteki budynków · działki');
+   flag('docMap','Wyrys z mapy ewidencyjnej przy odłączeniu');
    return;
   }
   section('Wynagrodzenie netto (zł)');
@@ -3219,7 +3497,10 @@ function createPreferences(){
   $('prefCategory').add(new Option(name,page));
  }
  $('prefCategory').onchange=e=>render(e.target.value);
- $('openPreferences').onclick=()=>open(document.querySelector('.tab.active')?.dataset.tab||'estate');
+ $('openPreferences').onclick=()=>{
+  const area=document.querySelector('.tab.active')?.dataset.tab;
+  open(areas.includes(area)?area:'general');
+ };
  $('prefClose').onclick=$('prefCancel').onclick=()=>dialog.close();
  $('prefReset').onclick=()=>{
   for(const f of fields)if(f.category.page===current)draft[f.key]=factory[f.key];
@@ -3296,5 +3577,6 @@ const recalcLocals=bindPropertyCalculator(document.getElementById('locals'),fals
 const recalcSwpl=bindPropertyCalculator(cooperativeRoot,true);
 const recalcLand=bindPropertyCalculator(landRoot,false);
 const recalcLife=bindLifeCalculator(lifeRoot);
+const recalcTaxes=bindTaxes($('taxes'));
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script></body></html>
