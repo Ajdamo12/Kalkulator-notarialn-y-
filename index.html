@@ -436,6 +436,29 @@ body:has(#settingsDialog[open]){overflow:hidden}
  #life .life-estimate strong{text-align:left}
  #life .life-estimate strong:first-of-type{margin-bottom:6px}
 }
+
+.deed-fee{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:8px 14px;padding:12px 14px;margin:12px 0 16px;border:1px solid #d6e1ef;border-radius:10px;background:#f8fafd;container-type:inline-size}
+.deed-fee[hidden],.request-check[hidden],.deed-fee small[hidden]{display:none!important}
+.deed-fee .field{margin:0;min-width:0}
+.deed-fee .field label{font-size:13px}
+.deed-fee .deed-quote{display:grid;gap:6px;color:#425875;font-size:12px}
+.deed-quote span{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px}
+.deed-quote strong{color:#193556;font-size:14px}
+.deed-fee small{grid-column:1/-1;color:#415875}
+.deed-fee .fee-error,.book-number-field .fee-error{color:#a12727}
+.deed-fee input[aria-invalid=true]{border-color:#b43333}
+.share-now{display:block;color:#234f7c;font-size:13px;font-weight:650;margin-top:6px}
+.request-check{font-size:13px;line-height:1.55;border-left:3px solid #af7720;color:#76450c;background:#fff6e5;padding:9px 12px;margin:10px 0 14px;border-radius:5px}
+#life .extra-copies{margin:10px 0 0;background:white;border-radius:8px;border:1px solid #dce5ef;padding:0 12px}
+#life .extra-copies summary{cursor:pointer;padding:12px 0;color:#233c5f;font-size:14px;font-weight:650}
+#life .service-group-row{padding:10px 12px;background:white;border-radius:8px}
+#life .service-group-row small{color:#425875;font-weight:400;line-height:1.5;display:block;margin-top:5px}
+#life .service-group{max-width:90px;margin:0 0 0 8px}
+#life .life-book-inputs label{min-width:0}
+#life .life-book-inputs label:nth-child(2):not([hidden])~label:not([hidden]){grid-column:1/-1}
+@media(max-width:540px),(min-width:851px) and (max-width:975px){
+ .deed-fee{grid-template-columns:1fr}
+}
 </style></head>
 <body><header>
 <svg aria-hidden="true" class="engraving" viewBox="0 0 1440 182" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width=".52"><path d="M-30 50 C200 178 295 194 598 132 S1050 40 1480 160 M-30 53.1 C200 179.35 295 192.75 598 134.7 S1050 36.4 1480 156 M-30 56.2 C200 180.7 295 191.5 598 137.4 S1050 32.8 1480 152 M-30 59.3 C200 182.05 295 190.25 598 140.1 S1050 29.2 1480 148 M-30 62.4 C200 183.4 295 189 598 142.8 S1050 25.6 1480 144 M-30 65.5 C200 184.75 295 187.75 598 145.5 S1050 22 1480 140 M-30 68.6 C200 186.1 295 186.5 598 148.2 S1050 18.4 1480 136 M-30 71.7 C200 187.45 295 185.25 598 150.9 S1050 14.8 1480 132 M-30 74.8 C200 188.8 295 184 598 153.6 S1050 11.2 1480 128 M-30 77.9 C200 190.15 295 182.75 598 156.3 S1050 7.600000000000001 1480 124 M-30 81 C200 191.5 295 181.5 598 159 S1050 4 1480 120 M-30 84.1 C200 192.85 295 180.25 598 161.7 S1050 0.3999999999999986 1480 116 M-30 87.2 C200 194.2 295 179 598 164.4 S1050 -3.200000000000003 1480 112 M-30 90.30000000000001 C200 195.55 295 177.75 598 167.1 S1050 -6.800000000000004 1480 108 M-30 93.4 C200 196.9 295 176.5 598 169.8 S1050 -10.399999999999999 1480 104 M-30 96.5 C200 198.25 295 175.25 598 172.5 S1050 -14 1480 100 M-30 99.6 C200 199.6 295 174 598 175.2 S1050 -17.6 1480 96 M-30 102.7 C200 200.95 295 172.75 598 177.9 S1050 -21.200000000000003 1480 92 M-30 105.80000000000001 C200 202.3 295 171.5 598 180.6 S1050 -24.799999999999997 1480 88 M-30 108.9 C200 203.65 295 170.25 598 183.3 S1050 -28.400000000000006 1480 84 M-30 112 C200 205 295 169 598 186 S1050 -32 1480 80 M-30 115.10000000000001 C200 206.35 295 167.75 598 188.7 S1050 -35.60000000000001 1480 76 M-30 118.2 C200 207.7 295 166.5 598 191.4 S1050 -39.2 1480 72 M-30 121.3 C200 209.05 295 165.25 598 194.1 S1050 -42.8 1480 68 M-30 124.4 C200 210.4 295 164 598 196.8 S1050 -46.400000000000006 1480 64 M-30 127.5 C200 211.75 295 162.75 598 199.5 S1050 -50 1480 60 M-30 130.60000000000002 C200 213.1 295 161.5 598 202.2 S1050 -53.60000000000001 1480 56 M-30 133.7 C200 214.45 295 160.25 598 204.9 S1050 -57.2 1480 52"/></svg>
@@ -729,7 +752,7 @@ body:has(#settingsDialog[open]){overflow:hidden}
  </div>
 </dialog>
 <div id="prefToast" role="status" hidden></div>
-<div class="footer">Narzędzie wewnętrzne · wersja 72. Prototyp do testowania. Przed wykorzystaniem w kancelarii należy zweryfikować konkretne czynności, stawki i zasady rozliczania.</div>
+<div class="footer">Narzędzie wewnętrzne · wersja 73. Prototyp do testowania. Przed wykorzystaniem w kancelarii należy zweryfikować konkretne czynności, stawki i zasady rozliczania.</div>
 <script>
 /* Nawigacja kategorii działa niezależnie od inicjalizacji kalkulatorów. */
 (function(){
@@ -1308,7 +1331,7 @@ function createLandSection() {
  field('lSalePccSection').querySelector('.sectionlabel').textContent = 'PCC od sprzedaży nieruchomości';
  field('lPccSaleEnabled').nextSibling.textContent = ' Dolicz PCC 2% od wartości nieruchomości';
  field('lPccSaleDisplay').closest('.field').querySelector('small').textContent = 'Zmiana wartości lub rodzaju czynności przywraca automatyczne wyliczenie 2%.';
- field('lGiftTaxSection').querySelector('.hint').textContent = 'Każdy darczyńca przekazuje swoją część proporcjonalnie do udziałów obdarowanych. Udziały wpisuj jako ułamek lub procent. 1/1 to 100%, 1/2 to 50%, sama liczba 1 oznacza 1%.';
+ field('lGiftTaxSection').querySelector('.hint').textContent = 'Każdy darczyńca przekazuje swoją część proporcjonalnie do udziałów obdarowanych. Udziały wpisuj jako ułamek lub procent. 1/1 to 100%, 1/2 to 50%, 1 oznacza 100%, a 1% wpisz ze znakiem procentu.';
  field('lKwFee').closest('.two').insertAdjacentHTML('beforeend', `
   <div class="field"><label for="landRequests">Liczba wniosków KW</label>
    <input type="number" id="landRequests" value="1" min="1" step="1"></div>`);
@@ -1470,12 +1493,14 @@ function setupLand(root, field, recalculate, parseShare) {
     <label>Wpis własności<select class="book-type">
      <option value="standard">Zwykły – 200 zł</option>
      <option value="farm">Rolna do 5 ha – 150 zł</option>
+     <option value="custom">Własna kwota</option>
      <option value="none">Bez wpisu własności</option>
     </select></label>
+    <label class="book-custom-field" hidden>Kwota za wpis (zł)<input class="book-custom" type="number" min="0" step="1"></label>
     <label class="book-share-field">Udział<input class="book-share" type="text" value="1/1" placeholder="np. 3/4"><span class="share-percent"></span></label>
    </div>
    <div class="book-extra">
-    <small class="hint">Ułamek lub procent, np. 1/1 = 100%, 3/4 = 75%, 1 = 1%.</small>
+    <small class="hint">Ułamek lub procent, np. 1/1 = 100%, 3/4 = 75%, 1 = 100%, 0,75 = 75%, 1% = 1%.</small>
    </div>
    <div class="book-detachment">
     <label class="switchline"><input class="book-detach" type="checkbox"> Odłączenie działki lub działek z KW</label>
@@ -1530,6 +1555,8 @@ function setupLand(root, field, recalculate, parseShare) {
    const type = card.querySelector('.book-type').value;
    const raw = card.querySelector('.book-share').value.trim();
    const fraction = parseShare(raw);
+   const custom=card.querySelector('.book-custom');
+   custom.parentElement.hidden=type!=='custom';
    card.querySelector('.book-share-field').hidden = type !== 'standard';
    card.querySelector('.share-percent').textContent=fraction ? percentage(fraction*100) : 'Sprawdź udział';
    card.querySelector('.land-book-fields').hidden = manual || hide;
@@ -1539,7 +1566,7 @@ function setupLand(root, field, recalculate, parseShare) {
    const preview = card.querySelector('.book-fee');
    const key = number;
    if (!number && input.value.trim()) {
-    error = 'Sprawdź numer KW w pozycji '+(index+1)+'. Wpisz np. WA1M/12345/6 lub pozostaw puste.';
+    error='Księga '+(index+1)+'. '+bookIssue(input.value);
     preview.textContent = error;
     continue;
    }
@@ -1570,11 +1597,21 @@ function setupLand(root, field, recalculate, parseShare) {
     preview.textContent = error;
     continue;
    }
+   if(type==='custom'){
+    if(!custom.value||!custom.validity.valid||!Number.isSafeInteger(custom.valueAsNumber)){
+     error='Podaj opłatę za wpis własności w księdze '+(index+1)+' w pełnych złotych.';
+     preview.textContent=error;
+     continue;
+    }
+    preview.textContent='Wpis własności · '+money(custom.valueAsNumber)+(opening?' + '+openingLabel:'');
+    entries.push({name:'Wpis własności – '+label,detail:'Kwota indywidualna',amount:custom.valueAsNumber});
+    continue;
+   }
    const farm = type === 'farm';
    const partial = !farm && fraction < 1;
    const amount = farm ? 150 : proportionalEntryFee(200, fraction);
    const basis = farm ? 'grunt rolny do 5 ha · art. 43 pkt 2' :
-    partial ? 'udział ' + raw + (/[/%]/.test(raw) ? '' : '%') + ' · minimum 100 zł · art. 42 ust. 2' : 'art. 42 ust. 1';
+    partial ? 'udział ' + percentage(fraction*100) + ' · minimum 100 zł · art. 42 ust. 2' : 'art. 42 ust. 1';
    preview.textContent = 'Wpis własności · ' + money(amount) + (opening ? ' + ' + openingLabel : '');
    entries.push({name:'Wpis własności – ' + escapeHtml(label), detail:escapeHtml(basis), amount});
   }
@@ -1717,18 +1754,22 @@ function setupPropertyDocuments(root, coop, field, land) {
   bookNumber.type = 'text';
   bookNumber.id = coop ? 'sw-bookNumber' : 'bookNumber';
   bookNumber.autocomplete = 'off';
-  bookNumber.placeholder = 'np. WA1M/00012345/6';
+  bookNumber.placeholder = 'np. WA1M/00012345/1';
   const bookLabel = document.createElement('label');
   bookLabel.htmlFor = bookNumber.id;
-  bookLabel.textContent = 'Numer księgi wieczystej';
-  bookRow.append(bookLabel, bookNumber);
+  bookLabel.textContent = 'Numer księgi wieczystej (opcjonalnie)';
+  bookNumber.addEventListener('blur',()=>{bookNumber.value=normalizeBook(bookNumber.value)||bookNumber.value.trim().toUpperCase()});
+  const bookHelp=document.createElement('small');
+  bookHelp.className='fee-error';
+  bookRow.append(bookLabel, bookNumber,bookHelp);
   chosen.before(bookRow);
   const bookSummary = document.createElement('div');
   bookSummary.className = 'book-number-summary';
   field('lTotal').closest('.summary').before(bookSummary);
   updateBookNumber = enabled => {
    bookRow.hidden = !enabled || !existingBook();
-   const number = bookNumber.value.trim();
+   const number = normalizeBook(bookNumber.value);
+   bookHelp.textContent=bookIssue(bookNumber.value);
    bookSummary.hidden = bookRow.hidden || !number;
    bookSummary.textContent = bookSummary.hidden ? '' : 'Numer KW – ' + number;
   };
@@ -1839,12 +1880,70 @@ function setupPropertyDocuments(root, coop, field, land) {
  return {update, reset};
 }
 
- function normalizeBook(raw) {
-  const compact=raw.toUpperCase().replace(/[\s-]/g,'');
-  if (/^.{4}\/\d{1,8}$/.test(compact)) return '';
-  const match=compact.match(/^([A-Z]{2}\d[A-Z])\/?(\d{1,8})\/?(\d)$/);
-  return match ? match[1]+'/'+match[2].padStart(8,'0')+'/'+match[3] : '';
+// Kody wydziałów według załącznika nr 1 (Dz.U. 2026 poz. 740 i 1662).
+const bookCourts=new Set('BB1B BB1C BB1Z BI1B BI1P BI1S BI2P BI3P BY1B BY1I BY1M BY1N BY1S BY1T BY1U BY1Z BY2T CZ1C CZ1L CZ1M CZ1Z EL1B EL1D EL1E EL1I EL1N EL1O EL2O GD1A GD1E GD1G GD1I GD1M GD1R GD1S GD1T GD1W GD1Y GD2I GD2M GL1G GL1J GL1R GL1S GL1T GL1W GL1X GL1Y GL1Z GW1G GW1K GW1M GW1S GW1U JG1B JG1J JG1K JG1L JG1S JG1Z KA1B KA1C KA1D KA1I KA1J KA1K KA1L KA1M KA1P KA1S KA1T KA1Y KI1A KI1B KI1H KI1I KI1J KI1K KI1L KI1O KI1P KI1R KI1S KI1T KI1W KN1K KN1N KN1S KN1T KO1B KO1D KO1E KO1I KO1K KO1L KO1W KO2B KR1B KR1C KR1E KR1H KR1I KR1K KR1M KR1O KR1P KR1S KR1W KR1Y KR2E KR2K KR2P KR2Y KS1B KS1E KS1J KS1K KS1S KS2E KZ1A KZ1E KZ1J KZ1O KZ1P KZ1R KZ1W LD1B LD1G LD1H LD1K LD1M LD1O LD1P LD1R LD1Y LE1G LE1J LE1L LE1U LE1Z LM1G LM1L LM1W LM1Z LU1A LU1B LU1C LU1I LU1K LU1O LU1P LU1R LU1S LU1U LU1W LU1Y NS1G NS1L NS1M NS1S NS1T NS1Z NS2L OL1B OL1C OL1E OL1G OL1K OL1L OL1M OL1N OL1O OL1P OL1S OL1Y OL2G OP1B OP1G OP1K OP1L OP1N OP1O OP1P OP1S OP1U OS1M OS1O OS1P OS1U OS1W PL1C PL1E PL1G PL1L PL1M PL1O PL1P PL1Z PL2M PO1A PO1B PO1D PO1E PO1F PO1G PO1H PO1I PO1K PO1L PO1M PO1N PO1O PO1P PO1R PO1S PO1T PO1Y PO1Z PO2A PO2H PO2P PO2T PR1J PR1L PR1P PR1R PR2R PT1B PT1O PT1P PT1R PT1T RA1G RA1K RA1L RA1P RA1R RA1S RA1Z RA2G RZ1A RZ1D RZ1E RZ1R RZ1S RZ1Z SI1G SI1M SI1P SI1S SI1W SI2S SL1B SL1C SL1L SL1M SL1S SL1Z SO1C SR1L SR1S SR1W SR1Z SR2L SR2W SU1A SU1N SU1S SW1D SW1K SW1S SW1W SW1Z SZ1C SZ1G SZ1K SZ1L SZ1M SZ1O SZ1S SZ1T SZ1W SZ1Y SZ2S SZ2T TB1K TB1M TB1N TB1S TB1T TO1B TO1C TO1G TO1T TO1U TO1W TR1B TR1D TR1O TR1T TR2T WA1G WA1I WA1L WA1M WA1N WA1O WA1P WA1W WA2M WA3M WA4M WA5M WA6M WL1A WL1L WL1R WL1W WL1Y WR1E WR1K WR1L WR1M WR1O WR1S WR1T WR1W ZA1B ZA1H ZA1J ZA1K ZA1T ZA1Z ZG1E ZG1G ZG1K ZG1N ZG1R ZG1S ZG1W ZG2K ZG2S'.split(' '));
+function checkCourt(code){
+ return bookCourts.has(code)||(code==='GD2W'&&new Date()>=new Date(2027,0,1));
+}
+function bookDigit(key){
+ const symbols='0123456789XABCDEFGHIJKLMNOPRSTUWYZ';
+ return [...key].reduce((sum,c,i)=>sum+symbols.indexOf(c)*[1,3,7][i%3],0)%10;
+}
+function normalizeBook(raw){
+ const s=raw.trim().toUpperCase().replace(/\s*[/\-]\s*/g,'/').replace(/\s+/g,'/');
+ // Numer skrócony wymaga separatora przed cyfrą kontrolną.
+ const m=s.match(/^([A-Z]{2}\d[A-Z])\/?(\d{1,8})\/(\d)$/)||s.match(/^([A-Z]{2}\d[A-Z])\/?(\d{8})(\d)$/);
+ if(!m||!checkCourt(m[1])||!Number(m[2]))return '';
+ const n=m[2].padStart(8,'0');
+ return bookDigit(m[1]+n)===Number(m[3])?m[1]+'/'+n+'/'+m[3]:'';
+}
+function bookIssue(raw){
+ const code=raw.trim().toUpperCase().slice(0,4);
+ if(!raw.trim()||normalizeBook(raw))return '';
+ if(/^[A-Z]{2}\d[A-Z]$/.test(code)&&!checkCourt(code))return 'Nieznany kod wydziału KW.';
+ return 'Sprawdź numer i cyfrę kontrolną KW. Wpisz pełny numer lub skrót z ukośnikiem przed ostatnią cyfrą. Możesz zostawić pole puste.';
+}
+function setupDeedFee(root,$){
+ const panel=document.createElement('div');
+ panel.className='deed-fee';
+ const fieldId=$('lValue').id.replace(/lValue$/,'deedFee');
+ panel.innerHTML=`<div class="field"><label for="${fieldId}">Indywidualna taksa netto (zł)</label>
+  <input id="${fieldId}" type="number" step="0.01" min="0" placeholder="Automatycznie" autocomplete="off"></div>
+  <div class="deed-quote"><span>Maksymalna netto <strong>—</strong></span><span>Zastosowana netto <strong>—</strong></span><span>Brutto <strong>—</strong></span></div>
+  <small role="status"></small>`;
+ (root.querySelector('.life-rates')||$('swLimit')||$('lValue').closest('.field')).after(panel);
+ const input=$('deedFee'),[maximum,applied,gross]=panel.querySelectorAll('strong'),hint=panel.querySelector('small');
+ if(root.id!=='life')$('lKind').addEventListener('change',()=>{input.value=''});
+ return function(max,hidden=false){
+  panel.hidden=hidden;
+  const manual=input.value!==''||input.validity.badInput;
+  const value=manual?input.valueAsNumber:max;
+  const error=!manual?'':!input.validity.valid?'Sprawdź indywidualną taksę netto.':
+   max!=null&&value>max?'Indywidualna taksa przekracza stawkę maksymalną. Obniż kwotę lub wyczyść pole.':'';
+  maximum.textContent=max==null?'—':money(max);
+  applied.textContent=max==null||error?'—':money(value);
+  const vat=$('lVat').valueAsNumber;
+  gross.textContent=max==null||error||!Number.isFinite(vat)||vat<0||vat>100?'—':money(value*(1+vat/100));
+  hint.textContent=error||(manual?'Stosujesz własną kwotę. Wyczyść pole, aby wrócić do stawki maksymalnej.':'');
+  hint.hidden=!hint.textContent;
+  hint.classList.toggle('fee-error',!!error);
+  input.setAttribute('aria-invalid',String(!!error));
+  return {value,manual,error,detail:manual?'Taksa indywidualna · maks. '+money(max)+' netto':''};
+ };
+}
+function reviewRequests(root,$,active=true){
+ const books=$('landBooks').childElementCount;
+ let note=root.querySelector('.request-check');
+ if(!note){
+  note=document.createElement('div');
+  note.className='request-check';
+  note.setAttribute('role','status');
+  root.querySelector('.book-tip').after(note);
  }
+ note.hidden=!active||books<2;
+ const count=(flag,qty)=>$(flag).checked?$(qty).value||'—':'0';
+ note.textContent='Księgi: '+books+' · Wnioski KW: '+count('lKw','landRequests')+' · Wypisy do sądu: '+count('lCopy_court','lQty_court')+'. Sprawdź liczbę właściwych sądów i wymaganych wypisów.';
+}
  function parsePropertyShare(input){
   const raw=input.trim().replace(/\s/g,'').replace(',','.');
   if(/^\d+\/\d+$/.test(raw)){
@@ -1853,7 +1952,8 @@ function setupPropertyDocuments(root, coop, field, land) {
   }
   if(!/^\d+(\.\d+)?%?$/.test(raw))return 0;
   const n=Number(raw.replace('%',''));
-  return n>0&&n<=100?n/100:0;
+  if(!(n>0&&n<=100))return 0;
+  return raw.endsWith('%')||n>1?n/100:n;
  }
  // Grupowanie tysięcy nie może zmieniać kwoty podczas edycji groszy.
  function landAmount(raw) {
@@ -1868,22 +1968,41 @@ function setupPropertyDocuments(root, coop, field, land) {
  function decimalComma(amount) {
   return amount.replace(/\.(\d{0,2})$/,',$1');
  }
- function bindGroupedAmount(box) {
-  box.addEventListener('beforeinput',e=>{
-   if (e.isComposing || !box.value.includes('.') || landAmount(box.value)===null) return;
-   if (box.selectionStart===box.value.length && e.inputType==='insertText' &&
-       (/^[.,]$/.test(e.data) || /[.,]\d{0,2}$/.test(box.value))) return;
-   const withoutGroups=s=>s.replace(/\.(?=\d{3})/g,'');
-   const start=box.selectionStart,end=box.selectionEnd,old=box.value;
-   box.value=withoutGroups(old);
-   const offset=n=>n-Array.from(old.matchAll(/\.(?=\d{3})/g)).filter(m=>m.index<n).length;
-   box.setSelectionRange(offset(start),offset(end));
-  });
-  box.addEventListener('blur',()=>{
-   const value=landAmount(box.value);
-   if(value!==null) box.value=decimalComma(value).replace(/,$/,'');
-  });
- }
+function bindGroupedAmount(box) {
+ box.inputMode='decimal';
+ // Przechowuj zapis sprzed automatycznego grupowania przy dopisywaniu cyfr.
+ let typed='',shown='',next=null;
+ box.addEventListener('beforeinput',e=>{
+  next=null;
+  if(e.isComposing)return;
+  const start=box.selectionStart,end=box.selectionEnd,old=box.value;
+  if(e.inputType==='insertText'&&start===end&&end===old.length&&e.data!=null){
+   next=(old===shown?typed:old)+e.data;
+   return;
+  }
+  if(!old.includes('.')||landAmount(old)===null)return;
+  const plain=s=>s.replace(/\.(?=\d{3})/g,'');
+  box.value=plain(old);
+  const offset=n=>n-Array.from(old.matchAll(/\.(?=\d{3})/g)).filter(m=>m.index<n).length;
+  box.setSelectionRange(offset(start),offset(end));
+ });
+ box.addEventListener('input',()=>{
+  typed=next??box.value;
+  next=null;
+  if(typed!==box.value){
+   box.value=typed;
+   box.setSelectionRange(typed.length,typed.length);
+  }
+  formatGroupedAmount(box);
+  shown=box.value;
+ });
+ box.addEventListener('blur',()=>{
+  const value=landAmount(box.value);
+  if(value!==null)box.value=decimalComma(value).replace(/,$/,'');
+  shown=box.value;
+  typed=value===null?shown:shown.replace(/\./g,'');
+ });
+}
 function formatGroupedAmount(el,next=landAmount(el.value)){
   if(next===null||next===el.value)return;
   const position=el.selectionStart??el.value.length;
@@ -1966,8 +2085,8 @@ function bindPropertyCalculator(root,coop){
  const signedMoney=raw=>Number(String(raw).replace(/\s|\./g,'').replace(',','.'));
  const val=id=>{
   const raw=$(id).value;
-  if (isLand && (id==='lValue'||id==='lMortgageBase')) return signedMoney(decimalComma(landAmount(raw)||''));
-  const amount=id==='lValue'||id==='lMortgageBase'?signedMoney(raw):Number(raw);
+  if (id==='lValue'||id==='lMortgageBase') return signedMoney(decimalComma(landAmount(raw)||''));
+  const amount=Number(raw);
   return Number.isFinite(amount)?Math.max(0,amount):0;
  };
  const autoMortgageChecks = new Set();
@@ -2069,27 +2188,21 @@ function bindPropertyCalculator(root,coop){
   $('lBreakdown').innerHTML='<div class="note" role="status">'+escapeHtml(message)+'</div>';
  }
  function ownershipShare(input = $('ownershipShare').value){return parsePropertyShare(input)}
- for (const id of (isLand ? ['lValue','lMortgageBase','lMortgageValue'] : ['lMortgageValue'])) bindGroupedAmount($(id));
- function swAmount(input){
-  if (isLand || input===alternative) return landAmount(input.value);
-  const raw=input.value.trim().replace(/\s/g,'').replace(/zł$/i,'');
-  if(!raw)return '';
-  if(!/^\d[\d.]*(,\d{0,2})?$/.test(raw))return null;
-  const [whole,cents]=raw.split(',');
-  const digits=whole.replace(/\./g,'');
-  if(digits.length>12)return null;
-  return digits.replace(/\B(?=(\d{3})+(?!\d))/g,'.')+(cents===undefined?'':','+cents);
+ for (const id of ['lValue','lMortgageBase','lMortgageValue'])bindGroupedAmount($(id));
+ function swAmount(input){return landAmount(input.value)}
+ if(!extended){
+  const limit=$('sw-swLimit').cloneNode(true);
+  limit.id='swLimit';
+  limit.querySelector('select').id='swGroup';
+  limit.querySelector('label').htmlFor='swGroup';
+  $('lValue').closest('.field').after(limit);
  }
- function formatSwAmount(el){
-  const next=swAmount(el);
-  if(next===null||next===el.value)return;
-  const position=el.selectionStart??el.value.length;
-  if (isLand || el===alternative) return formatGroupedAmount(el,next);
-  const left=el.value.slice(0,position).replace(/[^\d,]/g,'').length;
-  el.value=next;
-  let pos=0,seen=0;
-  while(pos<next.length&&seen<left){if(next[pos]!=='.')seen++;pos++}
-  el.setSelectionRange(pos,pos);
+ const deedQuote=setupDeedFee(root,$);
+ if(!isLand){
+  $('lGiftTaxSection').querySelector('.hint').textContent+=' Liczba 1 oznacza 100%, a jeden procent wpisz jako 1%.';
+  const help=$('ownershipFraction').querySelector('small');
+  help.textContent='1 oznacza 100%, 0,75 to 75%, a 1% wpisz ze znakiem procentu. Wartość umowy podaj dla nabywanego udziału.';
+  help.insertAdjacentHTML('beforebegin','<span class="share-now"></span>');
  }
 
 let giftPersonId=0;
@@ -2148,16 +2261,10 @@ function updateGiftPairValues(value){
  }));
 }
 function parseGiftShare(raw){
- const text=String(raw??'').trim().replace(/\s/g,'').replace(',','.');
- if(extended){
-  if(!/^\d+(?:\.\d+)?%?$/.test(text)&&!/^\d+\/\d+$/.test(text))return null;
-  const [a,b]=text.replace('%','').split('/').map(Number);
-  const number=b===undefined?a:a/b*100;
-  return Number.isFinite(number)&&number>=0&&number<=100?number:null;
- }
- if(!text)return 0;
- if(text.includes('/')){const parts=text.split('/');if(parts.length!==2)return null;const n=Number(parts[0]),d=Number(parts[1]);if(!Number.isFinite(n)||!Number.isFinite(d)||d<=0||n<0)return null;return Math.max(0,Math.min(100,n/d*100));}
- const n=Number(text);return Number.isFinite(n)&&n>=0?Math.max(0,Math.min(100,n)):null;
+ const text=String(raw??'').trim();
+ if(/^0+(?:[,.]0+)?%?$/.test(text))return 0;
+ const fraction=parsePropertyShare(text);
+ return fraction?fraction*100:null;
 }
 function syncGiftPartyInputs(){
  [['giftDonors','donor',giftDonors],['giftRecipients','recipient',giftRecipients]].forEach(([root,type,arr])=>{
@@ -2276,36 +2383,49 @@ function recalcLocals(){
  }
  const ownershipEntry=isLand ? null : $(coop?'swRight':'ownerEntry');
  if(!isLand) $('ownershipFraction').classList.toggle('hidden',!ownershipEntry.checked || kind==='establish');
- if(kind==='establish'){$('lBreakdown').innerHTML='<div class="note">Ta czynność zostanie dopracowana osobno. Na razie kalkulacja nie jest wykonywana.</div>';$('lTotal').textContent='Do ustalenia';return;}
+ if(!isLand)$('ownershipFraction').querySelector('.share-now').textContent=ownershipShare()?'Udział: '+percentage(ownershipShare()*100):'Sprawdź udział';
+ if(kind==='establish'){$('swLimit').classList.add('hidden');deedQuote(null,true);$('lBreakdown').innerHTML='<div class="note">Ta czynność zostanie dopracowana osobno. Na razie kalkulacja nie jest wykonywana.</div>';$('lTotal').textContent='Do ustalenia';return;}
  const landResult = land?.calculate(value, $('lCourtManual').value !== '');
+ if(isLand)reviewRequests(root,$,!land.conditional());
  const limitNeeded=maxFee>15000;
+ const half=land?land.staged():coop||kind==='sale';
+ const cap=limitNeeded&&$('swGroup').value?val('swGroup'):25000;
+ const maximum=Math.round((Math.min(cap,maxFee)*(half?0.5:1)+1e-9)*100)/100;
+ const deed=deedQuote(!value||(limitNeeded&&!$('swGroup').value)?null:maximum);
+ $('swLimit').classList.toggle('hidden',!limitNeeded);
  if(extended){
   if(coop) setSwDescription();
-  $('swLimit').classList.toggle('hidden',!limitNeeded);
   $('lCourtOptions').classList.toggle('hidden',$('lCourtManual').value!=='');
   $('lPccSaleDisplay').disabled=!$('lPccSaleEnabled').checked;
  }
- if(!value || (extended && swAmount($('lValue'))===null)){
+ if(!value || swAmount($('lValue'))===null){
   if(!localPccManual)$('lPccSaleDisplay').value='';
   $('lGiftTaxAmount').textContent='—';
   $('lGiftTaxDetail').textContent=extended?'Podaj wartość prawa.':'Podaj wartość lokalu.';
+  if($('lValue').value.trim())return incomplete('Sprawdź wartość przedmiotu umowy. Wpisz np. 500.000,50 zł.');
   return incomplete(extended?'Wpisz wartość prawa większą od zera, np. 500.000 lub 500.000,50.':'Wpisz wartość lokalu większą od zera, np. 500.000 zł.');
  }
  if(extended){
   if(kind==='sale' && $('lPccSaleEnabled').checked && localPccManual && (!$('lPccSaleDisplay').value||!$('lPccSaleDisplay').validity.valid))
    return incomplete('Wpisz kwotę PCC w pełnych złotych lub wybierz „Przywróć 2%”.');
   if(isBook() && !$('lCourtManual').validity.valid)return incomplete('Sprawdź ręcznie wpisaną opłatę sądową.');
-  if(limitNeeded && !$('swGroup').value)return incomplete('Wybierz limit taksy dla stron czynności.');
-  if(limitNeeded)maxFee=Math.min(maxFee,val('swGroup'));
+
   if(mortgageActive && (swAmount($('lMortgageBase'))===null || (isLand && $('lMortgageBase').value.trim() && !val('lMortgageBase'))))
    return incomplete('Podaj dodatnią kwotę wierzytelności lub pozostaw puste pole dla ryczałtu.');
  }
+ if(limitNeeded&&!$('swGroup').value)return incomplete('Wybierz limit taksy dla stron czynności.');
+ maxFee=Math.min(maxFee,cap);
+ if(!isLand){
+  const row=root.querySelector('.book-number-field');
+  if(!row.hidden&&bookIssue(row.querySelector('input').value))return incomplete(bookIssue(row.querySelector('input').value));
+ }
+ if(!extended&&mortgageActive&&swAmount($('lMortgageBase'))===null)return incomplete('Sprawdź kwotę wierzytelności.');
  if (mortgageActive && quote.error) return incomplete(quote.error);
  if (landResult?.error) return incomplete(landResult.error);
- const half = land ? land.staged() : coop || kind === 'sale';
- const fee=half?maxFee/2:maxFee;
+ if(deed.error)return incomplete(deed.error);
+ const fee=deed.value;
  const feeDetail = half ? '½ stawki maksymalnej (' + money(maxFee) + ' netto)' : 'Pełna stawka maksymalna';
- fees.push(add('Taksa notarialna',isLand ? (half?'½ stawki · '+(land.conditional()?'umowa warunkowa':'przeniesienie własności'):'Pełna stawka') : feeDetail,fee));
+ fees.push(add('Taksa notarialna',deed.manual?deed.detail:isLand ? (half?'½ stawki · '+(land.conditional()?'umowa warunkowa':'przeniesienie własności'):'Pełna stawka') : feeDetail,fee));
  if(isBook() && $('lKw').checked){
   const count = land ? val('landRequests') : 1;
   const rate = val('lKwFee');
@@ -2344,7 +2464,7 @@ function recalcLocals(){
    const unit=proportionalEntryFee(base,fraction);
    const title=joint?'Wpis hipoteki łącznej':share?(coop?'Wpis udziału w SWPL':'Wpis udziału w prawie własności'):check.nextSibling.textContent.trim();
    const basis=joint?'Jedna opłata dla wszystkich KW · art. 45 ust. 3':share?'art. 42 ust. 2':row.querySelector('small').textContent.trim().replace(/^250 zł · /,'');
-   const rule=share?' · '+escapeHtml($('ownershipShare').value.trim())+(/[/%]/.test($('ownershipShare').value)?'':'%')+' z '+money(base)+', minimum 100 zł':'';
+   const rule=share?' · '+percentage(fraction*100)+' z '+money(base)+', minimum 100 zł':'';
    const quantity=qty>1?` · ${qty} × ${money(unit)}`:'';
    courts.push(add(escapeHtml(title),escapeHtml(basis)+rule+quantity,qty*unit));
   });
@@ -2373,7 +2493,7 @@ function equalizeGiftShares(type){
  arr.forEach((p,index)=>{
   const share=index===arr.length-1?100-assigned:base;
   p.share=share;
-  p.shareInput=String(Number(share.toFixed(8)));
+  p.shareInput=String(Number(share.toFixed(8)))+(share<=1?'%':'');
   p.shareInvalid=false;
   assigned+=share;
  });
@@ -2383,38 +2503,11 @@ function equalizeGiftShares(type){
 // Najpierw przygotuj pierwszą parę, także gdy sekcja jest jeszcze ukryta.
 renderGiftParties();
 
-function formatAmountField(el){
- const raw=el.value;
- const digits=raw.replace(/\D/g,'');
- const formatted=digits.replace(/\B(?=(\d{3})+(?!\d))/g,'.');
- if(raw===formatted)return;
- const before=raw.slice(0,el.selectionStart??raw.length).replace(/\D/g,'').length;
- el.value=formatted;
- let pos=0,seen=0;
- while(pos<formatted.length&&seen<before){
-  if(formatted[pos]!=='.')seen++;
-  pos++;
- }
- el.setSelectionRange(pos,pos);
-}
-
-// Pola osób i relacji podatkowych mają własną obsługę.
 const localForm=root;
-if(coop)root.addEventListener('paste',e=>{
- const field=e.target;
- if(!['lValue','lMortgageBase'].includes(fieldKey(field))||!e.clipboardData)return;
- const raw=e.clipboardData.getData('text').trim().replace(/\s/g,'').replace(/zł$/i,'');
- if(!/^\d+\.\d{1,2}$/.test(raw))return;
- e.preventDefault();
- field.setRangeText(raw.replace('.',','),field.selectionStart,field.selectionEnd,'end');
- field.dispatchEvent(new Event('input',{bubbles:true}));
-});
 localForm.addEventListener('input',e=>{
  const field=e.target;
  if(!field.matches('input:not([type=checkbox])')||$('lGiftTaxSection').contains(field))return;
- if(field===alternative)formatSwAmount(field);
- else if(fieldKey(field)==='lValue'||fieldKey(field)==='lMortgageBase')(extended?formatSwAmount:formatAmountField)(field);
- if(extended && fieldKey(field)==='lValue')localPccManual=false;
+ if(fieldKey(field)==='lValue')localPccManual=false;
  if(fieldKey(field)==='lPccSaleDisplay')localPccManual=true;
  recalcLocals();
 });
@@ -2452,13 +2545,13 @@ $('lCourtOptions').addEventListener('click',e=>{
    else el.value=el.defaultValue;
   });
   $('lKind').value='sale';
-  if(land){land.reset();$('swGroup').value='';}
+  $('swGroup').value='';
+  if(land)land.reset();
   root.querySelectorAll('.court-option').forEach(row=>{
    row.dataset.quantity='1';
    row.querySelector('.court-qty-count').textContent='1';
   });
   if(coop){
-   $('swGroup').value='';
    $('swBook').value='none';
    updateBook();
   }
@@ -2499,7 +2592,7 @@ function createLifeSection(template) {
  field('lValue').nextElementSibling.textContent='Przy udziale wpisz wartość nabywanego udziału. Przy kilku działkach podaj ich łączną wartość. Udziały w KW wpływają tylko na opłatę sądową.';
  field('lVat').closest('.field').insertAdjacentHTML('beforebegin',`
   <div class="life-rates">
-   <div>Taksa netto<strong id="land-mainFee">—</strong></div>
+   <div>Taksa za umowę · netto<strong id="land-mainFee">—</strong></div>
    <div>PCC 2%<strong id="land-pcc">—</strong></div>
   </div>
   <div class="subpanel life-service">
@@ -2521,10 +2614,10 @@ function createLifeSection(template) {
    </div>
   </div>`);
  root.querySelector('.land-books-heading b').textContent='Księgi wieczyste i opłaty sądowe';
- root.querySelector('.land-books .hint').textContent='Dodaj jedną pozycję na księgę. Numer KW możesz uzupełnić później. Wpisz udział jako ułamek lub procent, np. 3/4 albo 75%. Pełna własność to 1/1.';
+ root.querySelector('.land-books .hint').textContent='Dodaj jedną pozycję na księgę. Numer KW możesz uzupełnić później. 3/4 lub 0,75 to 75%. Pełna własność to 1 lub 1/1. Jeden procent wpisz jako 1%.';
  root.querySelector('.book-tip').textContent='Liczbę wniosków KW i wypisów do sądu ustaw osobno.';
  const summary=root.querySelector('.panel:last-child');
- summary.querySelector('.note').textContent='Kalkulacja przyjmuje pełną stawkę z § 3. Przy domu jednorodzinnym sprawdź zastosowanie § 6 pkt 18. Wartość służebności obliczana jest według art. 12 ust. 1 pkt 1 i ust. 2 ustawy o podatku od spadków i darowizn.';
+ summary.querySelector('.note').textContent='Kalkulacja przyjmuje pełną stawkę z § 3. Wartość służebności obliczana jest według art. 12 ust. 1 pkt 1 i ust. 2 ustawy o podatku od spadków i darowizn.';
  for(const el of root.querySelectorAll('[id]'))el.id=el.id.replace(/^land-/,'life-');
  for(const el of root.querySelectorAll('[for]'))el.htmlFor=el.htmlFor.replace(/^land-/,'life-');
  template.after(root);
@@ -2544,20 +2637,28 @@ function bindLifeCalculator(root) {
   const raw=landAmount($(key).value);
   return raw?Number(decimalComma(raw).replace(/\./g,'').replace(',','.')):0;
  };
+ const deedQuote=setupDeedFee(root,$);
+ const extra=document.createElement('details');
+ extra.className='extra-copies';
+ extra.innerHTML='<summary>Dodatkowe wypisy</summary>';
+ const extraRows=['bank','preemption'].map(id=>$('lCopy_'+id).closest('.copy-option'));
+ $('lCopy_other').closest('.copy-option').after(extra);
+ extra.append(...extraRows);
+ let copiesByProfile={},currentProfile='';
  function switchProperty(){
   const profile=plots()?'land':'locals';
-  const defaults=prefs.get('life',profile);
-  for(const box of root.querySelectorAll('.copy-check')){
-   const id=box.id.slice('life-lCopy_'.length);
-   const hidden=id==='gmina'&&!plots();
-   box.closest('.copy-option').hidden=hidden;
-   box.checked=!hidden && !!defaults['lCopy_'+id];
-   $('lQty_'+id).value=defaults['lQty_'+id]??1;
-   $('lRate_'+id).value='';
+  const fields=[...root.querySelectorAll('.copy-option input'),$('lCopyFee'),$('lKasCrewan'),$('lForeign')];
+  const key=el=>el.id.slice('life-'.length);
+  if(currentProfile===profile)return;
+  if(currentProfile)copiesByProfile[currentProfile]=Object.fromEntries(fields.map(el=>[key(el),el.type==='checkbox'?el.checked:el.value]));
+  const defaults=copiesByProfile[profile]||prefs.get('life',profile);
+  for(const el of fields){
+   const initial=defaults[key(el)];
+   if(el.type==='checkbox')el.checked=!!initial;
+   else el.value=initial??(key(el).startsWith('lQty_')?1:'');
   }
-  $('lCopyFee').value=defaults.lCopyFee;
-  $('lKasCrewan').checked=defaults.lKasCrewan;
-  $('lForeign').checked=defaults.lCopy_mswia;
+  $('lCopy_gmina').closest('.copy-option').hidden=!plots();
+  currentProfile=profile;
  }
  function addBook(){
   const card=document.createElement('div');
@@ -2565,13 +2666,24 @@ function bindLifeCalculator(root) {
   card.innerHTML=`
    <div class="land-books-heading"><strong></strong><button class="small" type="button">Usuń KW</button></div>
    <div class="life-book-inputs">
-    <label>Numer KW<input type="text" class="book-id" autocomplete="off" placeholder="np. WA1M/12345/6"></label>
+    <label>Numer KW (opcjonalnie)<input type="text" class="book-id" autocomplete="off" placeholder="np. WA1M/12345/1"></label>
+    <label hidden>Opłata za wpis własności<select class="book-type">
+     <option value="standard">Zwykły – 200 zł</option>
+     <option value="farm">Rolna do 5 ha – 150 zł</option>
+     <option value="custom">Własna kwota</option>
+    </select></label>
+    <label hidden>Kwota za wpis (zł)<input class="book-custom" type="number" step="1" min="0"></label>
     <label>Udział w prawie<input class="book-share" type="text" value="1/1" placeholder="1/2 lub 50%"></label>
    </div>
    <label class="switchline"><input class="life-owner" type="checkbox" checked>Wpis własności <b></b></label>
    <label class="switchline"><input class="life-right" type="checkbox" checked>Wpis prawa dożywocia <b>150 zł</b></label>
    <label class="switchline life-extra" hidden><input class="life-separate" type="checkbox">Osobny wpis służebności mieszkania <b>200 zł</b></label>
+   <label class="service-group-row" hidden>Numer służebności
+    <input class="service-group" type="number" min="1" step="1" value="1">
+    <small>Ten sam numer w kilku KW oznacza jedną opłatę 200 zł. Dla odrębnej służebności wpisz inny numer.</small>
+   </label>
    <div class="book-fee"></div>`;
+  card.querySelector('.life-separate').checked=prefs.get('life','separateDefault');
   card.querySelector('button').onclick=()=>{
    if(books.childElementCount>1){card.remove();recalc()}
   };
@@ -2579,38 +2691,60 @@ function bindLifeCalculator(root) {
   return card;
  }
  function calculateBooks(servitude,entries){
-  const seen=new Set(),labels=[];
+  const seen=new Set(),labels=[],groups=new Map();
+  const multiple=books.querySelectorAll('.life-separate:checked').length>1;
   let message='';
   for(const [i,card] of Array.from(books.children).entries()){
    const q=selector=>card.querySelector(selector);
    const num=q('.book-id').value.trim(),normalized=normalizeBook(num);
    const label=normalized?'KW '+normalized:'KW nr '+(i+1);
    const owner=q('.life-owner').checked;
-   const share=q('.book-share');
-   share.disabled=!owner;
+   const type=q('.book-type');
+   type.parentElement.hidden=!plots()||!owner;
+   const mode=plots()?type.value:'standard';
+   const share=q('.book-share'),custom=q('.book-custom');
+   share.parentElement.hidden=mode!=='standard'||!owner;
+   custom.parentElement.hidden=mode!=='custom'||!owner;
    const fraction=parsePropertyShare(share.value);
    q('strong').textContent='Księga '+(i+1);
    q('button').hidden=books.childElementCount===1;
    q('.life-extra').hidden=!servitude;
-   if(!servitude)q('.life-separate').checked=false;
-   const cost=owner && fraction ? proportionalEntryFee(200,fraction) : 0;
-   q('.life-owner').closest('label').querySelector('b').textContent=owner?(fraction?money(cost):'—'):'';
+   const cost=!owner?0:mode==='custom'?custom.valueAsNumber:mode==='farm'?150:fraction?proportionalEntryFee(200,fraction):0;
+   q('.life-owner').closest('label').querySelector('b').textContent=owner?(Number.isFinite(cost)&&cost>=0?money(cost):'—'):'';
    const right=q('.life-right').checked, separate=servitude&&q('.life-separate').checked;
+   const group=q('.service-group');
+   group.parentElement.hidden=!separate||!multiple;
+   const number=multiple?group.valueAsNumber:1;
    let problem='';
-   if(num&&!normalized)problem='Sprawdź numer księgi '+(i+1)+' lub pozostaw puste pole.';
+   if(num&&!normalized)problem='Księga '+(i+1)+'. '+bookIssue(num);
    else if(normalized&&seen.has(normalized))problem='Powtórzony numer KW w pozycji '+(i+1)+'.';
-   else if(owner&&!fraction)problem='Podaj udział w księdze '+(i+1)+', np. 3/4 albo 75%.';
+   else if(owner&&mode==='standard'&&!fraction)problem='Podaj udział w księdze '+(i+1)+', np. 3/4 albo 75%.';
+   else if(owner&&mode==='custom'&&(!custom.validity.valid||!Number.isSafeInteger(cost)))problem='Podaj opłatę za wpis własności w księdze '+(i+1)+' w pełnych złotych.';
+   else if(separate&&multiple&&(!group.validity.valid||!Number.isSafeInteger(number)))problem='Podaj numer służebności, np. 1.';
    if(normalized)seen.add(normalized);
    labels.push(label);
    const preview=q('.book-fee');
    preview.classList.toggle('life-error',!!problem);
+   const badge=q('.life-extra b');
+   badge.textContent='200 zł';
    if(problem){preview.textContent=problem;message=message||problem;continue}
-   const total=cost+(right?150:0)+(separate?200:0);
-   preview.textContent=(owner?'Udział '+percentage(fraction*100)+' · ':'')+'Opłaty w tej KW: '+money(total);
-   if(owner)entries.push({name:'Wpis własności – '+label,detail:fraction<1?'Udział '+escapeHtml(share.value.trim())+' ('+percentage(fraction*100)+') · minimum 100 zł · art. 42 ust. 2':'art. 42 ust. 1',amount:cost});
+   const shared=separate&&groups.has(number);
+   if(separate){
+    if(!shared)groups.set(number,[]);
+    groups.get(number).push(label);
+    if(shared)badge.textContent='Wliczono';
+   }
+   const total=cost+(right?150:0)+(separate&&!shared?200:0);
+   preview.textContent=(owner&&mode==='standard'?'Udział '+percentage(fraction*100)+' · ':'')+'Do sumy: '+money(total)+(shared?' · wspólna opłata ujęta przy '+groups.get(number)[0]:'');
+   const detail=mode==='farm'?'Nieruchomość rolna do 5 ha · art. 43 pkt 2':mode==='custom'?'Kwota indywidualna':
+    fraction<1?'Udział '+escapeHtml(share.value.trim())+' ('+percentage(fraction*100)+') · minimum 100 zł · art. 42 ust. 2':'art. 42 ust. 1';
+   if(owner)entries.push({name:'Wpis własności – '+label,detail,amount:cost});
    if(right)entries.push({name:'Wpis prawa dożywocia – '+label,detail:'art. 43 pkt 3',amount:150});
-   if(separate)entries.push({name:'Odrębny wpis służebności mieszkania – '+label,detail:'art. 42 ust. 1',amount:200});
   }
+  for(const [number,covered] of groups){
+   entries.push({name:'Odrębny wpis służebności mieszkania'+(groups.size>1?' nr '+number:''),detail:covered.join(', ')+(covered.length>1?' · jedna opłata · art. 45 ust. 3':' · art. 42 ust. 1'),amount:200});
+  }
+  reviewRequests(root,$);
   return {message,labels};
  }
  function recalc(){
@@ -2630,7 +2764,10 @@ function bindLifeCalculator(root) {
   const fee=round(Math.min(limit,max)),serviceFee=round(Math.min(limit,maxService));
   const tax=Math.round(Math.round(value)*0.02);
   $('pcc').textContent=value?money(tax):'—';
-  $('mainFee').textContent=value&&(!noLimit||max<=15000)?money(fee):'—';
+  const deed=deedQuote(value&&(!noLimit||max<=15000)?fee:null);
+  $('mainFee').textContent=value&&(!noLimit||max<=15000)&&!deed.error?money(deed.value):'—';
+  const extraCount=extraRows.filter(row=>row.querySelector('.copy-check').checked).length;
+  extra.querySelector('summary').textContent='Dodatkowe wypisy'+(extraCount?' · zaznaczono '+extraCount:'');
   $('serviceBox').hidden=!enabled;
   $('serviceValue').textContent=serviceValue?money(serviceValue):'—';
   $('serviceFee').textContent=serviceValue&&(!noLimit||maxService<=15000)?money(serviceFee):'—';
@@ -2657,8 +2794,10 @@ function bindLifeCalculator(root) {
    $('lTotal').textContent='Do uzupełnienia';
    $('lBreakdown').innerHTML='<div class="note" role="status">'+escapeHtml(message)+'</div>';
   }
+  if(!value&&$('lValue').value.trim())return incomplete('Sprawdź wartość przedmiotu umowy. Wpisz np. 500.000,50 zł.');
   if(!value)return incomplete('Podaj wartość rynkową nieruchomości lub przenoszonego udziału, np. 500.000 zł.');
-  if(noLimit&&(max>15000||choice.checked))return incomplete('Wybierz limit taksy dla stron czynności.');
+  if(deed.error)return incomplete(deed.error);
+  if(noLimit&&(max>15000||(enabled&&choice.checked)))return incomplete('Wybierz limit taksy dla stron czynności.');
   if(enabled&&!serviceValue)return incomplete('Sprawdź wartość obciążonej nieruchomości.');
   if(enabled&&manual&&invalid(fixed))return incomplete('Sprawdź stałą taksę za służebność.');
   if(book.message)return incomplete(book.message);
@@ -2670,7 +2809,7 @@ function bindLifeCalculator(root) {
    if(invalid($('lQty_'+id))||rate.validity.badInput||invalid(rate.value?rate:$('lCopyFee')))return incomplete('Sprawdź liczbę wypisów oraz stawkę netto – '+box.nextSibling.textContent.trim()+'.');
   }
   const add=(name,detail,amount)=>({name,detail,amount:round(amount)});
-  fees.push(add('Taksa za umowę dożywocia','Pełna stawka z § 3',fee));
+  fees.push(add('Taksa za umowę dożywocia',deed.detail||'Pełna stawka z § 3',deed.value));
   if(charge)fees.push(add('Ustanowienie służebności mieszkania',manual?'Stała taksa wpisana ręcznie':'§ 3 · '+money(base)+' × 4% × 10 lat = '+money(serviceValue),amountDue));
   if(requests)fees.push(add('Wniosek wieczystoksięgowy',val('landRequests')+' × '+money(val('lKwFee'))+' netto',val('lKwFee')*val('landRequests')));
   taxes.push(add('PCC od umowy dożywocia','2% wartości · art. 7 ust. 1 pkt 2 lit. a ustawy o PCC',tax));
@@ -2683,15 +2822,11 @@ function bindLifeCalculator(root) {
  });
  root.addEventListener('input',e=>{
   if(!e.target.matches('input:not([type=checkbox])'))return;
-  if(refs.some(key=>$(key)===e.target))formatGroupedAmount(e.target);
   recalc();
  });
  root.addEventListener('change',e=>{
   if(e.target===$('lKind'))switchProperty();
   if(e.target===$('lCopy_mswia'))$('lForeign').checked=e.target.checked;
-  if(e.target===$('service')&&!e.target.checked){
-   $('useServiceFee').checked=false;$('serviceFixed').value='';$('serviceBase').value='';
-  }
   recalc();
  });
  function reset(){
@@ -2702,6 +2837,8 @@ function bindLifeCalculator(root) {
    else el.value=el.defaultValue;
   }
   $('lKind').value='flat';
+  $('serviceFixed').value=prefs.get('life','fixedDefault')??'';
+  currentProfile='';copiesByProfile={};extra.open=false;
   $('swGroup').value='';
   books.replaceChildren();
   addBook();
@@ -2797,6 +2934,29 @@ function createPreferences(){
    return;
   }
   if(area==='life'){
+   section('Służebność mieszkania');
+   add('fixedDefault','Stała taksa netto (zł) · opcjonalna',null,'optional');
+   flag('separateDefault','Doliczaj odrębny wpis przy służebności',false);
+   for(const profile of ['locals','land']){
+    const title=profile==='locals'?'Lokal':'Działki';
+    section(title+' · wypisy');
+    const copy=(id,label,initial=factory[profile+'.'+id],kind='money')=>{
+     add(profile+'_'+id,label,initial,kind);
+     const f=fields.at(-1);
+     if(kind==='count')f.min=1;
+     f.profile=profile;f.copyId=id;
+    };
+    copy('lCopyFee','Stawka za wypis netto (zł)');
+    copy('lKasCrewan','Uwzględniaj CREWAN',undefined,'bool');
+    copy('lForeign','Opłata MSWiA',factory[profile+'.lCopy_mswia'],'bool');
+    const targets={parties:'Strony',court:'Sąd',starostwo:'Starostwo',...(profile==='land'?{gmina:'Gmina'}:{}),kas:'Szef KAS',mswia:'MSWiA',bank:'Bank',preemption:'Uprawniony z prawa pierwokupu lub nabycia',other:'Inny'};
+    for(const [id,label] of Object.entries(targets)){
+     copy('lCopy_'+id,label,factory[profile+'.lCopy_'+id]??false,'bool');
+     copy('lQty_'+id,'Liczba wypisów',undefined,'count');
+    }
+    section(title+' · indywidualne stawki netto (opcjonalne)');
+    for(const [id,label] of Object.entries(targets))copy('lRate_'+id,label,null,'optional');
+   }
    section('Wnioski wieczystoksięgowe');
    add('lKwFee','Wniosek netto (zł)');
    number('landRequests','Liczba wniosków');
@@ -2848,10 +3008,11 @@ function createPreferences(){
   reject:'Dla każdego protokołu możesz ustalić własne wypisy. Liczba stron kopii aktu zgonu jest wspólna dla obu.',
   locals:'Ustawienia dotyczą sprzedaży i darowizny lokalu. Dokumenty pojawią się tylko przy odpowiednim rodzaju czynności.',
   swpl:'Ustawienia dotyczą sprzedaży i darowizny SWPL. Wniosek i wypis do sądu mają zastosowanie przy istniejącej lub zakładanej KW.',
-  life:'Wypisy i ich stawki są pobierane z ustawień lokali lub gruntów zależnie od przedmiotu umowy.',
+  life:'Oddzielne ustawienia dla lokalu i działek. Puste pole stawki indywidualnej oznacza stawkę za wypis. Pusta taksa za służebność oznacza sam podgląd.',
   land:'W umowie warunkowej obowiązują osobne liczby wypisów. Dokumenty zależą także od zabudowy działki i odłączenia z KW.'
  };
  function valid(f,v){
+  if(f.kind==='optional'&&v===null)return true;
   if(f.kind==='bool')return typeof v==='boolean';
   return Number.isFinite(v) && v>=f.min && v<=f.max &&
    (f.kind==='count'?Number.isInteger(v):Number(v.toFixed(2))===v);
@@ -2867,6 +3028,11 @@ function createPreferences(){
    const v=obj.values[f.key];
    if(!valid(f,v))throw Error();
    values[f.key]=v;
+  }
+  // Ustawienia sprzed v73 dziedziczyły wypisy z dwóch innych kategorii.
+  for(const f of fields)if(f.profile&&!Object.hasOwn(obj.values,f.key)){
+   const old=f.profile+'.'+(f.copyId==='lForeign'?'lCopy_mswia':f.copyId);
+   if(Object.hasOwn(values,old))values[f.key]=values[old];
   }
   return values;
  }
@@ -2909,7 +3075,7 @@ function createPreferences(){
    if(area==='life'){
     // Zapamiętaj stawki wypisów dla bieżącej sprawy, także po zmianie ustawień.
     for(const profile of ['locals','land']){
-     values[profile]=Object.fromEntries(fields.filter(f=>f.area===profile).map(f=>[f.id,saved[f.key]]));
+     values[profile]=Object.fromEntries(fields.filter(f=>f.profile===profile).map(f=>[f.copyId,saved[f.key]]));
     }
    }else el('lMortgageClear').textContent='Wróć do '+short(values.lMortgageFee);
    el('lKasCrewan').nextSibling.textContent=' Dolicz '+short(values.crewanRate)+' za umieszczenie wypisu w CREWAN (Szef KAS)';
@@ -2950,7 +3116,8 @@ function createPreferences(){
     label.className='pref-check';
     label.append(input,f.label);
    }else{
-    input.type='number';input.required=true;
+    input.type='number';input.required=f.kind!=='optional';
+    if(f.kind==='optional')input.placeholder='Bez stałej kwoty';
     input.min=f.min;input.max=f.max;
     input.step=f.kind==='count'?'1':'0.01';
     input.inputMode=f.kind==='count'?'numeric':'decimal';
@@ -2988,7 +3155,7 @@ function createPreferences(){
     input.setAttribute('aria-invalid',String(!valid(f,draft[f.key])));
    }
    input.oninput=()=>{
-    draft[f.key]=bool?input.checked:input.valueAsNumber;
+    draft[f.key]=bool?input.checked:f.kind==='optional'&&!input.value&&!input.validity.badInput?null:input.valueAsNumber;
     paint();
     feedback('Zmiany zostaną zastosowane po zapisaniu.');
    };
@@ -3017,6 +3184,18 @@ function createPreferences(){
     if(f.id==='lMortgageFee' && f.element.disabled)continue;
     if(f.id==='apdFee' && suggestedApdApplied)continue;
     draft[f.key]=f.kind==='bool'?f.element.checked:f.element.valueAsNumber;
+   }
+   if(area==='life'){
+    const profile=$('life-lKind').value==='plots'?'land':'locals';
+    for(const f of fields.filter(f=>f.profile===profile)){
+     const el=$('life-'+f.copyId);
+     draft[f.key]=f.kind==='bool'?el.checked:f.kind==='optional'&&!el.value&&!el.validity.badInput?null:el.valueAsNumber;
+    }
+    if($('life-service').checked){
+     const fixed=$('life-serviceFixed');
+     draft['life.fixedDefault']=fixed.value||fixed.validity.badInput?fixed.valueAsNumber:null;
+     draft['life.separateDefault']=!!$('life-landBooks').querySelector('.life-separate:checked');
+    }
    }
    if(area==='reject'){
     if($('rVariant').value==='minor')draft['reject.minorPages']=$('rPages').valueAsNumber;
@@ -3081,7 +3260,6 @@ function createPreferences(){
    localStorage.setItem(storageKey,encode(draft));
   }catch{feedback('Przeglądarka nie zapisała ustawień. Zezwól na zapis danych tej witryny lub wyeksportuj kopię do pliku.',true);return}
   const changed=areas.filter(a=>fields.some(f=>(f.area===a||f.area==='general')&&saved[f.key]!==draft[f.key]));
-  if(!changed.includes('life')&&changed.some(a=>a==='locals'||a==='land'))changed.push('life');
   saved={...draft};storageProblem=false;
   dialog.close();
   let deferred=false;
