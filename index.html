@@ -533,6 +533,35 @@ body:has(#settingsDialog[open]){overflow:hidden}
 .dd-result b{overflow-wrap:anywhere}
 @container(max-width:390px){.dd-grid{grid-template-columns:1fr}.dd-lien,.dd-allocation{padding:9px}}
 @media(max-width:540px){.deductions{padding:12px 10px}.deductions label.dd-field input{min-height:42px}}
+
+#taxes .tax-head{flex-wrap:wrap;gap:8px;overflow-wrap:anywhere}
+#taxes .tax-head>div{display:flex;flex-wrap:wrap;gap:5px}
+#taxes .small{border:1px solid #c5d6e8;color:#23436d;font-weight:650;font-size:12px;padding:7px 10px;background:white;border-radius:8px;margin:2px 0}
+#taxes .small:hover{background:#e8f1fb}
+#taxes .remove,#taxes .del{color:#943b38}
+#taxes .tax-card:has(.tax-body[hidden]) .tax-head{margin:0}
+#taxes .inset{background:white;border:1px solid #d5e0ed;padding:12px;border-radius:10px;margin:8px 0 15px}
+#taxes .common{background:#f4f8fc}
+#taxes .common h3{margin:0 0 12px;color:#213e63;font-size:16px}
+#taxes .item{padding:10px 0;border-top:1px solid #d6e2ef;margin-bottom:8px}
+#taxes .item .two .field{margin-bottom:5px}
+#taxes .switchline{display:flex;align-items:flex-start;gap:9px;font-size:14px;cursor:pointer;margin:14px 0;line-height:1.4}
+#taxes .switchline input{width:17px;height:17px;flex-shrink:0;margin:1px 0;accent-color:#233c5f}
+#taxes .preview,#taxes .lien-share,#taxes .kin-note{color:#215784;font-weight:650;font-size:13px;line-height:1.5;margin:6px 0 10px;overflow-wrap:anywhere}
+#taxes .tax-alert,#taxes .row-status:not(:empty){border-radius:8px;background:#fff3dd;font-size:13px;line-height:1.5;padding:10px 12px;color:#834505;margin:12px 0;overflow-wrap:anywhere}
+#taxes .row-status:not(:empty){background:#fcefed;color:#943b38}
+#taxes .dd-term{display:block;width:100%;margin-top:4px;font-size:14px}
+#taxes .two{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+#taxes :is(.field,.line>div,.two>*,.tax-head>*,.panel){min-width:0;overflow-wrap:anywhere}
+#taxes :is(select,input){max-width:100%;min-width:0}
+#taxes input[type=date]{width:100%;display:block}
+#taxes .act-title,#taxes .summary{overflow-wrap:anywhere}
+#tax-sub{white-space:pre-line;line-height:1.55;margin-top:8px;padding-top:8px;border-top:1px solid #97a8c454}
+#taxes .tax-body>.field,#taxes .sd-calculation>.field,#taxes .inset>.field{margin-top:10px}
+#taxes [hidden]{display:none!important}
+@media(max-width:600px){#taxes .two{grid-template-columns:minmax(0,1fr)}#taxes .inset{padding:9px}#taxes .tax-head .small{padding:7px}}
+@media print{#taxes .summary,#taxes .tax-alert{break-inside:avoid}#tax-sub{color:#17243a!important}#taxes .act-block{break-inside:auto!important}}
+#taxes .tax-alert:empty,#taxes .preview:empty{display:none}
 </style></head>
 <body><header>
 <svg aria-hidden="true" class="engraving" viewBox="0 0 1440 182" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width=".52"><path d="M-30 50 C200 178 295 194 598 132 S1050 40 1480 160 M-30 53.1 C200 179.35 295 192.75 598 134.7 S1050 36.4 1480 156 M-30 56.2 C200 180.7 295 191.5 598 137.4 S1050 32.8 1480 152 M-30 59.3 C200 182.05 295 190.25 598 140.1 S1050 29.2 1480 148 M-30 62.4 C200 183.4 295 189 598 142.8 S1050 25.6 1480 144 M-30 65.5 C200 184.75 295 187.75 598 145.5 S1050 22 1480 140 M-30 68.6 C200 186.1 295 186.5 598 148.2 S1050 18.4 1480 136 M-30 71.7 C200 187.45 295 185.25 598 150.9 S1050 14.8 1480 132 M-30 74.8 C200 188.8 295 184 598 153.6 S1050 11.2 1480 128 M-30 77.9 C200 190.15 295 182.75 598 156.3 S1050 7.600000000000001 1480 124 M-30 81 C200 191.5 295 181.5 598 159 S1050 4 1480 120 M-30 84.1 C200 192.85 295 180.25 598 161.7 S1050 0.3999999999999986 1480 116 M-30 87.2 C200 194.2 295 179 598 164.4 S1050 -3.200000000000003 1480 112 M-30 90.30000000000001 C200 195.55 295 177.75 598 167.1 S1050 -6.800000000000004 1480 108 M-30 93.4 C200 196.9 295 176.5 598 169.8 S1050 -10.399999999999999 1480 104 M-30 96.5 C200 198.25 295 175.25 598 172.5 S1050 -14 1480 100 M-30 99.6 C200 199.6 295 174 598 175.2 S1050 -17.6 1480 96 M-30 102.7 C200 200.95 295 172.75 598 177.9 S1050 -21.200000000000003 1480 92 M-30 105.80000000000001 C200 202.3 295 171.5 598 180.6 S1050 -24.799999999999997 1480 88 M-30 108.9 C200 203.65 295 170.25 598 183.3 S1050 -28.400000000000006 1480 84 M-30 112 C200 205 295 169 598 186 S1050 -32 1480 80 M-30 115.10000000000001 C200 206.35 295 167.75 598 188.7 S1050 -35.60000000000001 1480 76 M-30 118.2 C200 207.7 295 166.5 598 191.4 S1050 -39.2 1480 72 M-30 121.3 C200 209.05 295 165.25 598 194.1 S1050 -42.8 1480 68 M-30 124.4 C200 210.4 295 164 598 196.8 S1050 -46.400000000000006 1480 64 M-30 127.5 C200 211.75 295 162.75 598 199.5 S1050 -50 1480 60 M-30 130.60000000000002 C200 213.1 295 161.5 598 202.2 S1050 -53.60000000000001 1480 56 M-30 133.7 C200 214.45 295 160.25 598 204.9 S1050 -57.2 1480 52"/></svg>
@@ -863,7 +892,7 @@ body:has(#settingsDialog[open]){overflow:hidden}
  </div>
 </dialog>
 <div id="prefToast" role="status" hidden></div>
-<div class="footer">Narzędzie wewnętrzne · wersja 75. Prototyp do testowania. Przed wykorzystaniem w kancelarii należy zweryfikować konkretne czynności, stawki i zasady rozliczania.</div>
+<div class="footer">Narzędzie wewnętrzne · wersja 76. Prototyp do testowania. Przed wykorzystaniem w kancelarii należy zweryfikować konkretne czynności, stawki i zasady rozliczania.</div>
 <script>
 /* Nawigacja kategorii działa niezależnie od inicjalizacji kalkulatorów. */
 (function(){
@@ -2236,7 +2265,7 @@ function createDeductions(mortgageOnly,onUpdate){
    </div>${adjust()}`;
   const right=id==='easement'||id==='usufruct';
   return (id==='other'?field('dd-title','Rodzaj obciążenia','Opcjonalnie',false):'')+
-   (right?'<p class="dd-help">Dla prawa na czas nieokreślony wycena wynosi 4% wartości × 10 lat. Inne wyliczenie wpisz jako własne odliczenie.</p>':'')+
+   (right? `<div class="dd-grid"><label class="dd-field">Okres prawa<select class="dd-term"><option value="10">Czas nieokreślony</option><option value="fixed">Czas określony</option><option value="manual">Własna wartość</option></select></label><label class="dd-field" hidden>Liczba lat<input class="dd-years" type="number" step="any" min="0"></label></div><p class="dd-help">Art. 12 · 4% rocznie, przy czasie nieokreślonym przez 10 lat. Własne odliczenie podaj po uwzględnieniu udziału.</p>`:'')+
    `<div class="dd-grid">${field('dd-value',caption,right?'np. 500.000':'np. 10.000')}${adjust()}</div>`;
  }
  function render(){
@@ -2255,10 +2284,21 @@ function createDeductions(mortgageOnly,onUpdate){
      </div>`}
     ${options}
     <p class="dd-warning dd-duplicate" hidden>Sprawdź, czy kredyt i hipoteka nie dotyczą tego samego zobowiązania. Odlicz je tylko raz.</p>
+    <div class="loan-check" hidden>${toggle('loan-ok','Potwierdzam, że kredyt stanowi odrębne zobowiązanie od wskazanej hipoteki.')}</div>
     <p class="dd-help dd-pcc" hidden>Przejęcie długu przy darowiźnie może wymagać odrębnego rozliczenia PCC. Odliczenie hipoteki samo nie nalicza PCC.</p>
     <div class="dd-result" aria-live="polite"></div>
    </div>`;
-  if(!mortgageOnly)el.querySelector('.dd-share').value='1/1';
+  if(!mortgageOnly){
+   const allocation=el.querySelector('.dd-allocation');
+   el.prepend(allocation);
+   allocation.querySelector('.dd-help').textContent='Przy odliczeniach wpisz pełne kwoty wspólnych obciążeń. Udział stosujemy automatycznie. Własne odliczenie podaj po uwzględnieniu udziału.';
+   allocation.querySelector('.dd-share').value='1/1';
+   allocation.insertAdjacentHTML('beforeend','<div class="dd-preview share-info"></div>');
+   el.querySelector('.dd-pcc').textContent='Przejęcie zobowiązań możesz rozliczyć poniżej w sekcji PCC. Sama hipoteka nie włącza PCC.';
+   el.addEventListener('input',e=>{
+    if(e.target.matches('.dd-sum,.dd-fraction,.dd-share,.dd-pick,[data-debt=loan] .dd-value'))el.querySelector('.loan-ok').checked=false;
+   });
+  }
   el.querySelectorAll('.dd-money').forEach(bindGroupedAmount);
   el.querySelector('.dd-add').onclick=()=>{const row=addMortgage();onUpdate();row.querySelector('input').focus()};
   addMortgage();
@@ -2272,8 +2312,12 @@ function createDeductions(mortgageOnly,onUpdate){
    ${toggle('dd-joint','Hipoteka łączna')}
    <p class="dd-warning" hidden>To samo zabezpieczenie wpisz tylko raz, nawet jeśli obejmuje kilka KW. Sprawdź część obciążenia przypadającą na nabywany przedmiot.</p>
    <div class="dd-preview"></div>`;
-  row.querySelector('button').onclick=()=>{row.remove();onUpdate()};
+  row.querySelector('button').onclick=()=>{row.remove();if(!mortgageOnly)el.querySelector('.loan-ok').checked=false;onUpdate()};
   row.querySelectorAll('.dd-money').forEach(bindGroupedAmount);
+  if(!mortgageOnly){
+   row.querySelector('.dd-fraction').parentElement.insertAdjacentHTML('beforeend','<small class="lien-share"></small>');
+   el.querySelector('.loan-ok').checked=false;
+  }
   el.querySelector('.dd-liens').append(row);
   return row;
  }
@@ -2284,7 +2328,7 @@ function calculateDeductions(el,value,estate,mortgageOnly){
  const q=selector=>el.querySelector(selector);
  const active=q('.dd-enabled').checked;
  q('.dd-content').hidden=!active;
- if(!active)return {net:value,detail:'',active:false};
+ if(!active&&mortgageOnly)return {net:value,detail:'',active:false};
  const round=v=>Math.round((v+1e-9)*100)/100;
  let error='',sum=0,detail='',count=0;
  const fail=msg=>{if(!error)error=msg};
@@ -2295,6 +2339,10 @@ function calculateDeductions(el,value,estate,mortgageOnly){
  for(const box of el.querySelectorAll('[data-estate-only]'))box.hidden=!estate;
  if(!share)fail('Podaj prawidłowy udział spadkobiercy, np. 1/2.');
  if(!(value>0))fail('Podaj dodatnią wartość przed odliczeniami.');
+ if(!mortgageOnly){
+  q('.share-info').textContent=share?'Udział '+percentage(share*100)+(value>0?' · nabycie '+money(acquired):'')+' · 1 oznacza 100%, 1% wpisz ze znakiem %.':'Sprawdź udział.';
+  if(!active)return {active:false,error,acquired,sum:0,net:acquired,detail:whole?line('Czysta wartość udziału',money(value)+' × '+percentage(share*100),acquired):''};
+ }
  const principalLabel=mortgageOnly?'Wartość darowizny przed odliczeniem':'Wartość nabycia przed odliczeniami';
  detail=line(principalLabel,whole?money(value)+' × '+percentage(share*100):'',acquired);
  function read(input,optional=false){
@@ -2313,6 +2361,26 @@ function calculateDeductions(el,value,estate,mortgageOnly){
   const manual=!!override.value.trim();
   const auto=round(amount*fraction);
   const applied=manual?read(override,true):auto;
+  if(!mortgageOnly){
+   const mark=[amount,fraction,share,formula].join('|');
+   if(!manual)delete override.dataset.basis;
+   if(manual&&!override.dataset.basis)override.dataset.basis=mark;
+   let warning=node.querySelector('.dd-recheck');
+   if(!warning){
+    warning=document.createElement('div');
+    warning.className='dd-warning dd-recheck';
+    warning.innerHTML='Zmieniono kwotę lub udział. Sprawdź ręczne odliczenie. <button type="button" class="small">Przywróć automatyczne wyliczenie</button> <button type="button" class="small">Zachowaj kwotę</button>';
+    override.parentElement.after(warning);
+    for(const [i,btn] of [...warning.querySelectorAll('button')].entries())btn.onclick=()=>{
+     if(!i)override.value='';
+     delete override.dataset.basis;
+     override.dispatchEvent(new Event('input',{bubbles:true}));
+    };
+    override.addEventListener('input',()=>{delete override.dataset.basis});
+   }
+   warning.hidden=!manual||override.dataset.basis===mark;
+   if(!warning.hidden)fail('Potwierdź lub przywróć odliczenie po zmianie kwoty albo udziału.');
+  }
   const preview=node.querySelector('.dd-preview');
   if(!Number.isFinite(amount)||!fraction||!Number.isFinite(applied)||applied>ceiling){
    preview.textContent='Sprawdź kwotę lub udział.';
@@ -2353,6 +2421,7 @@ function calculateDeductions(el,value,estate,mortgageOnly){
     const part=raw.value.trim()?parsePropertyShare(raw.value):share;
     if(!part)fail(heading+' · wpisz udział, np. 1/1 lub 1/2.');
     const total=read(pick('.dd-sum'));
+    if(!mortgageOnly)pick('.lien-share').textContent=part?percentage(part*100)+(total>0?' · '+money(round(total*part)):''):'Sprawdź udział';
     include(lien,heading+(joint?' (łączna)':'')+(label?' · '+label:''),total,part,'');
    }
    continue;
@@ -2366,27 +2435,44 @@ function calculateDeductions(el,value,estate,mortgageOnly){
    const parts='Pogrzeb '+money(burial)+' · nagrobek '+money(stone)+' · zasiłek '+money(benefit)+' · inne pokrycie '+money(refund);
    include(row,'Koszty pogrzebu i nagrobka',cost,share,parts+' · pozostało '+money(cost));
   }else if(id==='easement'||id==='usufruct'){
-   const basis=read(find('.dd-value'));
-   include(row,title,round(basis*0.4),share,money(basis)+' × 4% × 10 lat',basis);
+   const term=find('.dd-term').value,custom=term==='manual',years=term==='fixed'?Number(find('.dd-years').value):10;
+   find('.dd-years').parentElement.hidden=term!=='fixed';
+   find('.dd-value').parentElement.hidden=custom;
+   if(custom){
+    const val=read(find('.dd-override'),true);
+    if(!find('.dd-override').value.trim())fail('Wpisz własną wartość odliczenia.');
+    find('.dd-preview').textContent=Number.isFinite(val)?'Do odliczenia '+money(val):'';
+    const old=find('.dd-recheck');if(old)old.hidden=true;
+    detail+=line(title,'Własna wartość po uwzględnieniu udziału',-val);
+    sum=round(sum+val);count++;
+   }else{
+    if(!(years>0&&Number.isFinite(years)))fail('Podaj dodatnią liczbę lat.');
+    const basis=read(find('.dd-value'));
+    include(row,title,round(basis*0.04*years),share,money(basis)+' × 4% × '+years.toLocaleString('pl-PL')+' lat',Math.max(basis,round(basis*0.04*years)));
+   }
   }else{
    const name=find('.dd-title')?.value.trim();
    include(row,name?title+' · '+name:title,read(find('.dd-value')),share,'');
   }
  }
  q('.dd-duplicate').hidden=!(loan&&mortgage);
+ if(!mortgageOnly){
+  q('.loan-check').hidden=!(loan&&mortgage);
+  if(loan&&mortgage&&!q('.loan-ok').checked)fail('Potwierdź odrębność kredytu i hipoteki.');
+ }
  q('.dd-pcc').hidden=estate||!mortgage;
  const net=Math.max(0,round(acquired-sum));
  const result=q('.dd-result');
  result.classList.toggle('dd-invalid',!!error);
  if(error){result.textContent=error;return {active:true,error,net:0,detail:''}}
- if(loan&&mortgage)detail+='<div class="note">Sprawdź, czy nie odliczono tego samego zobowiązania jako kredytu i hipoteki.</div>';
+ if(loan&&mortgage)detail+='<div class="note">Potwierdzono odrębność kredytu i hipoteki.</div>';
  if(count>1)detail+=line('Suma odliczeń','',sum);
  detail+=line('Czysta wartość nabycia',sum>acquired?'Odliczenia przewyższają wartość nabycia.':'',net);
  result.innerHTML=`<div><span>Wartość nabycia</span><b>${money(acquired)}</b></div>
   <div><span>Długi i ciężary</span><b>${money(sum)}</b></div>
   <div><span>Czysta wartość</span><b>${money(net)}</b></div>`+
   (sum>acquired?'<small>Odliczenia przewyższają wartość nabycia. Sprawdź kwoty i udziały.</small>':'');
- return {active:true,net,detail};
+ return {active:true,net,detail,acquired,sum};
 }
 function bindTaxes(root){
  const deductions=new WeakMap();
@@ -2396,7 +2482,10 @@ function bindTaxes(root){
  let mode='sd';
  // Stawka w promilach. Ryczałt ma odrębną podstawę.
  const rates={
-  sale:['Sprzedaż nieruchomości, SWPL lub rzeczy',20,'Wartość rynkowa (zł)'],
+  sale:['Sprzedaż nieruchomości lub SWPL',20,'Wartość rynkowa (zł)'],
+  movable:['Sprzedaż rzeczy ruchomej',20,'Wartość rynkowa rzeczy (zł)'],
+  flatSwap:['Zamiana lokali mieszkalnych lub SWPL',20,'Wartość lokalu lub prawa A (zł)'],
+  swap:['Zamiana pozostałych rzeczy lub praw',20,'Wartość przedmiotu A (zł)'],
   life:['Dożywocie',20,'Wartość rynkowa nabywanej nieruchomości lub udziału (zł)'],
   mortgage:['Hipoteka · wierzytelność o nieustalonej wysokości',null],
   secured:['Hipoteka · istniejąca wierzytelność',1,'Kwota zabezpieczonej wierzytelności (zł)'],
@@ -2404,7 +2493,8 @@ function bindTaxes(root){
   division:['Odpłatny dział spadku lub zniesienie współwłasności · nieruchomość',20,'Wartość rynkowa nabyta ponad udział (zł)'],
   right:['Sprzedaż innych praw majątkowych',10,'Wartość rynkowa prawa (zł)'],
   service:['Odpłatne użytkowanie lub służebność',10,'Wartość świadczeń stanowiąca podstawę PCC (zł)'],
-  loan:['Pożyczka lub depozyt nieprawidłowy',5,'Kwota lub wartość pożyczki albo depozytu (zł)'],
+  loan:['Pożyczka',5,'Kwota lub wartość pożyczki (zł)'],
+  deposit:['Depozyt nieprawidłowy',5,'Wartość depozytu (zł)'],
   company:['Umowa spółki',5,'Podstawa PCC po odliczeniach (zł)'],
   sixth:['Szósty i kolejny lokal · art. 7a',60,'Wartość lokalu lub udziału objęta stawką 6% (zł)']
  };
@@ -2412,169 +2502,500 @@ function bindTaxes(root){
  const person=(name,caption)=>`<label class="field"><span>${caption}</span><input type="text" class="${name}" autocomplete="off" placeholder="Opcjonalnie"></label>`;
  const amount=(name,caption,example='np. 100.000')=>`<label class="field"><span>${caption}</span><input type="text" class="tax-money ${name}" autocomplete="off" inputmode="decimal" placeholder="${example}"></label>`;
  const check=(name,label)=>`<label class="switchline"><input class="${name}" type="checkbox">${label}</label>`;
+
+ const select=(name,label,opts)=>`<label class="field"><span>${label}</span><select class="${name}">${opts.map(([id,text])=>`<option value="${id}">${text}</option>`).join('')}</select></label>`;
+ const button=(name,label)=>`<button type="button" class="small ${name}">${label}</button>`;
+ const dateField=(name,label)=>`<label class="field"><span>${label}</span><input type="date" class="${name}"></label>`;
+ const fraction=(name,label,value='1/1')=>`<label class="field"><span>${label}</span><input type="text" class="${name}" value="${value}" placeholder="np. 1/2 lub 50%"></label>`;
+ const kin=[
+  ['','Wybierz lub ustaw grupę ręcznie'],['1a1','Małżonek'],['1a2','Dziecko, wnuk lub inny zstępny'],['1a3','Rodzic, dziadek lub inny wstępny'],['1a4','Rodzeństwo'],['1a5','Pasierb, ojczym lub macocha'],['1b','Zięć lub synowa'],['1c','Teściowie'],
+  ['2a','Zstępny rodzeństwa, np. bratanek, siostrzenica'],['2b','Rodzeństwo rodziców'],['2c','Zstępny lub małżonek pasierba'],['2d','Małżonek rodzeństwa lub rodzeństwo małżonka'],['2e','Małżonek rodzeństwa małżonka'],['2f','Małżonek dalszego zstępnego'],['3a','Partner nieformalny'],['3b','Osoba obca lub inna osoba z III grupy']
+ ];
  const sdFields=`
   <div class="two">${person('source','Darczyńca')}${person('buyer','Obdarowany')}</div>
   ${amount('principal','Czysta wartość nabycia (zł)')}
-  <small class="sd-input-hint">Wartość po potrąceniu długów i ciężarów, przed odjęciem kwoty wolnej.</small>
+  <small class="sd-input-hint"></small>
+  ${select('kin','Stosunek nabywcy do zbywcy',kin)}
+  <small class="kin-note" hidden>Możliwe zwolnienie z art. 4a. Sprawdź warunki, w tym zgłoszenie i udokumentowanie przekazania środków, gdy są wymagane.</small>
   ${check('exempt','Uwzględnij pełne zwolnienie z podatku')}
   <div class="sd-calculation">
-   <label class="field"><span>Grupa podatkowa nabywcy</span>
-    <select class="group"><option value="">Wybierz grupę</option><option value="1">I grupa · kwota wolna 36 120 zł</option><option value="2">II grupa · kwota wolna 27 090 zł</option><option value="3">III grupa · kwota wolna 5 733 zł</option></select>
-   </label>
+   ${select('group','Grupa podatkowa nabywcy',[['','Wybierz grupę'],['1','I grupa · kwota wolna 36 120 zł'],['2','II grupa · kwota wolna 27 090 zł'],['3','III grupa · kwota wolna 5 733 zł']])}
+   ${check('housing','Uwzględnij ulgę mieszkaniową · art. 16')}
+   <div class="housing-box inset" hidden>
+    <small>Wpisz czystą wartość całego lokalu lub budynku po przypisanych mu obciążeniach, bez gruntu. Limit 110 m² stosujemy proporcjonalnie do udziału. Sprawdź dostępny limit, warunki własności i zamieszkiwania.</small>
+    ${amount('home-value','Czysta wartość całego lokalu lub budynku (zł)')}
+    <div class="two"><label class="field"><span>Powierzchnia użytkowa (m²)</span><input class="home-area" inputmode="decimal" placeholder="np. 125,50"></label>${fraction('home-share','Nabywany udział w lokalu','')}</div>
+    <div class="home-info preview"></div>
+    ${check('care-ok','III grupa · potwierdzam opiekę na podstawie umowy pisemnej z podpisem notarialnie poświadczonym przez co najmniej 2 lata od poświadczenia')}
+    ${check('housing-ok','Potwierdzam spełnienie warunków z art. 16')}
+   </div>
    ${check('earlier','Wcześniejsze nabycia od tej samej osoby')}
-   <div class="prior" hidden>
-    <p class="hint">Uwzględnij rok ostatniego nabycia i pięć poprzednich lat. Gdy wcześniejszy podatek nie wystąpił, wpisz 0.</p>
-    <div class="two">${amount('prior-sum','Wcześniejsze nabycia (zł)')}${amount('prior-paid','Wcześniejszy podatek (zł)','np. 0')}</div>
+   <div class="prior inset" hidden>
+    ${check('history','Oblicz na podstawie dat i kwot nabyć')}
+    <div class="prior-simple"><small>Uwzględnij rok ostatniego nabycia i pięć poprzednich lat. Gdy nie było podatku, wpisz 0.</small>
+    <div class="two">${amount('prior-sum','Wcześniejsze nabycia (zł)')}${amount('prior-paid','Wcześniejszy podatek (zł)','np. 0')}</div></div>
+    <div class="prior-dates" hidden>${dateField('acquired-date','Data bieżącego nabycia')}<div class="old-items"></div>${button('old-add','+ Wcześniejsze nabycie')}</div>
+    <div class="prior-info preview"></div>
    </div>
   </div>`;
+ const pccChoices=[['','Wybierz podstawę'],['first','Pierwsze mieszkanie lub dom · art. 9 pkt 17'],['farm','Grunty rolne · art. 9 pkt 2'],['family','Zamiana w I grupie · art. 9 pkt 5'],['vat','Wyłączenie związane z VAT · art. 2 pkt 4'],['other','Inne zwolnienie'],['own','Własna podstawa prawna']];
+ const exemption=(prefix='')=>`${check(prefix+'exempt','Zwolnienie lub wyłączenie z PCC')}<div class="${prefix}basis-box inset" hidden>
+  ${select(prefix+'basis','Podstawa zwolnienia lub wyłączenia',pccChoices)}
+  ${person(prefix+'custom','Podstawa prawna')}<small>Sprawdź przesłanki i wyjątki dla tej czynności.</small></div>`;
+ const giftExtra=`${check('assumed','Obdarowany przejmuje długi, ciężary lub zobowiązania darczyńcy')}
+  <div class="gift-extra inset" hidden><small>Darowizna nieruchomości lub SWPL · stawka 2%. Wpisz tylko wartość przejętych zobowiązań. Kwotę hipoteki rozlicz osobno.</small>
+  ${amount('assumed-value','Podstawa PCC dla obdarowanego (zł)')}${exemption('g-')}<div class="gift-info preview"></div></div>`;
+ const rateOpts=[['20','2% · nieruchomość, SWPL, rzecz'],['10','1% · inne prawo majątkowe']];
  const pccFields=`
-  <label class="field"><span>Rodzaj czynności</span><select class="pcc-kind">${Object.entries(rates).map(([id,[label,r]])=>`<option value="${id}">${rateText(r)} · ${label}</option>`).join('')}</select></label>
+  ${select('pcc-kind','Rodzaj czynności',Object.entries(rates).map(([id,[label,r]])=>[id,(id==='swap'?'1% / 2%':rateText(r))+' · '+label]))}
+  <div class="division" hidden>${check('paid','Występują spłaty lub dopłaty')}${check('by-share','Oblicz wartość nabytą ponad udział')}</div>
   ${amount('principal','Wartość rynkowa (zł)')}
-  <small class="pcc-selection"></small>
+  <div class="split" hidden><div class="two">${fraction('before','Dotychczasowy udział','')}${fraction('after','Udział po czynności')}</div><small>Ułamki lub procenty, np. 1/3, 0,5 lub 50%. Dla jednego przedmiotu. Przy podziale całej masy możesz wpisać podstawę ręcznie.</small></div>
+  <div class="swap-box" hidden>${amount('second','Wartość przedmiotu B (zł)')}<div class="swap-rates two">${select('rate-a','Stawka A',rateOpts)}${select('rate-b','Stawka B',rateOpts)}</div></div>
+  <div class="loan-box" hidden>${select('loan-party','Strony pożyczki',[['','Wybierz relację stron'],['other','Poza I grupą podatkową'],['family','I grupa · sprawdzę odrębne zwolnienie']])}</div>
+  <div class="pcc-selection preview"></div>
   <small class="special" hidden>Stosuj tylko po potwierdzeniu przesłanek z art. 7a ustawy o PCC, w tym opodatkowania sprzedaży VAT.</small>
-  ${check('exempt','Zwolnienie lub wyłączenie z PCC')}`;
- function addRow(key){
-  const row=document.createElement('div');
-  row.className='tax-card';
-  row.innerHTML=`<div class="tax-head"><b></b><button type="button" class="small">Usuń</button></div>`+(key==='sd'?sdFields:pccFields);
-  modes[key].querySelector('.tax-rows').append(row);
-  row.querySelectorAll('.tax-money').forEach(bindGroupedAmount);
-  row.querySelector('button').onclick=()=>{row.remove();calculate()};
-  if(key==='sd'){
-   const debts=createDeductions(false,calculate);
-   row.querySelector('.sd-input-hint').after(debts.el);
-   deductions.set(row.querySelector('.principal'),debts);
-  }
-  if(key==='pcc'){
-   const kind=row.querySelector('.pcc-kind');
-   let active=kind.value;
-   const byKind=new Map();
-   kind.onchange=()=>{
-    const exempt=row.querySelector('.exempt'),input=row.querySelector('.principal');
-    byKind.set(active,{exempt:exempt.checked,value:input.value});
-    active=kind.value;
-    const saved=byKind.get(active);
-    exempt.checked=saved?.exempt??false;
-    input.value=saved?.value??'';
-   };
-  }
-  return row;
- }
+  <div class="pcc-free">${exemption()}</div>`;
  const read=input=>{
   const raw=landAmount(input.value);
   if(!raw)return null;
   const n=Number(decimalComma(raw).replace(/\./g,'').replace(',','.'));
   return Number.isFinite(n)?n:null;
  };
+ const round=n=>Math.round((n+1e-9)*100)/100;
  const block=(heading,rows)=>`<section class="act-block"><h3 class="act-title">${escapeHtml(heading)}</h3>${rows}</section>`;
  const finalLine=n=>`<div class="line tax-due"><span>Podatek do zapłaty</span><strong>${money(n)}</strong></div>`;
- function sdResult(q,i,seen){
-  const inheritance=$('sd-kind').value==='inheritance';
-  const from=inheritance?'Spadkodawca':'Darczyńca',to=inheritance?'Spadkobierca':'Obdarowany';
-  q('.source').previousElementSibling.textContent=from;
-  q('.buyer').previousElementSibling.textContent=to;
-  const source=q('.source').value.trim(),buyer=q('.buyer').value.trim();
+ const note=str=>`<div class="tax-alert">${escapeHtml(str)}</div>`;
+ const initMoney=node=>node.querySelectorAll('.tax-money').forEach(bindGroupedAmount);
+ const textOf=node=>node.selectedOptions[0].textContent;
+ const key=s=>s.trim().replace(/\s+/g,' ').toLocaleLowerCase('pl');
+ const today=()=>new Date().toLocaleDateString('sv-SE');
+ const printDate=v=>v.split('-').reverse().join('.');
+ const taxDue=(value,rate)=>Math.floor((Math.round(value)*rate+500)/1000);
+ const panels={},sd=modes.sd;
+ let active='gift';
+ $('sd-kind').parentElement.insertAdjacentHTML('afterend',`<div id="estate-options" hidden>${check('estate-mode','Rozlicz cały spadek wspólnie dla spadkobierców')}</div>`);
+ const estateSwitch=sd.querySelector('.estate-mode');
+ const hint=sd.querySelector('.hint');
+ for(const panel of Object.values(modes)){
+  panel.querySelector('.tax-rows').insertAdjacentHTML('beforebegin','<div class="tax-context"></div>');
+ }
+ $('tax-total').insertAdjacentHTML('afterend','<div class="sub" id="tax-sub"></div>');
+ function addAsset(container){
+  const node=document.createElement('div');node.className='asset item';
+  node.innerHTML=`<div class="two">${person('asset-name','Składnik majątku')}${amount('asset-value','Wartość (zł)')}</div>${button('del','Usuń składnik')}`;
+  initMoney(node);container.append(node);
+  node.querySelector('.del').onclick=()=>{node.remove();calculate()};
+ }
+ function createContext(panel,shared){
+  const ctx=panel.querySelector('.tax-context');
+  ctx.innerHTML=dateField('tax-date','Data powstania obowiązku podatkowego (opcjonalnie)')+'<div class="date-alert"></div>';
+  if(!shared)return;
+  ctx.insertAdjacentHTML('beforeend',`<div class="common inset"><h3>Wspólny majątek</h3>${person('decedent','Spadkodawca')}<div class="assets"></div>${button('asset-add','+ Dodaj składnik majątku')}<div class="asset-info preview"></div></div>`);
+  const common=ctx.querySelector('.common'),assets=common.querySelector('.assets');
+  addAsset(assets);
+  common.querySelector('.asset-add').onclick=()=>{addAsset(assets);calculate()};
+  const debts=createDeductions(false,calculate);
+  common.append(debts.el);debts.el.querySelector('.dd-allocation').removeAttribute('data-estate-only');
+  debts.el.querySelector('.dd-allocation').hidden=true;
+  debts.el.querySelector('.dd-enabled+span').textContent='Uwzględnij wspólne długi i ciężary';
+  deductions.set(common,debts);
+ }
+ function commonEstate(){
+  const common=sd.querySelector('.common');
+  if(!common)return null;
+  const assets=common.querySelectorAll('.asset');
+  let value=0,detail='',error='';
+  for(const [i,node] of [...assets].entries()){
+   node.querySelector('.del').hidden=assets.length===1;
+   const v=read(node.querySelector('.asset-value'));
+   if(!(v>0))error='Uzupełnij wartości składników majątku.';
+   value=round(value+v);
+   detail+=line(escapeHtml(node.querySelector('.asset-name').value.trim()||'Składnik '+(i+1)),'',v||0);
+  }
+  common.querySelector('.asset-info').textContent='Łączna wartość majątku · '+money(value);
+  const d=deductions.get(common).read(value,true);
+  return {value,sum:d.sum||0,detail:detail+(d.detail||line('Czysta wartość spadku','',value)),error:error||d.error,source:common.querySelector('.decedent').value.trim()};
+ }
+ function addPast(row){
+  const div=document.createElement('div');div.className='past item';
+  div.innerHTML=`${dateField('past-date','Data wcześniejszego nabycia')}<div class="two">${amount('past-value','Czysta wartość (zł)')}${amount('past-tax','Podatek (zł)','np. 0')}</div><small></small>${button('del','Usuń nabycie')}`;
+  initMoney(div);row.querySelector('.old-items').append(div);
+  div.querySelector('.del').onclick=()=>{div.remove();calculate()};
+ }
+
+ function addRow(id,copy){
+  const isSD=id==='sd',shared=isSD&&active==='shared',estate=isSD&&active!=='gift';
+  const row=document.createElement('div');row.className='tax-card';
+  row.innerHTML=`<div class="tax-head"><b></b><div>${isSD?button('collapse','Zwiń')+button('duplicate','Powiel nabycie'):''}${button('remove','Usuń')}</div></div><div class="tax-body">${isSD?sdFields:pccFields}</div><div class="row-status"></div>`;
+  const q=s=>row.querySelector(s);
+  modes[id].querySelector('.tax-rows').append(row);
+  q('.remove').onclick=()=>{
+   if([...row.querySelectorAll('input')].some(el=>el.type!=='checkbox'&&el.value&&el.value!=='1/1')&&!confirm('Usunąć tę pozycję z rozliczenia?'))return;
+   row.remove();calculate()
+  };
+  if(isSD){
+   q('.source').previousElementSibling.textContent=estate?'Spadkodawca':'Darczyńca';
+   q('.buyer').previousElementSibling.textContent=estate?'Spadkobierca':'Obdarowany';
+   if(!estate)q('.tax-body').insertAdjacentHTML('beforeend',giftExtra);
+   if(shared){
+    q('.source').parentElement.remove();q('.principal').parentElement.remove();
+    q('.sd-input-hint').insertAdjacentHTML('beforebegin',`${fraction('dd-share','Udział spadkobiercy','')}<div class="share-info preview"></div>${amount('personal','Indywidualne odliczenie zamiast proporcjonalnego (zł)','Automatycznie')}${button('personal-restore','Przywróć automatyczne wyliczenie')}`);
+    q('.personal-restore').onclick=()=>{q('.personal').value='';calculate()};
+    q('.personal').oninput=()=>delete q('.personal').dataset.basis;
+   }else{
+    const debts=createDeductions(false,calculate);
+    q('.sd-input-hint').after(debts.el);deductions.set(q('.principal'),debts);
+   }
+   q('.collapse').onclick=()=>{q('.tax-body').hidden=!q('.tax-body').hidden;calculate()};
+   q('.duplicate').onclick=()=>{const n=addRow('sd',row);calculate();n.querySelector('.buyer').focus()};
+   q('.old-add').onclick=()=>{addPast(row);calculate()};
+   q('.history').onchange=()=>{if(q('.history').checked&&!q('.past'))addPast(row)};
+   q('.kin').onchange=()=>{q('.group').value=q('.kin').value.slice(0,1);q('.exempt').checked=false;q('.housing-ok').checked=false;q('.care-ok').checked=false};
+   q('.group').onchange=()=>{if(q('.kin').value.slice(0,1)!==q('.group').value)q('.kin').value='';q('.housing-ok').checked=false;q('.care-ok').checked=false};
+   if(copy&&!shared){
+    q('.source').value=copy.querySelector('.source').value;
+    q('.principal').value=copy.querySelector('.principal').value;
+    const old=copy.querySelector('.deductions'),dest=q('.deductions');
+    while(dest.querySelectorAll('.dd-lien').length<old.querySelectorAll('.dd-lien').length)dest.querySelector('.dd-add').click();
+    const before=old.querySelectorAll('input,select');
+    dest.querySelectorAll('input,select').forEach((el,i)=>{
+     if(el.matches('.dd-override,.dd-fraction,.loan-ok,.dd-share'))return;
+     if(el.type==='checkbox')el.checked=before[i].checked;else el.value=before[i].value;
+    });
+    if(estate)q('.dd-share').value='';
+    else q('.sd-input-hint').insertAdjacentHTML('afterend','<small>Powielono kwotę i wspólne obciążenia. Sprawdź wartości oraz udziały w hipotekach dla nowej osoby.</small>');
+    for(const term of dest.querySelectorAll('.dd-term'))if(term.value==='manual')term.closest('.dd-row').querySelector('.dd-pick').checked=false;
+   }
+  }else{
+   const kind=q('.pcc-kind'),saved=new Map();
+   let previous=kind.value;
+   const fields=[...row.querySelectorAll('select,input')].filter(el=>el!==kind);
+   const snapshot=()=>fields.map(el=>el.type==='checkbox'?el.checked:el.value);
+   q('.paid').checked=true;
+   const blank=snapshot();
+   let divided='',manual='';
+   q('.by-share').onchange=()=>{
+    const input=q('.principal');
+    if(q('.by-share').checked){manual=input.value;input.value=divided}
+    else{divided=input.value;input.value=manual}
+   };
+   kind.onchange=()=>{
+    saved.set(previous,snapshot());previous=kind.value;
+    const restored=saved.get(previous)||blank;
+    fields.forEach((el,i)=>{if(el.type==='checkbox')el.checked=restored[i];else el.value=restored[i]});
+   };
+  }
+  initMoney(row);return row;
+ }
+ function switchSD(next){
+  const ctx=sd.querySelector('.tax-context'),rows=sd.querySelector('.tax-rows');
+  panels[active]={ctx,rows,name:$('sd-case').value};
+  const restore=panels[next];
+  active=next;
+  ctx.replaceWith(restore?.ctx||ctx.cloneNode(false));
+  rows.replaceWith(restore?.rows||rows.cloneNode(false));
+  $('sd-case').value=restore?.name||'';
+  if(!restore){createContext(sd,next==='shared');addRow('sd')}
+ }
+ function priorResult(q,group){
+  let prior=0,paid=0,detail='',warning='';
+  const dates=q('.history').checked,info=q('.prior-info');
+  q('.prior-simple').hidden=dates;q('.prior-dates').hidden=!dates;info.textContent='';info.classList.remove('tax-alert');
+  if(!q('.earlier').checked)return {prior,paid,detail};
+  if(dates){
+   const now=q('.acquired-date').value;
+   if(!now)return {error:'Wpisz datę bieżącego nabycia.'};
+   const start=(Number(now.slice(0,4))-5)+'-01-01';
+   const items=q('.old-items').children;
+   if(!items.length)return {error:'Dodaj wcześniejsze nabycie lub wyłącz kumulację.'};
+   let error='';
+   for(const div of items){
+    const date=div.querySelector('.past-date').value,value=read(div.querySelector('.past-value')),tax=read(div.querySelector('.past-tax'));
+    const status=div.querySelector('small');
+    if(!date||date>now){status.textContent=error='Sprawdź datę wcześniejszego nabycia.';continue}
+    if(date<start){status.textContent='Pominięto · poza okresem kumulacji';continue}
+    if(!(value>0)||tax===null||tax>value){status.textContent=error='Sprawdź wartość i podatek. Gdy nie było podatku, wpisz 0.';continue}
+    status.textContent='Uwzględniono w sumie';prior=round(prior+value);paid=round(paid+tax);
+    detail+=line('Nabycie '+printDate(date),'Podatek '+money(tax),value);
+   }
+   if(error)return {error};
+   detail=note('Okres kumulacji od '+printDate(start)+' do '+printDate(now))+detail;
+  }else{
+   prior=read(q('.prior-sum'));paid=read(q('.prior-paid'));
+   if(!(prior>0)||paid===null||paid>prior)return {error:'Sprawdź wcześniejsze nabycia i podatek. Gdy nie było podatku, wpisz 0.'};
+  }
+  const estimate=sdScale(group,prior).due;
+  if(paid>estimate)warning='Wcześniejszy podatek przekracza wyliczenie według obecnej skali. Sprawdź kwotę i właściwe przepisy.';
+  info.textContent=`Suma nabyć ${money(prior)} · podatek ${money(paid)} · według obecnej skali ok. ${money(estimate)}. ${warning}`;
+  info.classList.toggle('tax-alert',!!warning);
+  return {prior,paid,detail:detail+line('Wcześniejsze nabycia','Łącznie',prior)+(warning?note(warning):'')};
+ }
+ function housing(q,group,share,current){
+  const info=q('.home-info'),raw=q('.home-area').value.trim(),area=/^\d+([,.]\d+)?$/.test(raw)?Number(raw.replace(',','.')):0;
+  const value=read(q('.home-value')),part=q('.home-share');
+  part.placeholder=q('.dd-share')?.value||'1/1';
+  const ratio=part.value.trim()?parsePropertyShare(part.value):share;
+  q('.care-ok').parentElement.hidden=group!=='3';
+  info.textContent='';
+  if(active==='gift'&&group!=='1')return {error:'Ulga z art. 16 przy darowiźnie wymaga I grupy podatkowej.'};
+  if(!(area>0&&Number.isFinite(area)&&value>0&&ratio))return {error:'Uzupełnij czystą wartość mieszkania, powierzchnię i udział.'};
+  const limit=Math.min(area,110)*ratio,relief=round(value*(Math.min(area,110)/area)*ratio);
+  const formula=money(value)+' × '+percentage(ratio*100)+' · powierzchnia objęta ulgą '+limit.toLocaleString('pl-PL',{maximumFractionDigits:5})+' m² z '+area.toLocaleString('pl-PL')+' m²';
+  info.textContent=formula+' · odliczenie '+money(relief);
+  if(round(value*ratio)>current)return {error:'Czysta wartość udziału w mieszkaniu przekracza czystą wartość nabycia. Sprawdź obciążenia i udział.'};
+  if(!q('.housing-ok').checked||(group==='3'&&!q('.care-ok').checked))return {error:'Potwierdź spełnienie warunków ulgi mieszkaniowej.'};
+  return {relief,detail:line('Ulga mieszkaniowa · art. 16',formula,-relief)};
+ }
+ function basis(q,kind,prefix=''){
+  const enabled=q('.'+prefix+'exempt').checked,select=q('.'+prefix+'basis'),other=q('.'+prefix+'custom');
+  q('.'+prefix+'basis-box').hidden=!enabled;
+  for(const opt of select.options)opt.hidden=({first:kind!=='sale',farm:kind!=='sale',family:kind!=='flatSwap',vat:kind==='sixth'||kind==='company'})[opt.value]||false;
+  other.parentElement.hidden=select.value!=='own';
+  if(!enabled)return {};
+  if(!select.value||select.selectedOptions[0].hidden)return {error:'Wybierz podstawę zwolnienia albo wyłączenia z PCC.'};
+  const reason=select.value==='own'?other.value.trim():textOf(select);
+  return reason?{reason}:{error:'Wpisz własną podstawę prawną.'};
+ }
+ function giftPCC(q){
+  if(!q('.assumed'))return {pcc:0,detail:''};
+  const enabled=q('.assumed').checked;
+  q('.gift-extra').hidden=!enabled;
+  if(!enabled)return {pcc:0,detail:''};
+  const val=read(q('.assumed-value')),free=basis(q,'gift','g-');
+  q('.gift-info').textContent='';
+  if(!(val>0)||free.error)return {error:free.error||'Podaj wartość przejętych zobowiązań do PCC.'};
+  const pcc=free.reason?0:taxDue(val,20);
+  q('.gift-info').textContent='PCC · '+money(pcc);
+  return {pcc,detail:line('Przejęte zobowiązania','Podstawa PCC po zaokrągleniu '+money(Math.round(val)),val)+line('PCC od darowizny',free.reason?escapeHtml(free.reason):'2% · art. 6 ust. 1 pkt 3 ustawy o PCC',pcc)};
+ }
+
+ function sdResult(q,i,state){
+  const common=state.common,estate=active!=='gift';
+  const from=estate?'Spadkodawca':'Darczyńca',to=estate?'Spadkobierca':'Obdarowany';
+  const source=common?common.source:q('.source').value.trim(),buyer=q('.buyer').value.trim();
   const heading='Nabycie '+i+(source||buyer?' · '+(source||from)+' → '+(buyer||to):'');
-  const exempt=q('.exempt').checked,previous=q('.earlier').checked;
+  const exempt=q('.exempt').checked,group=q('.group').value,relationship=q('.kin').value;
+  q('.kin-note').hidden=!relationship.startsWith('1a');
   q('.sd-calculation').hidden=exempt;
-  q('.prior').hidden=!previous;
-  const principal=q('.principal');
-  const amount=read(principal);
-  const debts=deductions.get(principal).read(amount,inheritance);
-  const whole=debts.active&&inheritance&&q('.dd-whole').checked;
-  principal.previousElementSibling.textContent=whole?'Wartość całego spadku przed odliczeniami (zł)':debts.active?'Wartość nabywanego udziału przed odliczeniami (zł)':'Czysta wartość nabycia (zł)';
-  q('.sd-input-hint').textContent=debts.active?
-   (whole?'Kwota zostanie pomnożona przez udział spadkobiercy.':'Podaj kwotę dla tego nabywcy. Nie pomniejszaj jej jeszcze o zaznaczone obciążenia.'):
-   'Wartość po potrąceniu długów i ciężarów, przed odjęciem kwoty wolnej.';
-  const current=debts.net;
-  if(source&&buyer){
-   const key=JSON.stringify([source,buyer]).replace(/\s+/g,' ').toLocaleLowerCase('pl');
-   if(seen.has(key))return {error:'Ta para osób już występuje. Połącz kwoty w jednej pozycji lub rozróżnij oznaczenia osób.'};
-   seen.add(key);
+  q('.prior').hidden=!q('.earlier').checked;
+  q('.housing-box').hidden=!q('.housing').checked;
+  if(!exempt&&q('.housing').checked){
+   q('.home-info').textContent='';
+   q('.care-ok').parentElement.hidden=group!=='3';
   }
-  if(debts.error)return {error:debts.error};
-  if(!(amount>0))return {error:'Podaj dodatnią czystą wartość nabycia.'};
-  let detail=debts.detail||line('Czysta wartość nabycia','',current);
-  if(current===0)return {due:0,html:block(heading,detail+finalLine(0))};
-  if(exempt)return {due:0,html:block(heading,detail+line('Podatek po zwolnieniu','Pełne zwolnienie zaznaczone w formularzu',0))};
-  const group=q('.group').value;
-  if(!group)return {error:'Wybierz grupę podatkową lub zaznacz zwolnienie.'};
-  const prior=previous?read(q('.prior-sum')):0,paid=previous?read(q('.prior-paid')):0;
-  if(previous&&(!(prior>0)||paid===null||paid>prior))return {error:'Sprawdź kwotę wcześniejszych nabyć i podatek. Gdy nie było podatku, wpisz 0.'};
-  const t=sdScale(group,current,prior,paid);
-  if(previous)detail+=line('Wcześniejsze nabycia','',prior);
-  detail+=line('Podstawa po zaokrągleniu','',t.base)+line('Kwota wolna','Grupa '+['','I','II','III'][group],t.limit)+line('Nadwyżka ponad kwotę wolną','',t.excess);
-  if(t.excess){
-   const formula=t.threshold?money(t.fixed)+' + '+t.rate+'% × ('+money(t.excess)+' − '+money(t.threshold)+')':t.rate+'% × '+money(t.excess);
-   detail+=line('Podatek według skali',formula,t.gross);
+  if(!exempt&&q('.earlier').checked){
+   q('.prior-simple').hidden=q('.history').checked;
+   q('.prior-dates').hidden=!q('.history').checked;
+   q('.prior-info').textContent='';
   }
-  if(previous)detail+=line('Podatek od wcześniejszych nabyć','Do odliczenia w granicach podatku',paid);
-  return {due:t.due,html:block(heading,detail+finalLine(t.due))};
+  const extra=giftPCC(q);
+  const share=estate?parsePropertyShare(q('.dd-share').value):1;
+  let d,error='',detail='';
+  if(common){
+   const acquired=round(common.value*share),auto=round(common.sum*share),field=q('.personal'),manual=field.value.trim()!=='';
+   const sum=manual?read(field):auto;
+   q('.personal-restore').hidden=!manual;
+   q('.sd-input-hint').textContent='1 oznacza 100%, 1% wpisz ze znakiem %. Korekta zastępuje część wspólnych obciążeń tej osoby.';
+   q('.share-info').textContent=share?percentage(share*100)+' · nabycie '+money(acquired)+' · odliczenia proporcjonalne '+money(auto):'Wpisz udział w spadku.';
+   const signature=[share,common.sum,common.value].join('|');
+   if(!manual)delete field.dataset.basis;
+   if(manual&&!field.dataset.basis&&!common.error)field.dataset.basis=signature;
+   if(manual&&field.dataset.basis!==signature)error='Zmieniono udział lub majątek. Wpisz ponownie korektę lub przywróć automatyczne wyliczenie.';
+   if(!share)error='Wpisz prawidłowy udział w spadku.';
+   if(sum===null||sum>common.sum)error='Korekta musi mieścić się w kwocie wspólnych długów.';
+   const net=Math.max(0,round(acquired-sum));
+   d={acquired,sum,net,error:common.error||error,detail:line('Wartość udziału',money(common.value)+' × '+percentage(share*100),acquired)+line('Długi i ciężary',manual?'Korekta indywidualna · proporcjonalnie '+money(auto):percentage(share*100),-sum)+line('Czysta wartość nabycia',sum>acquired?'Odliczenia przewyższają wartość udziału.':'',net)};
+  }else{
+   const input=q('.principal'),value=read(input),whole=estate&&q('.dd-whole').checked;
+   d=deductions.get(input).read(value,estate);
+   input.previousElementSibling.textContent=whole?'Wartość całego spadku (zł)':d.active?'Wartość nabywanego udziału przed odliczeniami (zł)':'Czysta wartość nabycia (zł)';
+   q('.sd-input-hint').textContent=whole?'Wartość całego majątku pomnożymy przez udział spadkobiercy.':d.active?'Podaj kwotę dla tego nabywcy przed zaznaczonymi odliczeniami.':'Podaj kwotę dla tego nabywcy po odliczeniach, przed odjęciem kwoty wolnej.';
+   if(!(value>0))error='Podaj dodatnią wartość nabycia.';
+   if(estate&&whole&&(source||common)){
+    const k=key(source);
+    if(state.values.has(k)&&state.values.get(k)!==value)error='Wpisano różne wartości całego spadku dla tej samej osoby.';
+    state.values.set(k,value);
+   }
+  }
+  if((source||common)&&buyer){
+   const pair=JSON.stringify([key(source),key(buyer)]);
+   if(state.seen.has(pair))error='Ta para osób już występuje. Połącz kwoty lub rozróżnij oznaczenia osób.';
+   state.seen.add(pair);
+  }else state.unnamed=true;
+  if(estate&&share&&(common||source||q('.dd-whole').checked||share<1)){
+   const k=key(source);
+   const total=(state.shares.get(k)||0)+share;
+   state.shares.set(k,total);
+   if(total>1+1e-10)error='Suma udziałów w tym spadku przekracza 100%. Sprawdź udziały lub rozróżnij spadkodawców.';
+  }
+  if(d.error||error||extra.error)return {error:d.error||error||extra.error};
+  const net=d.net;
+  detail=d.detail||line('Czysta wartość nabycia','',net);
+  if(relationship)detail+=`<div class="preview">${escapeHtml(textOf(q('.kin')))} · grupa ${['','I','II','III'][group]}</div>`;
+  let due=0,relief=0;
+  if(exempt)detail+=line('Podatek po zwolnieniu','Pełne zwolnienie zaznaczone w formularzu',0);
+  else if(net===0&&!q('.housing').checked)detail+=line('Podatek od spadków i darowizn','Brak dodatniej czystej wartości',0);
+  else{
+   if(!group)return {error:'Wybierz grupę podatkową lub zaznacz zwolnienie.'};
+   const earlier=priorResult(q,group);
+   if(q('.housing').checked){
+    const home=housing(q,group,share,net);
+    if(home.error)return home;
+    relief=home.relief;detail+=home.detail;
+   }
+   if(earlier.error)return earlier;
+   const {prior,paid}=earlier;
+   const current=round(net-relief),t=sdScale(group,current,prior,paid);
+   due=current===0?0:t.due;
+   detail+=earlier.detail+line('Podstawa po zaokrągleniu','',t.base)+line('Kwota wolna','Grupa '+['','I','II','III'][group],t.limit)+line('Nadwyżka ponad kwotę wolną','',t.excess);
+   if(t.excess){
+    const formula=t.threshold?money(t.fixed)+' + '+t.rate+'% × ('+money(t.excess)+' − '+money(t.threshold)+')':t.rate+'% × '+money(t.excess);
+    detail+=line('Podatek według skali',formula,t.gross);
+   }
+   if(prior)detail+=line('Podatek od wcześniejszych nabyć','Do potrącenia w granicach podatku',paid);
+   if(extra.detail||!current)detail+=line('Podatek od spadków i darowizn',!current?'Całe bieżące nabycie objęte ulgą':'',due);
+  }
+  const total=due+extra.pcc;
+  return {due:total,pcc:extra.pcc,net,relief,value:d.acquired,sum:d.sum,group:exempt?'Zwolnienie':group?'Grupa '+['','I','II','III'][group]:'',buyer,html:block(heading,detail+extra.detail+finalLine(total))};
  }
  function pccResult(q,i){
-  const kind=q('.pcc-kind').value;
-  const [label,rate,caption]=rates[kind],input=q('.principal');
-  const heading='Czynność '+i+' · '+label;
-  const exempt=q('.exempt').checked;
-  input.parentElement.hidden=rate===null;
-  input.previousElementSibling.textContent=caption||'';
+  const kind=q('.pcc-kind').value,[label,rate,caption]=rates[kind],input=q('.principal');
+  const swap=kind==='swap'||kind==='flatSwap',division=kind==='division',split=division&&q('.by-share').checked;
+  const paid=!division||q('.paid').checked;
+  const raw=read(input),mini=q('.pcc-selection');
+  let value=raw,r=rate,rows='',reason='',error='';
+  mini.textContent='';
+  input.parentElement.hidden=rate===null||(!paid&&!split);
+  input.previousElementSibling.textContent=split?'Wartość całej nieruchomości (zł)':caption||'';
   q('.special').hidden=kind!=='sixth';
-  const selection=q('.pcc-selection');
-  selection.textContent=label+' · '+rateText(rate);
-  selection.hidden=label.length<38&&rate!==null;
-  const value=read(input);
-  if(rate!==null&&!(value>0))return {error:'Podaj dodatnią kwotę dla wybranej czynności.'};
-  const base=Math.round(value||0);
-  const due=exempt?0:rate===null?19:Math.floor((base*rate+500)/1000);
-  let rows=rate===null?'':line('Podstawa PCC',base===value?'':'Przed zaokrągleniem '+money(value),base);
-  rows+=line(exempt?'Zwolnienie lub wyłączenie':'Podatek do zapłaty',exempt?'Zaznaczono w formularzu':rate===null?'Ryczałt':money(base)+' × '+rateText(rate),due);
-  return {due,html:block(heading,rows)};
+  q('.division').hidden=!division;q('.split').hidden=!split;
+  q('.swap-box').hidden=!swap;q('.swap-rates').hidden=kind!=='swap';
+  q('.loan-box').hidden=kind!=='loan'||!(raw>0&&raw<=1000);
+  if(rate!==null&&!(value>0)&&(paid||split))error='Podaj dodatnią kwotę dla wybranej czynności.';
+  if(swap){
+   const b=read(q('.second'));
+   if(!(b>0))error='Uzupełnij obie wartości zamiany.';
+   const flat=kind==='flatSwap',aRate=flat?20:Number(q('.rate-a').value),bRate=flat?20:Number(q('.rate-b').value);
+   const takeA=raw*aRate>=b*bRate;
+   value=flat?round(Math.abs(raw-b)):takeA?raw:b;
+   r=Math.max(aRate,bRate);
+   rows+=line('Przedmiot A',rateText(aRate),raw)+line('Przedmiot B',rateText(bRate),b);
+   if(!error)mini.textContent=(flat?'Różnica wartości':`Wyższy podatek · przedmiot ${takeA?'A':'B'}`)+' · '+money(value)+' × '+rateText(r)+(aRate!==bRate?' · najwyższa stawka, art. 7 ust. 3 pkt 2':'');
+   if(!error)rows+=`<div class="detail">${escapeHtml(mini.textContent)}</div>`;
+  }
+  if(split){
+   const before=parsePropertyShare(q('.before').value),after=parsePropertyShare(q('.after').value);
+   if(!before||!after||before>after)error='Sprawdź udziały przed czynnością i po niej.';
+   value=round(raw*(after-before));
+   if(!error){
+    mini.textContent=percentage(before*100)+' → '+percentage(after*100)+' · ponad udział '+money(value);
+    rows+=line('Wartość całej nieruchomości',mini.textContent,raw);
+   }
+  }
+  if(!paid){reason='Brak spłat i dopłat · sprawdź odrębnie podatek od spadków i darowizn.';value=0}
+  if(kind==='movable'&&raw>0&&raw<=1000)reason='Rzecz ruchoma do 1000 zł · art. 9 pkt 6';
+  if(!q('.loan-box').hidden){
+   if(!q('.loan-party').value)error='Wybierz relację stron pożyczki do 1000 zł.';
+   if(q('.loan-party').value==='other')reason='Pożyczka do 1000 zł · art. 9 pkt 10 lit. d';
+   else if(q('.loan-party').value==='family')mini.textContent='Sprawdź limit łączny dla I grupy i warunki art. 9 pkt 10 lit. b lub c.';
+  }
+  q('.pcc-free').hidden=!!reason;
+  if(reason)mini.textContent+=(mini.textContent?' · ':'')+reason;
+  else{
+   const free=basis(q,kind);
+   if(free.error)error=free.error;
+   reason=free.reason;
+  }
+  if(error)return {error};
+  const base=Math.round(value||0),due=reason?0:r===null?19:taxDue(value,r);
+  if(!mini.textContent)mini.textContent=label+' · '+rateText(r);
+  if(rate!==null&&paid)rows+=line('Podstawa PCC',base===value?'':'Przed zaokrągleniem '+money(value),base);
+  rows+=line(reason?'Zwolnienie lub wyłączenie':'Podatek do zapłaty',reason?escapeHtml(reason):r===null?'Ryczałt':money(base)+' × '+rateText(r),due);
+  return {due,html:block('Czynność '+i+' · '+label,rows)};
  }
+
  function calculate(){
-  const sd=mode==='sd',rows=modes[mode].querySelectorAll('.tax-card'),seen=new Set();
-  const name=$(mode+'-case').value.trim();
-  const kind=sd?$('sd-kind').selectedOptions[0].textContent:'PCC';
-  $('tax-description').textContent=kind+(name?' · '+name:'');
+  const isSD=mode==='sd',panel=modes[mode],rows=panel.querySelectorAll('.tax-card');
+  const date=panel.querySelector('.tax-date').value,name=$(mode+'-case').value.trim();
+  const common=isSD?commonEstate():null;
+  const state={common,shares:new Map(),values:new Map(),seen:new Set(),unnamed:false};
+  const kind=isSD?common?'Cały spadek':$('sd-kind').selectedOptions[0].textContent:'PCC';
+  $('estate-options').hidden=active==='gift';
+  hint.textContent=common?'Wprowadź majątek i wspólne obciążenia raz. Poniżej dodaj osoby i ich udziały.':'Dla każdej pary osób podaj jedną łączną wartość nabycia.';
+  sd.querySelector('.tax-add').textContent=active==='shared'?'+ Dodaj spadkobiercę':'+ Dodaj kolejne nabycie';
+  $('tax-description').textContent=[kind,name,date&&'Obowiązek podatkowy '+printDate(date)].filter(Boolean).join(' · ');
   $('tax-print-title').textContent=title[mode];
-  $('tax-note').textContent=sd?'Skala ogólna. Kwota wolna i wcześniejsze nabycia są rozliczane dla każdej pary osób osobno. Sprawdź warunki zwolnienia i datę powstania obowiązku podatkowego.':'Każda pozycja jest liczona i zaokrąglana oddzielnie. Zwolnienia i wyłączenia zaznacz po sprawdzeniu warunków dla danej czynności.';
-  let total=0,incomplete=false,html='';
+  $('tax-note').textContent=isSD?'Skala ogólna. Kwota wolna i wcześniejsze nabycia dotyczą każdej pary osób osobno. Sprawdź przesłanki ulg i zwolnień.':'Każda czynność jest liczona i zaokrąglana oddzielnie. Sprawdź warunki zwolnień i wyłączeń.';
+  const dateWarning=date&&date!==today()?note('Obliczenie według stawek zapisanych w kalkulatorze. Sprawdź przepisy obowiązujące w dniu powstania obowiązku podatkowego. Data nie zmienia skali.'):'';
+  panel.querySelector('.date-alert').innerHTML=dateWarning;
+  let total=0,incomplete=false,html='',warnings=dateWarning,acquired=0,debt=0,net=0,pcc=0,relief=0,group='';
+  if(common&&!common.error)html+=block('Majątek i wspólne obciążenia',common.detail);
+  const persons=new Set();
   rows.forEach((row,index)=>{
-   const q=selector=>row.querySelector(selector);
-   const id=index+1,heading=(sd?'Nabycie ':'Czynność ')+id;
-   q('.tax-head b').textContent=heading;
-   q('.tax-head button').hidden=rows.length===1;
-   const result=sd?sdResult(q,id,seen):pccResult(q,id);
-   if(result.error){
-    incomplete=true;
-    html+=`<div class="note"><b>${heading}</b><br>${escapeHtml(result.error)}</div>`;
-   }else{html+=result.html;total+=result.due}
+   const q=s=>row.querySelector(s),id=index+1,heading=(isSD?'Nabycie ':'Czynność ')+id;
+   const result=isSD?sdResult(q,id,state):pccResult(q,id);
+   const closed=q('.tax-body').hidden;
+   q('.tax-head b').textContent=closed?[result.buyer||heading,result.group,result.error?'Do uzupełnienia':money(result.due)].filter(Boolean).join(' · '):heading;
+   q('.remove').hidden=rows.length===1;
+   if(isSD){
+    q('.collapse').textContent=closed?'Rozwiń':'Zwiń';
+    q('.collapse').setAttribute('aria-expanded',String(!closed));
+    persons.add(key(q('.buyer').value)||'@'+id);
+   }
+   q('.row-status').textContent=result.error||'';
+   if(result.error){incomplete=true;html+=note(heading+' · '+result.error);return}
+   html+=result.html;total+=result.due;
+   if(isSD){
+    acquired=round(acquired+result.value);debt=round(debt+result.sum);net=round(net+result.net);pcc+=result.pcc;relief=round(relief+result.relief);group=result.group;
+   }
   });
-  $('tax-result').innerHTML=html;
+  if(isSD&&rows.length>1&&state.unnamed)warnings+=note('Każda pozycja korzysta z osobnej kwoty wolnej. Sprawdź, czy nie powtarzasz tej samej pary osób. W razie potrzeby wpisz ich oznaczenia.');
+  if(common&&!incomplete){
+   const sum=[...state.shares.values()][0]||0;
+   const status=`Suma udziałów ${percentage(sum*100)} · odliczenia ${money(debt)} z ${money(common.sum)}`;
+   if(debt>common.sum+0.005*rows.length){incomplete=true;warnings+=note('Odliczenia spadkobierców przekraczają wspólne długi. Sprawdź korekty.')}
+   if(Math.abs(sum-1)<1e-10&&debt<common.sum-0.005*rows.length)warnings+=note('Część wspólnych odliczeń pozostała nierozdzielona.');
+   sd.querySelector('.common').querySelector('.asset-info').textContent+=' · '+status;
+   html+=`<div class="detail">${status}</div>`;
+  }
+  $('tax-result').innerHTML=warnings+html;
   $('tax-total').textContent=incomplete?'Do uzupełnienia':money(total);
+  const sub=$('tax-sub');
+  const lines=isSD?[rows.length>1?'Liczba nabywców według oznaczeń · '+persons.size:group,'Wartość nabyć · '+money(acquired),'Długi i ciężary · '+money(debt),'Czysta wartość · '+money(net),relief?'Ulga mieszkaniowa · '+money(relief):'',pcc||panel.querySelector('.assumed:checked')?'SD '+money(total-pcc)+' + PCC '+money(pcc):'']:['Liczba czynności · '+rows.length];
+  sub.textContent=incomplete?'':lines.filter(Boolean).join('\n');
+  sub.hidden=incomplete;
   $('tax-print').disabled=incomplete;
  }
- for(const [key,panel] of Object.entries(modes)){
-  addRow(key);
+ const switchKind=()=>{
+  const estate=$('sd-kind').value==='inheritance';
+  const next=estate?(estateSwitch.checked?'shared':'inheritance'):'gift';
+  if(next!==active)switchSD(next);
+ };
+ $('sd-kind').onchange=switchKind;estateSwitch.onchange=switchKind;
+ for(const [id,panel] of Object.entries(modes)){
+  createContext(panel,false);addRow(id);
   panel.querySelector('.tax-add').onclick=()=>{
-   const row=addRow(key);
+   const row=addRow(id);
    calculate();
-   row.querySelector(key==='sd'?'.source':'.pcc-kind').focus();
+   row.querySelector(id==='sd'?active==='shared'?'.buyer':'.source':'.pcc-kind').focus();
   };
-  panel.addEventListener('input',calculate);
+  panel.addEventListener('input',e=>{if(!e.target.matches('select,input[type=checkbox]'))calculate()});
   panel.addEventListener('change',calculate);
  }
  root.querySelectorAll('[data-mode]').forEach(button=>button.onclick=()=>{
   mode=button.dataset.mode;
-  for(const [key,panel] of Object.entries(modes))panel.hidden=key!==mode;
+  for(const [id,panel] of Object.entries(modes))panel.hidden=id!==mode;
   root.querySelectorAll('[data-mode]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn===button)));
   calculate();
  });
  $('tax-reset').onclick=()=>{
+  const panel=modes[mode];
+  const type=mode==='pcc'?'PCC':active==='gift'?'darowizny':active==='shared'?'całego spadku':'spadku w trybie uproszczonym';
+  if(!confirm('Wyczyścić formularz '+type+'? Pozostałe formularze zachowają swoje dane.'))return;
   $(mode+'-case').value='';
-  if(mode==='sd')$('sd-kind').value='gift';
-  modes[mode].querySelector('.tax-rows').replaceChildren();
-  addRow(mode);
-  calculate();
+  panel.querySelector('.tax-rows').replaceChildren();createContext(panel,mode==='sd'&&active==='shared');
+  addRow(mode);calculate();
  };
  $('tax-print').onclick=()=>window.print();
  calculate();
@@ -3822,3 +4243,4 @@ const recalcLife=bindLifeCalculator(lifeRoot);
 const recalcTaxes=bindTaxes($('taxes'));
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script></body></html>
+
